@@ -54,8 +54,16 @@
     },
     {
       "id": "implement",
-      "status": "pending",
-      "attempts": [],
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "a9b268f0-836d-44ef-bd68-6e62e285b319",
+          "started_at": "2026-11-29T13:33:31.496Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     },
     {
@@ -77,7 +85,86 @@
       "flags": []
     }
   ],
-  "steps": [],
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Build: Maven project skeleton",
+      "order": 1,
+      "plan_ref": "1-plan.md#step-1",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "89ea7deb-30ba-40d0-8867-b55ee487582d",
+          "started_at": "2026-11-29T13:33:31.771Z",
+          "ended_at": "2026-11-29T13:34:23.110Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-02",
+      "title": "Tests: Spring test for the dummy API",
+      "order": 2,
+      "plan_ref": "1-plan.md#step-2",
+      "depends_on": [
+        "step-01"
+      ],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "72324f20-51e8-47e8-944f-5b8ff698202c",
+          "started_at": "2026-11-29T13:34:31.695Z",
+          "ended_at": "2026-11-29T13:35:14.830Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-03",
+      "title": "Data: table, entity and repository",
+      "order": 3,
+      "plan_ref": "1-plan.md#step-3",
+      "depends_on": [
+        "step-02"
+      ],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "aa0e8d32-e4f9-45e9-93be-dcee27194d64",
+          "started_at": "2026-11-29T13:35:14.956Z",
+          "ended_at": "2026-11-29T13:35:49.062Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-04",
+      "title": "API: service and controller",
+      "order": 4,
+      "plan_ref": "1-plan.md#step-4",
+      "depends_on": [
+        "step-03"
+      ],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "d59031c7-efcf-4800-853d-b5348b592cf5",
+          "started_at": "2026-11-29T13:35:49.185Z",
+          "ended_at": "2026-11-29T13:36:20.116Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    }
+  ],
   "intervals": [
     {
       "id": "8f9dc6d3-dc53-4556-aaff-62adc9af1cc8",
@@ -215,6 +302,164 @@
       "started_at": "2026-11-29T13:31:48.691Z",
       "ended_at": "2026-11-29T13:31:48.736Z",
       "last_observed_at": "2026-11-29T13:31:48.736Z"
+    },
+    {
+      "id": "3dd0bc5d-8a79-415b-bcb6-c576c8132acf",
+      "stage_id": "implement",
+      "stage_attempt_id": "a9b268f0-836d-44ef-bd68-6e62e285b319",
+      "step": null,
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T13:33:31.496Z",
+      "ended_at": "2026-11-29T13:33:31.771Z",
+      "last_observed_at": "2026-11-29T13:33:31.771Z"
+    },
+    {
+      "id": "2c0020a5-8f44-4eca-8510-0bc6b20b3d4e",
+      "stage_id": "implement",
+      "stage_attempt_id": "a9b268f0-836d-44ef-bd68-6e62e285b319",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "89ea7deb-30ba-40d0-8867-b55ee487582d"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T13:33:31.771Z",
+      "ended_at": "2026-11-29T13:33:57.320Z",
+      "last_observed_at": "2026-11-29T13:33:57.320Z"
+    },
+    {
+      "id": "b42d8935-1b51-4bbe-a631-fffef2f8cda3",
+      "stage_id": "implement",
+      "stage_attempt_id": "a9b268f0-836d-44ef-bd68-6e62e285b319",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "89ea7deb-30ba-40d0-8867-b55ee487582d"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T13:33:57.320Z",
+      "ended_at": "2026-11-29T13:34:15.275Z",
+      "last_observed_at": "2026-11-29T13:34:15.275Z"
+    },
+    {
+      "id": "8a47086c-5427-4eae-92f6-924db3fb429f",
+      "stage_id": "implement",
+      "stage_attempt_id": "a9b268f0-836d-44ef-bd68-6e62e285b319",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "89ea7deb-30ba-40d0-8867-b55ee487582d"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T13:34:15.275Z",
+      "ended_at": "2026-11-29T13:34:23.110Z",
+      "last_observed_at": "2026-11-29T13:34:23.110Z"
+    },
+    {
+      "id": "46d2eb7b-5114-41ab-ad90-0e85fc10d3af",
+      "stage_id": "implement",
+      "stage_attempt_id": "a9b268f0-836d-44ef-bd68-6e62e285b319",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "72324f20-51e8-47e8-944f-5b8ff698202c"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T13:34:31.695Z",
+      "ended_at": "2026-11-29T13:35:14.830Z",
+      "last_observed_at": "2026-11-29T13:35:14.830Z"
+    },
+    {
+      "id": "cc3a735a-7073-4ba0-b5c2-a7b533d699e5",
+      "stage_id": "implement",
+      "stage_attempt_id": "a9b268f0-836d-44ef-bd68-6e62e285b319",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "aa0e8d32-e4f9-45e9-93be-dcee27194d64"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T13:35:14.956Z",
+      "ended_at": "2026-11-29T13:35:49.062Z",
+      "last_observed_at": "2026-11-29T13:35:49.062Z"
+    },
+    {
+      "id": "86fe6e63-9b85-4f7f-9dbb-c7622ff93d39",
+      "stage_id": "implement",
+      "stage_attempt_id": "a9b268f0-836d-44ef-bd68-6e62e285b319",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "d59031c7-efcf-4800-853d-b5348b592cf5"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T13:35:49.185Z",
+      "ended_at": "2026-11-29T13:36:03.725Z",
+      "last_observed_at": "2026-11-29T13:36:03.725Z"
+    },
+    {
+      "id": "c80e784e-8b28-4c68-9d25-613c4229b8cf",
+      "stage_id": "implement",
+      "stage_attempt_id": "a9b268f0-836d-44ef-bd68-6e62e285b319",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "d59031c7-efcf-4800-853d-b5348b592cf5"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T13:36:03.725Z",
+      "ended_at": "2026-11-29T13:36:11.368Z",
+      "last_observed_at": "2026-11-29T13:36:11.368Z"
+    },
+    {
+      "id": "f5b5c251-5e51-4826-b349-ccd09ef7e0c3",
+      "stage_id": "implement",
+      "stage_attempt_id": "a9b268f0-836d-44ef-bd68-6e62e285b319",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "d59031c7-efcf-4800-853d-b5348b592cf5"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-11-29T13:36:11.368Z",
+      "ended_at": "2026-11-29T13:36:20.116Z",
+      "last_observed_at": "2026-11-29T13:36:20.116Z"
+    },
+    {
+      "id": "0682aef3-25c9-47fa-bb5d-76db3df61774",
+      "stage_id": "implement",
+      "stage_attempt_id": "a9b268f0-836d-44ef-bd68-6e62e285b319",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting implement sign-off",
+      "started_at": "2026-11-29T13:36:20.304Z",
+      "ended_at": "2026-11-29T13:38:10.313Z",
+      "last_observed_at": "2026-11-29T13:38:10.313Z"
+    },
+    {
+      "id": "adb68777-4998-41e9-aa00-95c068ec2f9c",
+      "stage_id": "implement",
+      "stage_attempt_id": "a9b268f0-836d-44ef-bd68-6e62e285b319",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T13:38:10.313Z",
+      "ended_at": "2026-11-29T13:38:10.509Z",
+      "last_observed_at": "2026-11-29T13:38:10.509Z"
+    },
+    {
+      "id": "71e4d2e1-1653-4fec-b17f-82e9c174ec22",
+      "stage_id": "implement",
+      "stage_attempt_id": "a9b268f0-836d-44ef-bd68-6e62e285b319",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting commits",
+      "started_at": "2026-11-29T13:38:10.509Z",
+      "ended_at": null,
+      "last_observed_at": "2026-11-29T13:38:10.509Z"
     }
   ],
   "checks": [
@@ -262,30 +507,155 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "step-01-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "a9b268f0-836d-44ef-bd68-6e62e285b319",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "89ea7deb-30ba-40d0-8867-b55ee487582d"
+      },
+      "name": "pl package builds under JDK 17",
+      "kind": "build",
+      "started_at": "2026-11-29T13:33:57.320Z",
+      "ended_at": "2026-11-29T13:34:15.275Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for pl package builds under JDK 17",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T13:34:15.275Z"
+    },
+    {
+      "id": "step-01-grep-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "a9b268f0-836d-44ef-bd68-6e62e285b319",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "89ea7deb-30ba-40d0-8867-b55ee487582d"
+      },
+      "name": "pom has no security or redis dependency",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T13:34:23.054Z",
+      "ended_at": "2026-11-29T13:34:23.054Z",
+      "result": "passed",
+      "evidence_ref": "grep -E -i 'security|redis' pl/pom.xml: no output (exit 1)",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-02-test-red-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "a9b268f0-836d-44ef-bd68-6e62e285b319",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "72324f20-51e8-47e8-944f-5b8ff698202c"
+      },
+      "name": "DummyApiTest is red for the expected reason",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T13:35:14.761Z",
+      "ended_at": "2026-11-29T13:35:14.761Z",
+      "result": "passed",
+      "evidence_ref": "mvn test under JDK 17: context loads, Liquibase runs; DummyApiTest.postDummyStoresRow fails 'Status expected:<200> but was:<404>'. First run failed on schema.sql being picked up by spring.sql.init; fixed with spring.sql.init.mode: never",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-03-test-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "a9b268f0-836d-44ef-bd68-6e62e285b319",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "aa0e8d32-e4f9-45e9-93be-dcee27194d64"
+      },
+      "name": "Liquibase creates dummy; only the 404 remains",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T13:35:48.994Z",
+      "ended_at": "2026-11-29T13:35:48.994Z",
+      "result": "passed",
+      "evidence_ref": "mvn test under JDK 17: 'ChangeSet schema.sql::1::pl ran successfully'; DummyApiTest fails only with Status expected:<200> but was:<404>",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-04-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "a9b268f0-836d-44ef-bd68-6e62e285b319",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "d59031c7-efcf-4800-853d-b5348b592cf5"
+      },
+      "name": "pl clean verify under JDK 17",
+      "kind": "test",
+      "started_at": "2026-11-29T13:36:03.725Z",
+      "ended_at": "2026-11-29T13:36:11.368Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for pl clean verify under JDK 17",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T13:36:11.368Z"
+    },
+    {
+      "id": "step-04-grep-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "a9b268f0-836d-44ef-bd68-6e62e285b319",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "d59031c7-efcf-4800-853d-b5348b592cf5"
+      },
+      "name": "No properties file, caching, redis or security; changes only in pl/ and story",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T13:36:20.054Z",
+      "ended_at": "2026-11-29T13:36:20.054Z",
+      "result": "passed",
+      "evidence_ref": "find application.properties and grep for EnableCaching/@Cacheable/redis/springframework.security: no output; git status shows only pl/, the story folder and untracked .DS_Store/harness-testing",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "implement-signoff-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "a9b268f0-836d-44ef-bd68-6e62e285b319",
+      "step": null,
+      "name": "Implement sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T13:38:10.363Z",
+      "ended_at": "2026-11-29T13:38:10.363Z",
+      "result": "passed",
+      "evidence_ref": "Developer replied \"go, move to Test\"",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-11-29T13:31:48.741Z",
+    "as_of": "2026-11-29T13:38:10.509Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 61.693000000000005,
-    "observed_wait_seconds": 4891.291,
+    "observed_work_seconds": 221.67499999999995,
+    "observed_wait_seconds": 5001.3,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "unclassified_seconds": 39.360999999999876,
+    "unclassified_seconds": 151.13799999999992,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 2814.134,
+    "approval_wait_seconds": 2924.143,
     "failed_checks": 0,
-    "first_pass_verification_rate": null,
+    "first_pass_verification_rate": 1,
     "human_reported_seconds": null,
     "tokens": null,
     "token_coverage": "unavailable"
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-11-29T12:59:38.142Z",
+    "as_of": "2026-11-29T13:38:10.448Z",
     "source": "2-report.md",
     "source_sha256": "d60d34bcebf6b96dc4451ccbfc6149e33523b3320d1255da032d7d3769ad7630",
     "findings": {
@@ -357,7 +727,7 @@
       "scopes": 0
     },
     "test_runs": {
-      "recorded": 0,
+      "recorded": 1,
       "failed": 0,
       "errors": 0,
       "interrupted": 0
