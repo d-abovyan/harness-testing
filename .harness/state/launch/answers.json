@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "answers": {
+    "Q1": {
+      "question": "Project purpose and why it exists",
+      "value": "Accounting application for non-retail small companies (accounting team up to 5 system users; up to 1,000 employees for payroll; up to 1,000 daily transactions for GL). Modules: General Ledger (GL), Payroll (PL), Inventory (IV), Fixed Assets (FA), Reporting (RP); each with independent codebase and deployment lifecycle. GL: multi-currency double-entry ledger, tenant chart of accounts (4-level codes), balance sheet/turnover/T-account reports. PL: departments, positions, contracts, employees, absences, monthly timesheets, salary calculation, payslips by email/SMS.",
+      "source": "Confluence HD: Application overview, Product overview",
+      "status": "confirmed"
+    },
+    "Q2": {
+      "question": "Languages, frameworks, runtime, datastore, cloud; monorepo tool and source layout",
+      "value": "Java 17, Spring 6 / Spring Boot 3, Maven, Lombok, YAML properties, Hibernate ORM, MySQL 8, Liquibase, EhCache (entity cache), Redis (sync between running apps), Docker + Docker Compose (Kubernetes later), JUnit + Mockito. Cloud: Undecided (rented servers). Monorepo tool: Undecided (modules have independent codebases). Source layout: Undecided.",
+      "source": "Confluence HD: Technical stack",
+      "status": "confirmed"
+    },
+    "Q3": {
+      "question": "Named containers/layers",
+      "value": "Modules GL, PL, IV, FA, RP as independently deployed back-end applications. Further layers: Undecided.",
+      "source": "Confluence HD: Application overview",
+      "status": "confirmed"
+    },
+    "Q4": {
+      "question": "Primary data flow and integrations",
+      "value": "Redis for sync between running apps; JWT security (1-day TTL) with per-object read/write bit masks; payslips via email/SMS. Other flows and integrations: Undecided.",
+      "source": "Confluence HD: Architecture decisions, Product overview",
+      "status": "confirmed"
+    },
+    "Q5": {
+      "question": "Tracker; ticket prefix, tracker URL, Confluence/board details",
+      "value": "Jira, prefix HT, https://davitabovyan.atlassian.net; Confluence space HD https://davitabovyan.atlassian.net/wiki/spaces/HD/overview",
+      "source": ".claude/settings.json; user",
+      "status": "confirmed"
+    },
+    "Q6": {
+      "question": "Providers and root instruction files",
+      "value": "claude (CLAUDE.md)",
+      "source": "user",
+      "status": "confirmed"
+    },
+    "Q7": {
+      "question": "Commit format, branch naming, build/check commands, guarded commands",
+      "value": "Shipped defaults: Conventional Commits <type>(<scope>): <what>; branches <type>/<ticket>-<slug>; no build command configured yet; guarded: git push, deployments, non-local Liquibase updates",
+      "source": "user: use default",
+      "status": "confirmed"
+    },
+    "Q8": {
+      "question": "Confirmed NFR targets",
+      "value": "Skipped",
+      "source": "user",
+      "status": "confirmed"
+    },
+    "Q9": {
+      "question": "Team, pace, risks, other constraints",
+      "value": "Team of 1-4 developers. Constraint: low cost on rented servers.",
+      "source": "user; Confluence HD: Architecture decisions",
+      "status": "confirmed"
+    },
+    "Q10": {
+      "question": "Enabled lifecycles",
+      "value": "Dev, Design, Skill, Architecture (default all)",
+      "source": "user: default",
+      "status": "confirmed"
+    },
+    "Q10b": {
+      "question": "Design scope",
+      "value": "Project-scoped (default)",
+      "source": "user: default",
+      "status": "confirmed"
+    },
+    "Q10c": {
+      "question": "Shared product folder",
+      "value": "Not applicable (project-scoped design)",
+      "source": "Q10b",
+      "status": "confirmed"
+    },
+    "Q11": {
+      "question": "Cloud WAF pillars",
+      "value": "Skipped (None)",
+      "source": "user",
+      "status": "confirmed"
+    }
+  }
+}

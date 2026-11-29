@@ -1,0 +1,22 @@
+{
+  "uuid": "d60022a9-e279-47e0-b003-4def8b5d2334",
+  "mode": "launch",
+  "run_id": "20261129T103908Z-launch",
+  "providers": [
+    "claude"
+  ],
+  "status": "complete",
+  "plan_sha256": "d8b3af5e07ec872b5e1b9196b475b416137517d61ea7a3e2ff9d0aa7f647104b",
+  "decisions": [
+    "Project-scoped design (single track); Q11 None: war, where-we-are, waf-review and NFR docs omitted",
+    "Architecture lifecycle doc 04 omitted (its skills are not installed)",
+    "Jira workflow has To Do/In Progress/Done only: Testing and On Hold left unmapped in scrum-master",
+    "Mermaid gate run with pinned mermaid-cli 11.4.2 outside the project",
+    "Independent architect review not performed: recorded as developer exception"
+  ],
+  "skipped_or_unresolved": [
+    "IV, FA, RP functional scope unspecified in sources; their HLD container docs state only confirmed facts",
+    "Documentation outputs were not reserved in the frozen plan's derived_outputs (materializer --write would overwrite adapted files)",
+    "Source discrepancy: ID random part stated as 7 digits and as nextInt(10^8)"
+  ]
+}

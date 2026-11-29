@@ -1,0 +1,18 @@
+{
+  "extraKnownMarketplaces": {
+    "dataart": {
+      "source": {
+        "source": "github",
+        "repo": "DataArt/artisyn-implementation-harness"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "artisyn@dataart": true
+  },
+  "env": {
+    "CONFLUENCE_URL": "https://davitabovyan.atlassian.net/wiki/spaces/HD/overview",
+    "CLAUDE_CODE_ENABLE_TASKS": "1",
+    "CLAUDE_CODE_ENABLE_TODO_TOOLS": "1"
+  }
+}

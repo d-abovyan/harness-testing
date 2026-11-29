@@ -1,0 +1,43 @@
+---
+id: 028f0622
+type: Convention
+title: Code Conventions
+description: Java, Spring, data and collaboration rules every module follows
+tags: [conventions, java, spring]
+generated: { by: artisyn-harness/4.2, at: 2026-11-29T11:00:00Z }
+updated: { by: artisyn-harness/4.2, at: 2026-11-29T11:00:00Z }
+---
+
+# Code Conventions
+
+Rules every module (`gl/`, `pl/`, `iv/`, `fa/`, `rp/`) follows. No module is scaffolded yet, so every rule below is a documented team decision, not an observed pattern, and none is enforced by tooling yet. Read `Documentation/01 Principles.md` for how docs are written.
+
+## Java and Spring
+
+| Concern             | Rule                                                                                                                                                                                                           | Source                          | Status                |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- | --------------------- |
+| Configuration files | Use `application.yaml`, never `application.properties`                                                                                                                                                         | Confluence HD: Codding conventions | Documented team decision |
+| Bean injection      | Inject service beans through `private final` fields and an `@Autowired` constructor                                                                                                                            | Confluence HD: Codding conventions | Documented team decision |
+| DTOs                | Use a Java `record` for a DTO when no custom logic is expected, for example data fetched from the DB (part of an entity or a join result) and passed to a controller                                           | Confluence HD: Codding conventions | Documented team decision |
+| Boilerplate         | Use Lombok `@Getter` and `@Setter` on every object that is not a record                                                                                                                                        | Confluence HD: Codding conventions | Documented team decision |
+| Entities and models | Every class in the `entity` package has a counterpart in the `model` package. DTOs live in a separate `rest-helper` utility module imported as a pom dependency                                                | Confluence HD: Codding conventions | Documented team decision |
+| Mapping             | Use MapStruct. Add `mapstruct-processor` as an annotation processor and `lombok-mapstruct-binding`, listing Lombok before MapStruct in the processor path. Set default policies once in a shared `@MapperConfig`, not on every mapper | Confluence HD: Codding conventions | Documented team decision |
+
+## Data, identity and time
+
+| Concern    | Rule                                                                                                                                                                                                                                             | Source                                  | Status                   |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------- | ------------------------ |
+| Schema     | All schemas, with primary and foreign keys and indexes, go into `schema.sql` under the module's main resources folder, versioned through Liquibase                                                                                               | Confluence HD: Architecture decisions   | Documented team decision |
+| Entity IDs | IDs are pre-generated, not database-generated: 1 digit server number (1–9; currently 1), 5 digits tenant id from the JWT `SecurityContext` (currently 10000), 5 digits epochDay, 7 digits `random.nextInt(10^8)`-based, so the value fits `BIGINT` / `Long` | Confluence HD: Architecture decisions   | Documented team decision |
+| Dates      | Use `ZonedDateTime` at UTC+4 in code and in DB tables                                                                                                                                                                                            | Confluence HD: Architecture decisions   | Documented team decision |
+| Security   | JWT with a 1-day TTL carries authorization per object as `Long` read and write masks, one bit of 64 per object type of a module                                                                                                                  | Confluence HD: Architecture decisions   | Documented team decision |
+
+## Verification
+
+JUnit and Mockito are the planned test tools (Confluence HD: Technical stack). No build, test or lint command is configured yet; do not assume one.
+
+## Collaboration
+
+- Commits use Conventional Commits `<type>(<scope>): <what>`, with the module name as scope.
+- Branches are named `<type>/<ticket>-<slug>`; the ticket prefix is `HT`.
+- The assistant never runs `git push`, deployments or Liquibase updates against a non-local database; it presents them as instructions. These restrictions come from `CLAUDE.md`.

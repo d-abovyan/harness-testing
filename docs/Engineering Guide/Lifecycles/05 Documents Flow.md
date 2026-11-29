@@ -1,0 +1,109 @@
+---
+id: 4871e58d
+type: Guide
+title: Documents Flow
+description: How content moves between stories, HLD, LLD and the Engineering Guide
+tags: [documentation, flow]
+generated: { by: artisyn-harness/4.2, at: 2026-11-29T11:00:00Z }
+updated: { by: artisyn-harness/4.2, at: 2026-11-29T11:00:00Z }
+---
+
+# Documents Flow
+
+_How documentation is born, refined, and graduates to its permanent home._
+
+---
+
+## The pipeline
+
+```mermaid
+flowchart LR
+    T(["🎫 Ticket"]):::ticket
+
+    subgraph STORIES ["  📁 Stories/&lt;TICKET&gt;/ — working directory (ticket context only)  "]
+        direction TB
+        DESIGN["🎨 design/\n00 Frame · 01 Research\n02 Evaluate · Report.md"]:::design
+        SOL["💡 solution/\nArchitecture · Design\nStack · Efforts"]:::solution
+        IMPL["📋 impl/\n0-intent.md · 1-plan.md · 2-report.md · stat.json"]:::impl
+        DESIGN --> SOL
+    end
+
+    subgraph PERMANENT ["  🏛️ Permanent docs/ — project context (accumulates over time)  "]
+        direction TB
+        HLD["🗺️ Target Architecture (HLD)\naspirational design intent"]:::hld
+        LLD["🔧 System Architecture (LLD)\ncurrent implementation detail"]:::lld
+        EG["📖 Engineering Guide\noperational procedures"]:::eg
+        README["📄 apps/*/README.md\nlocal dev quickstart"]:::readme
+    end
+
+    T --> STORIES
+    SOL -->|"/design publish (Project)"| HLD
+    IMPL -->|"/dev document\narch deviations"| HLD
+    IMPL -->|"/dev document\ncomponent detail"| LLD
+    IMPL -->|"/dev document\noperational steps"| EG
+    IMPL -->|"/dev document\nenv vars · targets"| README
+
+    classDef ticket   fill:#2C3E50,stroke:#1A252F,color:#fff
+    classDef impl     fill:#1A6B3C,stroke:#14532d,color:#fff
+    classDef design   fill:#8E44AD,stroke:#6C3483,color:#fff
+    classDef solution fill:#D97706,stroke:#B45309,color:#fff
+    classDef hld      fill:#1D4ED8,stroke:#1e3a8a,color:#fff
+    classDef lld      fill:#0E7490,stroke:#0c4a6e,color:#fff
+    classDef eg       fill:#065F46,stroke:#064e3b,color:#fff
+    classDef readme   fill:#4B5563,stroke:#374151,color:#fff
+```
+
+> _Context sources: Research and Evaluate phases read `Target Architecture (HLD)/` as context before producing options. This read direction is not shown above to keep the pipeline readable._
+
+---
+
+## Graduation rules
+
+| Lifecycle phase                                          | Produces                                                        | Lives in                                                                       | Mutability                                            |
+| -------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------- |
+| `/dev context`                            | `0-intent.md`                                                   | `Stories/[TICKET] name/impl/`                                                  | Confirmed proto-spec — open questions may be appended |
+| `/dev plan`                               | `1-plan.md`                                                     | `Stories/[TICKET] name/impl/`                                                  | Immutable after approval                              |
+| `/dev context`                            | `2-report.md` (skeleton)                                        | `Stories/[TICKET] name/impl/`                                                  | Living through the ticket                             |
+| `/dev implement`                          | Code commits                                                    | Codebase                                                                       | —                                                     |
+| `/dev document`                           | LLD updates                                                     | `System Architecture (LLD)/`                                                   | Living                                                |
+| `/dev document`                           | Engineering Guide entries                                       | `Engineering Guide/`                                                           | Living                                                |
+| `/dev document`                           | App README updates (recorded in `2-report.md`; no graph edge)   | `apps/*/README.md`                                                             | Living                                                |
+| `/dev document` (deviation path)          | Container or NFR updates within the active version              | `Target Architecture (HLD)/<active>/Containers/` or `Non-Functional Concerns/` | Living                                                |
+| `/design solution`                        | Certainty artifacts                                             | `Stories/[TICKET] name/solution/`                                              | Immutable after Publish gate                          |
+| `/design publish` (Project track)         | Updates reviewed by `@architect` (max 2 passes) | `docs/Target Architecture (HLD)/<resolved subfolder>`                                     | Living post-merge                                     |
+| `/dev complete` (archive)                 | Full Story folder                                               | `Stories/archive/`                                                             | Archived — no further edits                           |
+
+---
+
+## Lifecycle of a doc
+
+**Creation** — delivery docs are born in `Stories/[TICKET] name/` (ASCII folder names only) as working drafts. No doc goes directly to HLD, LLD, or the Engineering Guide without passing through a ticket.
+
+**Graduation** — content graduates at two points: during `/dev document` (implementation outcomes) and during `/design publish` (design outcomes). Only settled outcomes graduate — rationale, comparisons, and open questions stay in the Story. Where an implementation change lands is decided by the tiers in `Documentation/02 Structure.md`; the Document stage records that decision per doc in the report's `## Documentation` table before `@docs-writer` writes anything. Design outcomes land in `Target Architecture (HLD)/`.
+
+**Update** — permanent docs (HLD, LLD, Engineering Guide) are updated by subsequent tickets, not by reopening the original Story.
+
+**Supersession** — HLD is versioned. Creating a new version is a human and business decision — the lifecycle never creates one automatically. When the team decides to cut a new version, the old version folder is kept as history and the README router is updated to point to the new active version. In-progress deviations always land in the current active version.
+
+**Archival** — `/dev complete` archives a story after doc consistency review, evidence-backed terminal resolutions in the single Review Findings ledger, and passing required acceptance/checks. The archived folder keeps its original ASCII name (`[TICKET] name`); done status lives in the report, not the folder name. Routine LLD lag is a doc-update task; deviation auditing compares implementation to HLD only. Archived stories are read-only references. One exception: an OG frontmatter migration (`docs/.og/cli.mjs migrate`, or a writer filling `description`/`tags` it reported) may edit the frontmatter of approved and archived Story files. It never changes their body.
+
+**Navigation** — `index.md` files are navigation, not docs. A bundle root's `index.md` carries only `okf_version: '0.2'`; every other `index.md` has no frontmatter. Writers keep their bullets current whenever they add, rename, move or remove a doc. Overview prose lives in `00 Overview.md`. The operational graph never indexes or writes an `index.md` or `log.md`, except the docs-site home `docs/index.md`.
+
+---
+
+## What does NOT graduate
+
+| Content type                       | Stays in                                             |
+| ---------------------------------- | ---------------------------------------------------- |
+| Rationale, trade-offs              | `Stories/[TICKET] name/design/02 Evaluate.md`        |
+| Rejected alternatives              | `Stories/[TICKET] name/design/02 Evaluate.md`        |
+| Open questions                     | `Stories/[TICKET] name/design/02 Evaluate.md`        |
+| Implementation notes (2-report.md) | `Stories/[TICKET] name/impl/2-report.md`             |
+| Exploration drafts                 | `Stories/[TICKET] name/design/`                      |
+
+## Harness improvement artifacts
+
+Evolve reflections and candidate reports live in provider-local reflections/ and
+evolve/ directories. Candidate evidence remains there; /evolve adopt integrates
+validated skills, agents and conventions into their recorded destinations. See
+[the Evolve lifecycle](03%20Evolve%20Lifecycle.md).
