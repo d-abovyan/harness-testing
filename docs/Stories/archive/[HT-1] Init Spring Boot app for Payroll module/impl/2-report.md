@@ -14,7 +14,7 @@ updated: { by: process:dev-context, at: 2026-11-29T13:30:00Z }
 | ------ | -------------------------------------------------------------------------------------------------------------- |
 | Ticket | HT-1 |
 | Branch | `feat/HT-1-init-pl-spring-boot-app` |
-| PR     | —                                                                                                              |
+| PR     | [#1](https://github.com/d-abovyan/harness-testing/pull/1) |
 | Author | davitabovyan                                                                                  |
 | Status | ✅ Complete |
 | Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion ✅ |
