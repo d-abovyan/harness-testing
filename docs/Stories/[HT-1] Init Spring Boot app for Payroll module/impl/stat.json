@@ -54,22 +54,30 @@
     },
     {
       "id": "implement",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "a9b268f0-836d-44ef-bd68-6e62e285b319",
           "started_at": "2026-11-29T13:33:31.496Z",
-          "ended_at": null,
+          "ended_at": "2026-11-29T13:39:58.518Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "test",
-      "status": "pending",
-      "attempts": [],
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "ce45a52d-27fe-4b57-a7a7-94a5e26052cb",
+          "started_at": "2026-11-29T13:39:58.574Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     },
     {
@@ -458,8 +466,76 @@
       "reason": "user_input",
       "detail": "Awaiting commits",
       "started_at": "2026-11-29T13:38:10.509Z",
+      "ended_at": "2026-11-29T13:39:58.471Z",
+      "last_observed_at": "2026-11-29T13:39:58.471Z"
+    },
+    {
+      "id": "9f584c1a-052e-4476-8439-b33c553b60d4",
+      "stage_id": "implement",
+      "stage_attempt_id": "a9b268f0-836d-44ef-bd68-6e62e285b319",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T13:39:58.471Z",
+      "ended_at": "2026-11-29T13:39:58.518Z",
+      "last_observed_at": "2026-11-29T13:39:58.518Z"
+    },
+    {
+      "id": "45db7b5f-9658-4790-8e79-cb5c9e6ad47f",
+      "stage_id": "test",
+      "stage_attempt_id": "ce45a52d-27fe-4b57-a7a7-94a5e26052cb",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T13:39:58.574Z",
+      "ended_at": "2026-11-29T13:40:14.435Z",
+      "last_observed_at": "2026-11-29T13:40:14.435Z"
+    },
+    {
+      "id": "fd66f864-5772-4eae-bcaa-5245c0883cae",
+      "stage_id": "test",
+      "stage_attempt_id": "ce45a52d-27fe-4b57-a7a7-94a5e26052cb",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T13:40:14.435Z",
+      "ended_at": "2026-11-29T13:40:39.297Z",
+      "last_observed_at": "2026-11-29T13:40:39.297Z"
+    },
+    {
+      "id": "db41260f-3df0-40e6-935f-2680151fb9d1",
+      "stage_id": "test",
+      "stage_attempt_id": "ce45a52d-27fe-4b57-a7a7-94a5e26052cb",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting test sign-off",
+      "started_at": "2026-11-29T13:40:39.297Z",
+      "ended_at": "2026-11-29T13:42:11.431Z",
+      "last_observed_at": "2026-11-29T13:42:11.431Z"
+    },
+    {
+      "id": "0461fcc1-f1e0-438a-9107-1b5c281f4d1d",
+      "stage_id": "test",
+      "stage_attempt_id": "ce45a52d-27fe-4b57-a7a7-94a5e26052cb",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-29T13:42:11.431Z",
+      "ended_at": "2026-11-29T13:42:11.621Z",
+      "last_observed_at": "2026-11-29T13:42:11.621Z"
+    },
+    {
+      "id": "caa45f48-c136-4db6-be8a-bf0bd2664950",
+      "stage_id": "test",
+      "stage_attempt_id": "ce45a52d-27fe-4b57-a7a7-94a5e26052cb",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting commit",
+      "started_at": "2026-11-29T13:42:11.621Z",
       "ended_at": null,
-      "last_observed_at": "2026-11-29T13:38:10.509Z"
+      "last_observed_at": "2026-11-29T13:42:11.621Z"
     }
   ],
   "checks": [
@@ -632,21 +708,202 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "test-verify-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "ce45a52d-27fe-4b57-a7a7-94a5e26052cb",
+      "step": null,
+      "name": "mvn clean verify (pl) under JDK 17",
+      "kind": "test",
+      "started_at": "2026-11-29T13:40:06.432Z",
+      "ended_at": "2026-11-29T13:40:14.435Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for mvn clean verify (pl) under JDK 17",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-29T13:40:14.435Z"
+    },
+    {
+      "id": "test-ac-01-01",
+      "stage_id": "test",
+      "stage_attempt_id": "ce45a52d-27fe-4b57-a7a7-94a5e26052cb",
+      "step": null,
+      "name": "AC-1",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T13:40:27.530Z",
+      "ended_at": "2026-11-29T13:40:27.530Z",
+      "result": "passed",
+      "evidence_ref": "pom: com.accounting:pl, Java 17, Boot parent 3.5.16; mvn clean verify exit 0 under JDK 17",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-02-01",
+      "stage_id": "test",
+      "stage_attempt_id": "ce45a52d-27fe-4b57-a7a7-94a5e26052cb",
+      "step": null,
+      "name": "AC-2",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T13:40:27.600Z",
+      "ended_at": "2026-11-29T13:40:27.600Z",
+      "result": "passed",
+      "evidence_ref": "pom has web, data-jpa, liquibase-core, lombok, mysql-connector-j, ehcache; grep for security/redis: none",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-03-01",
+      "stage_id": "test",
+      "stage_attempt_id": "ce45a52d-27fe-4b57-a7a7-94a5e26052cb",
+      "step": null,
+      "name": "AC-3",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T13:40:27.657Z",
+      "ended_at": "2026-11-29T13:40:27.657Z",
+      "result": "passed",
+      "evidence_ref": "DummyController/Service/Repository in api.controller/service/repository; entity.Dummy has one field private Long id",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-04-01",
+      "stage_id": "test",
+      "stage_attempt_id": "ce45a52d-27fe-4b57-a7a7-94a5e26052cb",
+      "step": null,
+      "name": "AC-4",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T13:40:27.706Z",
+      "ended_at": "2026-11-29T13:40:27.706Z",
+      "result": "passed",
+      "evidence_ref": "schema.sql is Liquibase formatted SQL, change-log classpath:schema.sql; changeset pl:1 ran in test context",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-05-01",
+      "stage_id": "test",
+      "stage_attempt_id": "ce45a52d-27fe-4b57-a7a7-94a5e26052cb",
+      "step": null,
+      "name": "AC-5",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T13:40:27.764Z",
+      "ended_at": "2026-11-29T13:40:27.764Z",
+      "result": "passed",
+      "evidence_ref": "find pl -name application.properties: none; only application.yaml files",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-06-01",
+      "stage_id": "test",
+      "stage_attempt_id": "ce45a52d-27fe-4b57-a7a7-94a5e26052cb",
+      "step": null,
+      "name": "AC-6",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T13:40:27.825Z",
+      "ended_at": "2026-11-29T13:40:27.825Z",
+      "result": "passed",
+      "evidence_ref": "DummyApiTest: 1 test, 0 failures; POST /api/dummy then count in dummy table; H2 in-memory",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-07-01",
+      "stage_id": "test",
+      "stage_attempt_id": "ce45a52d-27fe-4b57-a7a7-94a5e26052cb",
+      "step": null,
+      "name": "AC-7",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T13:40:27.874Z",
+      "ended_at": "2026-11-29T13:40:27.874Z",
+      "result": "passed",
+      "evidence_ref": "only test class under pl/src/test is DummyApiTest.java",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-08-01",
+      "stage_id": "test",
+      "stage_attempt_id": "ce45a52d-27fe-4b57-a7a7-94a5e26052cb",
+      "step": null,
+      "name": "AC-8",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T13:40:27.928Z",
+      "ended_at": "2026-11-29T13:40:27.928Z",
+      "result": "passed",
+      "evidence_ref": "grep EnableCaching/@Cacheable/redis/springframework.security over pl/src and pom: none",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-09-01",
+      "stage_id": "test",
+      "stage_attempt_id": "ce45a52d-27fe-4b57-a7a7-94a5e26052cb",
+      "step": null,
+      "name": "AC-9",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T13:40:27.981Z",
+      "ended_at": "2026-11-29T13:40:27.981Z",
+      "result": "passed",
+      "evidence_ref": "git diff --name-only main...HEAD: 11 files under pl/, 4 under docs (story folder); no rest-helper dir",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-review-01",
+      "stage_id": "test",
+      "stage_attempt_id": "ce45a52d-27fe-4b57-a7a7-94a5e26052cb",
+      "step": null,
+      "name": "pl component review",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T13:40:42.566Z",
+      "ended_at": "2026-11-29T13:40:42.566Z",
+      "result": "passed",
+      "evidence_ref": "@pl read-only review of pl/src and pom against intent, AC-1..9 and conventions: verdict go, no findings",
+      "source": "worker",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-signoff-01",
+      "stage_id": "test",
+      "stage_attempt_id": "ce45a52d-27fe-4b57-a7a7-94a5e26052cb",
+      "step": null,
+      "name": "Test sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-11-29T13:42:11.479Z",
+      "ended_at": "2026-11-29T13:42:11.479Z",
+      "result": "passed",
+      "evidence_ref": "Developer replied \"go, move to Document\"",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-11-29T13:38:10.509Z",
+    "as_of": "2026-11-29T13:42:11.621Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 221.67499999999995,
-    "observed_wait_seconds": 5001.3,
+    "observed_work_seconds": 262.63499999999993,
+    "observed_wait_seconds": 5201.396000000001,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "unclassified_seconds": 151.13799999999992,
+    "unclassified_seconds": 151.1939999999995,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 2924.143,
+    "approval_wait_seconds": 3016.277,
     "failed_checks": 0,
     "first_pass_verification_rate": 1,
     "human_reported_seconds": null,
@@ -655,9 +912,9 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-11-29T13:38:10.448Z",
+    "as_of": "2026-11-29T13:42:11.556Z",
     "source": "2-report.md",
-    "source_sha256": "d60d34bcebf6b96dc4451ccbfc6149e33523b3320d1255da032d7d3769ad7630",
+    "source_sha256": "c2226a17687abcc8fc6b192076545d75ff76fab469bbb2e3cecc8b060f5ca8b6",
     "findings": {
       "total": 0,
       "by_kind": {
@@ -720,14 +977,14 @@
       "unticketed": 0
     },
     "tests": {
-      "written": null,
-      "passed": null,
-      "failed": null,
-      "skipped": null,
-      "scopes": 0
+      "written": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "scopes": 1
     },
     "test_runs": {
-      "recorded": 1,
+      "recorded": 2,
       "failed": 0,
       "errors": 0,
       "interrupted": 0
