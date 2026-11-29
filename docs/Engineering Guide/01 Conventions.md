@@ -5,12 +5,12 @@ title: Code Conventions
 description: Java, Spring, data and collaboration rules every module follows
 tags: [conventions, java, spring]
 generated: { by: artisyn-harness/4.2, at: 2026-11-29T11:00:00Z }
-updated: { by: artisyn-harness/4.2, at: 2026-11-29T11:00:00Z }
+updated: { by: process:dev-document, at: 2026-11-29T18:00:00Z }
 ---
 
 # Code Conventions
 
-Rules every module (`gl/`, `pl/`, `iv/`, `fa/`, `rp/`) follows. No module is scaffolded yet, so every rule below is a documented team decision, not an observed pattern, and none is enforced by tooling yet. Read `Documentation/01 Principles.md` for how docs are written.
+Rules every module (`gl/`, `pl/`, `iv/`, `fa/`, `rp/`) follows. Only `pl/` is scaffolded, so a rule is a documented team decision unless its Status says observed, and none is enforced by tooling yet. Read `Documentation/01 Principles.md` for how docs are written.
 
 ## Java and Spring
 
@@ -21,6 +21,7 @@ Rules every module (`gl/`, `pl/`, `iv/`, `fa/`, `rp/`) follows. No module is sca
 | DTOs                | Use a Java `record` for a DTO when no custom logic is expected, for example data fetched from the DB (part of an entity or a join result) and passed to a controller                                           | Confluence HD: Codding conventions | Documented team decision |
 | Boilerplate         | Use Lombok `@Getter` and `@Setter` on every object that is not a record                                                                                                                                        | Confluence HD: Codding conventions | Documented team decision |
 | Entities and models | Every class in the `entity` package has a counterpart in the `model` package. DTOs live in a separate `rest-helper` utility module imported as a pom dependency                                                | Confluence HD: Codding conventions | Documented team decision |
+| Schema init mode    | When `schema.sql` is the Liquibase changelog, set `spring.sql.init.mode: never`; otherwise Spring Boot runs it as its own SQL script                                                                           | HT-1 implementation             | Observed in HT-1      |
 | Mapping             | Use MapStruct. Add `mapstruct-processor` as an annotation processor and `lombok-mapstruct-binding`, listing Lombok before MapStruct in the processor path. Set default policies once in a shared `@MapperConfig`, not on every mapper | Confluence HD: Codding conventions | Documented team decision |
 
 ## Data, identity and time
@@ -34,7 +35,7 @@ Rules every module (`gl/`, `pl/`, `iv/`, `fa/`, `rp/`) follows. No module is sca
 
 ## Verification
 
-JUnit and Mockito are the planned test tools (Confluence HD: Technical stack). No build, test or lint command is configured yet; do not assume one.
+JUnit 5 with Spring Boot Test is in use in `pl/`: one Spring integration test on in-memory H2. Build and test the module from the repository root with `JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f pl/pom.xml clean verify`. Other modules have no command yet. No lint or typecheck command is configured; do not assume one. Mockito comes with `spring-boot-starter-test` and is planned for unit tests (Confluence HD: Technical stack); no test uses it yet.
 
 ## Collaboration
 
