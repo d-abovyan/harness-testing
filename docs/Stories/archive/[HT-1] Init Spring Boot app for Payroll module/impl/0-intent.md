@@ -12,7 +12,7 @@ updated: { by: process:dev-context, at: 2026-11-29T14:30:00Z }
 
 **Ticket:** HT-1 (Story, To Do, assigned to Davit Abovyan, labels implementation, payroll, spring-boot) · **Sub-task:** HT-3 "Initial setup", part of this work · **Date:** 2026-11-29
 
-**Sources:** Jira HT-1 and HT-3 (the detail of what to build is in HT-3) via `@scrum-master`; Confluence HD [Application overview](https://davitabovyan.atlassian.net/wiki/spaces/HD/pages/2997551166/Application+overview), Technical stack, Architecture decisions, Codding conventions; [PL container](../../../Target%20Architecture%20%28HLD%29/v1/Containers/PL.md); the developer's answers of 2026-11-29. No approved design exists.
+**Sources:** Jira HT-1 and HT-3 (the detail of what to build is in HT-3) via `@scrum-master`; Confluence HD [Application overview](https://davitabovyan.atlassian.net/wiki/spaces/HD/pages/2997551166/Application+overview), Technical stack, Architecture decisions, Codding conventions; [PL container](../../../../Target%20Architecture%20%28HLD%29/v1/Containers/PL.md); the developer's answers of 2026-11-29. No approved design exists.
 
 ## Problem
 

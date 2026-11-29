@@ -16,8 +16,8 @@ updated: { by: process:dev-context, at: 2026-11-29T13:30:00Z }
 | Branch | `feat/HT-1-init-pl-spring-boot-app` |
 | PR     | —                                                                                                              |
 | Author | davitabovyan                                                                                  |
-| Status | 🔄 In Progress _(→ ✅ Complete, set by Completion)_                                                            |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion 🔄 |
+| Status | ✅ Complete |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion ✅ |
 
 ## Progress
 
@@ -38,7 +38,7 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 7m 59s · Wait: 1h 30m 6s · Unclassified: 2m 31s
+Observed work: 9m 11s · Wait: 1h 35m 0s · Unclassified: 2m 31s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -47,8 +47,8 @@ Observed work: 7m 59s · Wait: 1h 30m 6s · Unclassified: 2m 31s
 | plan | 2026-11-29T12:57:10.127Z | 2026-11-29T13:31:48.736Z | 34m 39s | 26s | 34m 13s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | implement | 2026-11-29T13:33:31.496Z | 2026-11-29T13:39:58.518Z | 6m 27s | 2m 40s | 3m 38s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | test | 2026-11-29T13:39:58.574Z | 2026-11-29T13:42:56.864Z | 2m 58s | 41s | 2m 17s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| document | 2026-11-29T13:42:56.922Z | unavailable | unavailable | 3m 36s | 2m 39s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| document | 2026-11-29T13:42:56.922Z | 2026-11-29T13:51:30.152Z | 8m 33s | 3m 37s | 4m 57s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| completion | 2026-11-29T13:51:30.200Z | 2026-11-29T13:55:18.469Z | 3m 48s | 1m 11s | 2m 37s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 
 Quality (recorded inventory): findings 4 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written 1 · latest failed cases 0 · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
@@ -58,7 +58,7 @@ Quality (recorded inventory): findings 4 · open 0 · PR findings 0 · critical 
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 7m 59s · Wait: 1h 30m 6s · Unclassified: 2m 31s
+Observed work: 9m 11s · Wait: 1h 35m 0s · Unclassified: 2m 31s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -148,3 +148,10 @@ identified, not that docs were skipped; say so in a line below the table. -->
 | ---- | ----- | ---------- | --------- | ----- |
 
 Ceremony: HT-1 was already assigned to Davit Abovyan; transitioned To Do to In Progress via @scrum-master (estimate, sprint and epic checks waived: Kanban).
+
+## Completion
+
+- Date: 2026-11-29
+- Archived: `docs/Stories/archive/[HT-1] Init Spring Boot app for Payroll module/`
+- PR title: `feat(pl): add empty Spring Boot application for the payroll module`
+- External actions (approved by the developer): HT-1 and sub-task HT-3 moved to Done via `@scrum-master`; TD-1 filed as [HT-5](https://davitabovyan.atlassian.net/browse/HT-5), linked to HT-1.
