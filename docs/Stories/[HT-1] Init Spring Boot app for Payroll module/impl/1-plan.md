@@ -1,4 +1,5 @@
 ---
+id: b1514d3c
 type: Implementation Plan
 title: HT-1 Init Spring Boot app for Payroll module - Plan
 description: How the empty PL Spring Boot 3 application with one dummy API chain and its Spring test is built

@@ -1,4 +1,5 @@
 ---
+id: 333ff490
 type: Dev Intent
 title: HT-1 Init Spring Boot app for Payroll module - Intent
 description: What HT-1 asks for, for whom, its edges and the open questions, captured before planning
