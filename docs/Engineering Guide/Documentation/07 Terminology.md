@@ -5,7 +5,7 @@ title: Terminology
 description: Approved project terms and forbidden synonyms
 tags: [terminology, glossary]
 generated: { by: artisyn-harness/4.2, at: 2026-11-29T11:00:00Z }
-updated: { by: artisyn-harness/4.2, at: 2026-11-29T11:00:00Z }
+updated: { by: process:dev-document, at: 2026-11-30T11:03:39Z }
 ---
 
 # Terminology
@@ -42,3 +42,4 @@ A term stays out of this table if it's standard English, a well-known industry t
 | Counterparty | counterparty | partner, third party | Optional party on one side of a ledger record, managed in its own register | launch |
 | Group | group | dimension, tag | Optional revenue or cost center on one side of a ledger record, managed in its own register | launch |
 | Debit / Credit | Dt / Cr | left/right side | The two sides of a double-entry ledger record | launch |
+| Utilities library | utilities library | shared module, common module, commons, shared code | One of the build-time Maven libraries under `utilities/` (`rest-helper`, `exceptions`, `utils`) that modules import as a pom dependency. The only allowed code share between modules; not a module or container | docs/System Architecture (LLD)/utilities/00. Overview.md |

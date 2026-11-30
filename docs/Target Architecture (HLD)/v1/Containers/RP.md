@@ -5,7 +5,7 @@ title: RP - Reporting
 description: Container for the Reporting module
 tags: [hld, container, rp]
 generated: { by: artisyn-harness/4.2, at: 2026-11-29T11:00:00Z }
-updated: { by: artisyn-harness/4.2, at: 2026-11-29T11:00:00Z }
+updated: { by: process:dev-document, at: 2026-11-30T11:03:39Z }
 ---
 
 # RP - Reporting
@@ -25,4 +25,4 @@ Access is authorized by a JWT whose read and write masks carry one bit per RP ob
 ## Constraints
 
 - Entity ID format, UTC+4 dates and JWT authorization follow the cross-cutting decisions in [System Overview](../System%20Overview.md).
-- RP shares no code with other modules.
+- RP shares no code with other modules and uses no code from them. The one exception is the [utilities libraries](../System%20Overview.md#shared-libraries).
