@@ -30,7 +30,7 @@ Read `1-plan.md` (what was built, which layers, the acceptance criteria) and
 
 In this order, using only targets the project actually has:
 
-1. **Build** the changed scope. No build command is configured yet (no module is scaffolded); once a module exists, use its own Maven build and say which command ran. Never invent one.
+1. **Build** the changed scope. For `pl/`, run `JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f pl/pom.xml clean verify` from the repository root; for a utilities project (`rest-helper`, `exceptions`, `utils`), run `JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f utilities/<project>/pom.xml clean verify`. Say which command ran. Other modules have no command yet. Never invent one.
 2. **Prerequisites** the plan introduced, so the change can be exercised: DB
    migrations (Liquibase; no command configured yet) or seeds, caches, env vars.
 3. **Suites** for the affected projects and their dependents: typecheck, lint, unit,
