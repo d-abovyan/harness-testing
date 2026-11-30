@@ -5,7 +5,7 @@ title: PL - Payroll
 description: Container for employee registers, absences, timesheets, salary calculation and payslip delivery
 tags: [hld, container, pl, payroll]
 generated: { by: artisyn-harness/4.2, at: 2026-11-29T11:00:00Z }
-updated: { by: artisyn-harness/4.2, at: 2026-11-29T11:00:00Z }
+updated: { by: process:dev-document, at: 2026-11-30T11:03:39Z }
 ---
 
 # PL - Payroll
@@ -33,7 +33,7 @@ flowchart LR
 ```
 
 - **Registers:** departments, positions, contracts and employees.
-- **Absences:** recorded per employee as vacation, sick leave, paternity leave or unpaid leave.
+- **Absences:** recorded per employee as vacation, sick leave or unpaid leave.
 
 ## Primary flows
 
@@ -61,4 +61,4 @@ flowchart LR
 ## Constraints
 
 - Entity ID format, UTC+4 dates and JWT authorization follow the cross-cutting decisions in [System Overview](../System%20Overview.md).
-- PL shares no code with other modules.
+- PL shares no code with other modules and uses no code from them. The one exception is the [utilities libraries](../System%20Overview.md#shared-libraries).
