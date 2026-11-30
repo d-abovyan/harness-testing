@@ -16,13 +16,21 @@ updated: { by: process:dev-context, at: 2026-11-30T12:00:00Z }
 | PR     | —                                                                                                              |
 | Author | davitabovyan |
 | Status | 🔄 In Progress _(→ ✅ Complete, set by Completion)_                                                            |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan 🔄 · 🔨 Implement ⏳ · 🧪 Test ⏳ · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement 🔄 · 🧪 Test ⏳ · 📝 Document ⏳ · 🏁 Completion ⏳ |
 
 ## Progress
 
 | #   | Step         | Status     | Notes | Test | Docs |
 | --- | ------------ | ---------- | ----- | ---- | ---- |
-| 1   | _Step title_ | ⏳ Pending |       |      |      |
+| 1 | Tests (skipped: tests deferred by developer) | ⏭️ Skipped | | | |
+| 2 | exceptions: empty skeleton module | ⏳ Pending | | | |
+| 3 | utils: empty skeleton module | ⏳ Pending | | | |
+| 4 | rest-helper: module and package skeleton | ⏳ Pending | | | |
+| 5 | rest-helper: payroll enums | ⏳ Pending | | | |
+| 6 | rest-helper: payroll leaf records | ⏳ Pending | | | |
+| 7 | rest-helper: payroll Employee, Department, Contract | ⏳ Pending | | | |
+| 8 | rest-helper: payroll absence records | ⏳ Pending | | | |
+| 9 | rest-helper: Timesheet and Payslip | ⏳ Pending | | | |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -34,19 +42,19 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 56s · Wait: 54m 13s · Unclassified: 4s
+Observed work: 3m 14s · Wait: 1h 15m 0s · Unclassified: 7s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | context | 2026-11-30T08:48:13.452Z | 2026-11-30T09:27:45.870Z | 39m 32s | 43s | 38m 50s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| ceremony | 2026-11-30T09:27:49.891Z | unavailable | unavailable | 14s | 15m 24s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| plan | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| ceremony | 2026-11-30T09:27:49.891Z | 2026-11-30T09:44:48.894Z | 16m 59s | 14s | 16m 45s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| plan | 2026-11-30T09:44:51.954Z | unavailable | unavailable | 2m 17s | 19m 25s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | implement | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | test | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | document | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 
-Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 9 · open 3 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -54,7 +62,7 @@ Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 56s · Wait: 54m 13s · Unclassified: 4s
+Observed work: 3m 14s · Wait: 1h 15m 0s · Unclassified: 7s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -65,6 +73,15 @@ Observed work: 56s · Wait: 54m 13s · Unclassified: 4s
 
 | ID  | Stage | Origin | Kind | Deviation type | Severity | Classification | Finding | Evidence | Resolution | TD  | Decision |
 | --- | ----- | ------ | ---- | -------------- | -------- | -------------- | ------- | -------- | ---------- | --- | -------- |
+| RF-001 | plan | plan-audit | deviation | contradiction | medium | introduced | A shared build-time library conflicts with the HLD: PL.md:64 "PL shares no code with other modules", "independently built and deployed" (PL.md:15, GL.md:15), System Overview lists no shared library. Conventions:23 already names `rest-helper` as a pom dependency, so Conventions and HLD disagree. | architect review of 1-plan.md; HLD v1 PL.md:64, System Overview.md; Conventions.md:23 | open | — | Developer, 2026-11-30: update the HLD. `utilities` is the one exception allowed for other modules; modules still must not use code from other modules. Document stage amends PL.md, System Overview and the other module docs; set to doc-updated then. |
+| RF-002 | plan | plan-audit | design | — | low | introduced | `exceptions` and `utils` are not sanctioned in any doc and are empty. | architect review; Conventions.md names only `rest-helper` | accepted | — | Developer asked for both as empty skeletons (intent, 2026-11-30). Document stage records them with RF-001. |
+| RF-003 | plan | plan-audit | design | — | medium | introduced | `String uuid` on every record differs from the ID convention (Conventions:32: IDs are `Long`, fit `BIGINT`) and from the intent's own "ids are `Long`" line. | architect review; Conventions.md:32; 0-intent.md Constraints | accepted | — | Developer, 2026-11-30: the Long id from the DB is converted to hex and passed as a String in `uuid`, a pseudo UUID. Document stage notes it beside the Conventions ID rule. |
+| RF-004 | plan | plan-audit | docs | — | low | introduced | The HLD shows no module-to-module REST flows, but the DTOs exist for them; CLAUDE.md lists cross-module data flows as undecided. | architect review; System Overview.md | open | — | Document stage records that module-to-module REST calls are intended, with RF-001, if authorized. |
+| RF-005 | plan | plan-audit | design | — | low | introduced | No distribution path for the artifact (local `.m2`, registry or build order) and monorepo tooling is undecided. | architect review; CLAUDE.md | accepted | — | Out of scope: the plan stops at `verify`. Added as a planning decision in 1-plan.md (auto-applied, no scope change). |
+| RF-006 | plan | plan-audit | design | — | medium | introduced | `Department.head` / `Employee.contract` / `Contract.department` cycle; whole `Employee` (including `Payment.accountNumber`) travels inside `Department`. | architect review; 1-plan.md AC-13 | accepted | — | Developer, 2026-11-30: a reference to another DTO is that DTO's uuid as a String under the same field name (Department.head holds the Employee uuid). Plan changed; AC-13 rewritten. |
+| RF-007 | plan | plan-audit | docs | — | info | introduced | `ZonedDateTime` used per Conventions, but the UTC+4 serialisation zone is not stated for DTOs. | architect review; Conventions.md:33 | accepted | — | Zone handling belongs to the later `base` implementation; noted as a planning decision in 1-plan.md (auto-applied, no scope change). |
+| RF-008 | plan | plan-audit | docs | — | low | introduced | PL.md lists vacation, sick leave, paternity leave and unpaid leave; the DTOs have no paternity type (ticket has MATERNITY_LEAVE only). | architect review; PL.md:36 | open | — | Developer, 2026-11-30: remove paternity leave from PL.md. Document stage does it; set to doc-updated then. |
+| RF-009 | plan | plan-audit | design | — | info | introduced | Record component `Boolean isDocumented` yields accessor `isDocumented()`, awkward for bean-style JSON naming. | architect review; ticket field name | accepted | — | Developer, 2026-11-30: rename to `documented`, and apply the same to other components where applicable; none other starts with `is`. Plan changed. |
 
 <!-- One row per underlying issue; see patterns/review-gate.md. Empty means no recorded findings, not proof of review. -->
 
