@@ -15,8 +15,8 @@ updated: { by: process:dev-context, at: 2026-11-30T13:01:36Z }
 | Branch | `chore/HT-5-update-stale-build-command-references` |
 | PR     | —                                                                                                              |
 | Author | davitabovyan |
-| Status | 🔄 In Progress _(→ ✅ Complete, set by Completion)_                                                            |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion 🔄 |
+| Status | ✅ Complete |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion ✅ |
 
 ## Progress
 
@@ -39,7 +39,7 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 3m 44s · Wait: 1h 2m 43s · Unclassified: 19s
+Observed work: 4m 22s · Wait: 1h 6m 24s · Unclassified: 16s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -48,8 +48,8 @@ Observed work: 3m 44s · Wait: 1h 2m 43s · Unclassified: 19s
 | plan | 2026-11-30T13:58:06.285Z | 2026-11-30T14:03:03.075Z | 4m 57s | 34s | 4m 23s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | implement | 2026-11-30T14:03:03.132Z | 2026-11-30T14:05:09.082Z | 2m 6s | 51s | 59s | unavailable | unavailable | from_tracking_start | 1 | 1 | ⚠️ failed check |
 | test | 2026-11-30T14:05:09.149Z | 2026-11-30T14:07:38.004Z | 2m 29s | 58s | 1m 31s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| document | 2026-11-30T14:07:38.080Z | unavailable | unavailable | 16s | 26s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| document | 2026-11-30T14:07:38.080Z | 2026-11-30T14:11:27.867Z | 3m 50s | 19s | 3m 30s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| completion | 2026-11-30T14:11:27.925Z | 2026-11-30T14:12:38.975Z | 1m 11s | 34s | 37s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 
 Quality (recorded inventory): findings 1 · open 0 · PR findings 1 · critical 0 · debt 0 · tests written 0 · latest failed cases 0 · failed test runs 1. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
@@ -59,7 +59,7 @@ Quality (recorded inventory): findings 1 · open 0 · PR findings 1 · critical 
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 3m 44s · Wait: 1h 2m 43s · Unclassified: 19s
+Observed work: 4m 22s · Wait: 1h 6m 24s · Unclassified: 16s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -148,3 +148,10 @@ Deviation audit: `@architect` not run. The change touches no code, container, da
 
 | Date | Phase | Human time | AI tokens | Notes |
 | ---- | ----- | ---------- | --------- | ----- |
+
+## Completion
+
+- Date: 2026-11-30
+- Archive: `docs/Stories/archive/[HT-5] Update stale build command references/`
+- PR title: `docs(harness): state the PL build command in harness files and README`
+- External actions: HT-5 moved In Progress to Done through `@scrum-master` (developer approved); no tech debt tickets, no worklog.

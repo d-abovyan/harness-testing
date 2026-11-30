@@ -7,7 +7,7 @@
   "ticket_created_at": null,
   "ticket_created_source": null,
   "started_at": "2026-11-30T13:01:36.871Z",
-  "completed_at": null,
+  "completed_at": "2026-11-30T14:12:39.055Z",
   "coverage": "from_tracking_start",
   "stages": [
     {
@@ -84,22 +84,30 @@
     },
     {
       "id": "document",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "212f0e4e-b659-45f8-b272-c5b9b9bf4875",
           "started_at": "2026-11-30T14:07:38.080Z",
-          "ended_at": null,
+          "ended_at": "2026-11-30T14:11:27.867Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "completion",
-      "status": "pending",
-      "attempts": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "f382ee39-945d-441e-9805-ea606e3519cf",
+          "started_at": "2026-11-30T14:11:27.925Z",
+          "ended_at": "2026-11-30T14:12:38.975Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
       "flags": []
     }
   ],
@@ -801,8 +809,53 @@
       "reason": "user_input",
       "detail": "Awaiting commit",
       "started_at": "2026-11-30T14:08:23.052Z",
-      "ended_at": null,
-      "last_observed_at": "2026-11-30T14:08:23.052Z"
+      "ended_at": "2026-11-30T14:11:27.752Z",
+      "last_observed_at": "2026-11-30T14:11:27.752Z"
+    },
+    {
+      "id": "3af9ada2-5113-4709-aea2-a2aa9bbad769",
+      "stage_id": "document",
+      "stage_attempt_id": "212f0e4e-b659-45f8-b272-c5b9b9bf4875",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-11-30T14:11:27.752Z",
+      "ended_at": "2026-11-30T14:11:27.867Z",
+      "last_observed_at": "2026-11-30T14:11:27.867Z"
+    },
+    {
+      "id": "76646d17-5ecc-4462-9ce5-a319a0ab35ac",
+      "stage_id": "completion",
+      "stage_attempt_id": "f382ee39-945d-441e-9805-ea606e3519cf",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-11-30T14:11:27.925Z",
+      "ended_at": "2026-11-30T14:11:44.202Z",
+      "last_observed_at": "2026-11-30T14:11:44.202Z"
+    },
+    {
+      "id": "a800eeff-b898-4335-902a-a6d4e0f22660",
+      "stage_id": "completion",
+      "stage_attempt_id": "f382ee39-945d-441e-9805-ea606e3519cf",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting completion sign-off",
+      "started_at": "2026-11-30T14:11:44.202Z",
+      "ended_at": "2026-11-30T14:12:21.039Z",
+      "last_observed_at": "2026-11-30T14:12:21.039Z"
+    },
+    {
+      "id": "e627009f-e2b4-4be9-b3ac-951c538ae1bb",
+      "stage_id": "completion",
+      "stage_attempt_id": "f382ee39-945d-441e-9805-ea606e3519cf",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-11-30T14:12:21.039Z",
+      "ended_at": "2026-11-30T14:12:38.975Z",
+      "last_observed_at": "2026-11-30T14:12:38.975Z"
     }
   ],
   "checks": [
@@ -1182,21 +1235,51 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "document-commit-01",
+      "stage_id": "document",
+      "stage_attempt_id": "212f0e4e-b659-45f8-b272-c5b9b9bf4875",
+      "step": null,
+      "name": "Document commit",
+      "kind": "acceptance",
+      "started_at": "2026-11-30T14:11:27.807Z",
+      "ended_at": "2026-11-30T14:11:27.807Z",
+      "result": "passed",
+      "evidence_ref": "2311ee8 present, worktree clean",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "completion-signoff-01",
+      "stage_id": "completion",
+      "stage_attempt_id": "f382ee39-945d-441e-9805-ea606e3519cf",
+      "step": null,
+      "name": "Completion sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-11-30T14:12:21.102Z",
+      "ended_at": "2026-11-30T14:12:21.102Z",
+      "result": "passed",
+      "evidence_ref": "Developer: 'yes' to moving HT-5 to Done (no tech debt tickets)",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-11-30T14:08:23.053Z",
+    "as_of": "2026-11-30T14:12:39.144Z",
     "lead_time_seconds": null,
-    "cycle_time_seconds": null,
-    "observed_work_seconds": 227.404,
-    "observed_wait_seconds": 3762.5820000000003,
+    "cycle_time_seconds": 4262.184,
+    "observed_work_seconds": 261.73199999999997,
+    "observed_wait_seconds": 3984.119,
     "open_work_seconds": 0,
-    "open_wait_seconds": 0.001,
-    "unclassified_seconds": 16.255999999999606,
+    "open_wait_seconds": 0,
+    "unclassified_seconds": 16.393999999999778,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 3586.9990000000003,
+    "approval_wait_seconds": 3623.8360000000002,
     "failed_checks": 1,
     "first_pass_verification_rate": 0.8,
     "human_reported_seconds": null,
@@ -1205,7 +1288,7 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-11-30T14:08:22.990Z",
+    "as_of": "2026-11-30T14:12:39.140Z",
     "source": "2-report.md",
     "source_sha256": "3b9fb55afb976b27acb9461d2f944476987e9009e2a8134c4ae3040f350b440d",
     "findings": {
