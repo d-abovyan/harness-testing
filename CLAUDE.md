@@ -2,7 +2,7 @@
 
 ## Why
 
-Accounting application for small non-retail companies: accounting teams of up to 5 users, up to 1,000 employees (payroll) and up to 1,000 transactions a day (general ledger). It has five modules (GL, PL, IV, FA, RP), each its own codebase and deployment unit. This repo is greenfield: no module is scaffolded yet, and the AI-first engineering harness (skills, agents, docs) is installed to build it ticket by ticket.
+Accounting application for small non-retail companies: accounting teams of up to 5 users, up to 1,000 employees (payroll) and up to 1,000 transactions a day (general ledger). It has five modules (GL, PL, IV, FA, RP), each its own codebase and deployment unit. This repo is mostly greenfield: only the PL module (`pl/`) is scaffolded (Spring Boot skeleton), the others are not, and the AI-first engineering harness (skills, agents, docs) is installed to build it ticket by ticket.
 
 Product context: Confluence space HD (https://davitabovyan.atlassian.net/wiki/spaces/HD/overview), starting from "Application overview".
 
@@ -15,7 +15,7 @@ Read `docs/Engineering Guide/01 Conventions.md`. Hard stops:
 - Never run guarded commands yourself — present them for the developer: `git push`, any deployment, Liquibase updates against a non-local database.
 - Never hardcode secrets, tenant ids or environment-specific values.
 - Commits follow Conventional Commits `<type>(<scope>): <what>`; branches `<type>/<ticket>-<slug>`. Ticket prefix: `HT`.
-- Build tool is Maven. No build or test command is configured yet; never invent one.
+- Build tool is Maven, JDK 17. For `pl/` build and test with `JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f pl/pom.xml clean verify` from the repo root. Other modules have no command yet; never invent one.
 
 ### Architecture
 
@@ -29,7 +29,7 @@ Read `docs/Engineering Guide/01 Conventions.md`. Hard stops:
 
 Stack for every module: Java 17, Spring 6 / Spring Boot 3, Maven, Lombok, Hibernate ORM on MySQL 8, Liquibase, EhCache, Redis (sync between running instances), JUnit and Mockito, Docker and Docker Compose. Security is a JWT with a 1-day TTL carrying per-object read/write bit masks; the tenant id comes from the JWT. Cloud provider, monorepo tooling and cross-module data flows are undecided.
 
-Active HLD: find the version through `docs/Target Architecture (HLD)/README.md`. LLD: `docs/Low Level Design/`.
+Active HLD: find the version through `docs/Target Architecture (HLD)/README.md`. LLD: `docs/System Architecture (LLD)/` (PL has an overview; `pl/` is the only scaffolded module, the rest are not).
 
 ### NFRs
 
