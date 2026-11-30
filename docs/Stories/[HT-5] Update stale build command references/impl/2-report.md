@@ -16,18 +16,18 @@ updated: { by: process:dev-context, at: 2026-11-30T13:01:36Z }
 | PR     | —                                                                                                              |
 | Author | davitabovyan |
 | Status | 🔄 In Progress _(→ ✅ Complete, set by Completion)_                                                            |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement 🔄 · 🧪 Test ⏳ · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test 🔄 · 📝 Document ⏳ · 🏁 Completion ⏳ |
 
 ## Progress
 
 | #   | Step         | Status     | Notes | Test | Docs |
 | --- | ------------ | ---------- | ----- | ---- | ---- |
 | 1   | Tests: skipped (Markdown only, grep-verified) | ⏭️ Skipped |       | —    | —    |
-| 2   | `@pl` agent: state the PL build command | ⏳ Pending |       |      |      |
-| 3   | `@onboarding` agent: install step names the build command | ⏳ Pending |       |      |      |
-| 4   | `/dev test` reference: state the build command | ⏳ Pending |       |      |      |
-| 5   | `README.md`: state the run and build command | ⏳ Pending |       |      |      |
-| 6   | Cross-check all edited files | ⏳ Pending |       |      |      |
+| 2   | `@pl` agent: state the PL build command | ✅ Done | PL command replaces stale text; lint/typecheck still none |      |      |
+| 3   | `@onboarding` agent: install step names the build command | ✅ Done | Install step names PL command, other modules none; env/URL table left as is |      |      |
+| 4   | `/dev test` reference: state the build command | ✅ Done | PL and utilities commands added; Never invent one kept |      |      |
+| 5   | `README.md`: state the run and build command | ✅ Done | Line 3 and Run locally updated; no run command added |      |      |
+| 6   | Cross-check all edited files | ✅ Done | Command in 5 files; only 4 expected files changed |      |      |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -39,19 +39,19 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 1m 39s · Wait: 58m 52s · Unclassified: 0s
+Observed work: 2m 30s · Wait: 1h 0m 15s · Unclassified: 16s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | context | 2026-11-30T13:01:36.871Z | 2026-11-30T13:55:54.164Z | 54m 17s | 24s | 53m 53s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | ceremony | 2026-11-30T13:55:54.226Z | 2026-11-30T13:58:06.218Z | 2m 12s | 41s | 1m 31s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| plan | 2026-11-30T13:58:06.285Z | unavailable | unavailable | 34s | 3m 28s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| implement | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| plan | 2026-11-30T13:58:06.285Z | 2026-11-30T14:03:03.075Z | 4m 57s | 34s | 4m 23s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| implement | 2026-11-30T14:03:03.132Z | unavailable | unavailable | 50s | 28s | unavailable | unavailable | from_tracking_start | 1 | 1 | ⚠️ failed check |
 | test | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | document | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 
-Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 1. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -59,11 +59,15 @@ Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 1m 39s · Wait: 58m 52s · Unclassified: 0s
+Observed work: 2m 30s · Wait: 1h 0m 15s · Unclassified: 16s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
+| step-02: Plan step 2 | 2026-11-30T14:03:09.503Z | 2026-11-30T14:03:18.043Z | 9s | 9s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-03: Plan step 3 | 2026-11-30T14:03:24.029Z | 2026-11-30T14:03:29.508Z | 5s | 5s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-04: Plan step 4 | 2026-11-30T14:03:29.569Z | 2026-11-30T14:03:34.688Z | 5s | 5s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-05: Plan step 5 | 2026-11-30T14:03:34.760Z | 2026-11-30T14:03:38.070Z | 3s | 3s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-06: Plan step 6 | 2026-11-30T14:03:38.134Z | 2026-11-30T14:03:59.703Z | 22s | 22s | 0s | unavailable | unavailable | from_tracking_start | 1 | 1 | ⚠️ failed check |
 <!-- dev-metrics-step:end -->
 
 ## Review Findings
@@ -78,6 +82,23 @@ Observed work: 1m 39s · Wait: 58m 52s · Unclassified: 0s
 - Ceremony: HT-5 moved To Do to In Progress; assignee left as is (already Davit Abovyan; the authenticated account could not be matched by id).
 
 _Added for every step — a brief confirmation for smooth steps, detailed notes for surprises, workarounds, or decisions made._
+
+- Ceremony: HT-5 moved To Do to In Progress; assignee left as is (already Davit Abovyan; the authenticated account could not be matched by id).
+
+### Step 2 — `@pl` agent
+Replaced the "not configured yet (module not scaffolded)" sentence in `.claude/agents/pl.md:14` with the PL command; lint and typecheck stay "none configured". Verified by grep (step-02-test-run-01).
+
+### Step 3 — `@onboarding` agent
+`.claude/agents/onboarding.md:31` now names the PL command and says other modules have none. The first-run table is unchanged on purpose: its columns are env file and local URL, and `pl/README.md` documents neither (plan decision, differs from the intent's "build cell" wording). Verified by grep (step-03-test-run-01).
+
+### Step 4 — `/dev test` reference
+`05-test.md:33` names the PL command and the `utilities/<project>` command (taken from `docs/Engineering Guide/01 Conventions.md`) and keeps "Never invent one". Verified by grep (step-04-test-run-01).
+
+### Step 5 — README
+`README.md` line 3 and "Run locally" updated; no run command added since none is documented. Verified by grep (step-05-test-run-01).
+
+### Step 6 — Cross-check
+The first run (step-06-test-run-01) failed because of my check script, not the files: macOS `wc -l` pads its output with spaces, so `"       5" = 5` was false. Fixed the comparison with `tr -d " "` and re-ran as step-06-test-run-02, which passed: the command string is in all five files and only the four expected files changed.
 
 ## Tech Debt
 
