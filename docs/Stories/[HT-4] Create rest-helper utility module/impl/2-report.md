@@ -16,21 +16,21 @@ updated: { by: process:dev-context, at: 2026-11-30T12:00:00Z }
 | PR     | —                                                                                                              |
 | Author | davitabovyan |
 | Status | 🔄 In Progress _(→ ✅ Complete, set by Completion)_                                                            |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement 🔄 · 🧪 Test ⏳ · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test 🔄 · 📝 Document ⏳ · 🏁 Completion ⏳ |
 
 ## Progress
 
 | #   | Step         | Status     | Notes | Test | Docs |
 | --- | ------------ | ---------- | ----- | ---- | ---- |
 | 1 | Tests (skipped: tests deferred by developer) | ⏭️ Skipped | | | |
-| 2 | exceptions: empty skeleton module | ⏳ Pending | | | |
-| 3 | utils: empty skeleton module | ⏳ Pending | | | |
-| 4 | rest-helper: module and package skeleton | ⏳ Pending | | | |
-| 5 | rest-helper: payroll enums | ⏳ Pending | | | |
-| 6 | rest-helper: payroll leaf records | ⏳ Pending | | | |
-| 7 | rest-helper: payroll Employee, Department, Contract | ⏳ Pending | | | |
-| 8 | rest-helper: payroll absence records | ⏳ Pending | | | |
-| 9 | rest-helper: Timesheet and Payslip | ⏳ Pending | | | |
+| 2 | exceptions: empty skeleton module | ✅ Done | `utilities/exceptions` pom only | | |
+| 3 | utils: empty skeleton module | ✅ Done | `utilities/utils` pom only | | |
+| 4 | rest-helper: module and package skeleton | ✅ Done | `rest-helper` pom + 20 package-info files, `utilities/.gitignore` | | |
+| 5 | rest-helper: payroll enums | ✅ Done | 4 enums in `enums` | | |
+| 6 | rest-helper: payroll leaf records | ✅ Done | Position, City, Address, Payment, Period | | |
+| 7 | rest-helper: payroll Employee, Department, Contract | ✅ Done | Department, Contract, Employee; references are String uuids | | |
+| 8 | rest-helper: payroll absence records | ✅ Done | Absence, Vacation, SickLeave, UnpaidLeave; `documented` | | |
+| 9 | rest-helper: Timesheet and Payslip | ✅ Done | Timesheet (31 day fields), Payslip (Long money) | | |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -42,14 +42,14 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 3m 14s · Wait: 1h 15m 0s · Unclassified: 7s
+Observed work: 4m 44s · Wait: 1h 19m 39s · Unclassified: 13s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | context | 2026-11-30T08:48:13.452Z | 2026-11-30T09:27:45.870Z | 39m 32s | 43s | 38m 50s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | ceremony | 2026-11-30T09:27:49.891Z | 2026-11-30T09:44:48.894Z | 16m 59s | 14s | 16m 45s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| plan | 2026-11-30T09:44:51.954Z | unavailable | unavailable | 2m 17s | 19m 25s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| implement | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| plan | 2026-11-30T09:44:51.954Z | 2026-11-30T10:08:01.484Z | 23m 10s | 2m 17s | 20m 52s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| implement | 2026-11-30T10:08:01.540Z | unavailable | unavailable | 1m 30s | 3m 12s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | test | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | document | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
@@ -62,11 +62,18 @@ Quality (recorded inventory): findings 9 · open 3 · PR findings 0 · critical 
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 3m 14s · Wait: 1h 15m 0s · Unclassified: 7s
+Observed work: 4m 44s · Wait: 1h 19m 39s · Unclassified: 13s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
+| step-02: exceptions: empty skeleton module | 2026-11-30T10:08:08.367Z | 2026-11-30T10:08:16.587Z | 8s | 8s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-03: utils: empty skeleton module | 2026-11-30T10:08:16.645Z | 2026-11-30T10:08:25.139Z | 8s | 8s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-04: rest-helper: module and package skeleton | 2026-11-30T10:08:25.199Z | 2026-11-30T10:08:33.648Z | 8s | 8s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-05: rest-helper: payroll enums | 2026-11-30T10:08:33.708Z | 2026-11-30T10:08:42.910Z | 9s | 9s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-06: rest-helper: payroll leaf records | 2026-11-30T10:08:47.977Z | 2026-11-30T10:08:56.848Z | 9s | 9s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-07: rest-helper: payroll Employee, Department, Contract | 2026-11-30T10:08:56.911Z | 2026-11-30T10:09:05.802Z | 9s | 9s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-08: rest-helper: payroll absence records | 2026-11-30T10:09:05.856Z | 2026-11-30T10:09:17.734Z | 12s | 12s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-09: rest-helper: payroll Timesheet and Payslip | 2026-11-30T10:09:17.795Z | 2026-11-30T10:09:37.062Z | 19s | 19s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 <!-- dev-metrics-step:end -->
 
 ## Review Findings
@@ -89,7 +96,41 @@ Observed work: 3m 14s · Wait: 1h 15m 0s · Unclassified: 7s
 
 - Ceremony: HT-4 was already assigned to the developer; the readiness check (no Original Estimate or Sprint) was overridden on the developer's instruction and HT-4 moved to In Progress. HT-2 was also assigned to the developer on request.
 
-_Added for every step — a brief confirmation for smooth steps, detailed notes for surprises, workarounds, or decisions made._
+### Step 2 — exceptions: empty skeleton module
+
+Pom only; `mvn clean verify` passes, jar holds only `META-INF`.
+
+### Step 3 — utils: empty skeleton module
+
+Pom only; build passes, 0 classes in the jar.
+
+### Step 4 — rest-helper: module and package skeleton
+
+Pom plus 20 `package-info.java` files (5 applications x `base`, `enums`, `dto`, `rest`); build passes, no `enum` directory.
+
+### Step 5 — rest-helper: payroll enums
+
+Four enums, constants as in the ticket (checked with `javap`).
+
+### Step 6 — rest-helper: payroll leaf records
+
+Position, City, Address, Payment, Period. `Address.city` is a String uuid (RF-006).
+
+### Step 7 — rest-helper: payroll Employee, Department, Contract
+
+All references are String uuids; `Contract.positions` is `Set<String>`.
+
+### Step 8 — rest-helper: payroll absence records
+
+Absence fields repeated in Vacation, SickLeave and UnpaidLeave; `Vacation.type` named by the implementation, `SickLeave.documented` per RF-009.
+
+### Step 9 — rest-helper: payroll Timesheet and Payslip
+
+31 `Integer dayN` components; `Payslip` money fields `Long`, hours `Integer`. Final sweep: 14 records in `dto`, 20 packages in the jar, no `extends`/`implements`, nothing changed outside `utilities/` and the story folder.
+
+### Metrics incident (step registration)
+
+The step titles were first registered one position off (a zsh array index slip), and the metrics CLI cannot rename a step. No work had been recorded on those steps, so `stat.json` was restored from the Plan commit and the resume, plan-complete and implement-start events were replayed; steps were then registered correctly. Plan's completion time and the commit wait are therefore recorded at replay time. The pre-restore file was kept in the session scratchpad only.
 
 ## Tech Debt
 
