@@ -7,7 +7,7 @@
   "ticket_created_at": null,
   "ticket_created_source": null,
   "started_at": "2026-11-30T08:48:13.452Z",
-  "completed_at": null,
+  "completed_at": "2026-11-30T11:32:06.844Z",
   "coverage": "from_tracking_start",
   "stages": [
     {
@@ -84,22 +84,30 @@
     },
     {
       "id": "document",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "5d9e24ad-e502-459a-915d-8af1e48fa5c6",
           "started_at": "2026-11-30T10:28:48.650Z",
-          "ended_at": null,
+          "ended_at": "2026-11-30T11:25:59.816Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "completion",
-      "status": "pending",
-      "attempts": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "fdce7c46-0e4b-4b1e-9c50-4fef1ff24094",
+          "started_at": "2026-11-30T11:26:06.956Z",
+          "ended_at": "2026-11-30T11:32:06.774Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
       "flags": []
     }
   ],
@@ -1171,8 +1179,76 @@
       "reason": "user_input",
       "detail": "Awaiting commit (document)",
       "started_at": "2026-11-30T11:24:39.152Z",
-      "ended_at": null,
-      "last_observed_at": "2026-11-30T11:24:39.152Z"
+      "ended_at": "2026-11-30T11:25:59.761Z",
+      "last_observed_at": "2026-11-30T11:25:59.761Z"
+    },
+    {
+      "id": "43278796-d21d-4677-883d-b94911a78756",
+      "stage_id": "document",
+      "stage_attempt_id": "5d9e24ad-e502-459a-915d-8af1e48fa5c6",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-11-30T11:25:59.761Z",
+      "ended_at": "2026-11-30T11:25:59.816Z",
+      "last_observed_at": "2026-11-30T11:25:59.816Z"
+    },
+    {
+      "id": "c1eec550-c1b1-4d8b-940f-8ccdad627db1",
+      "stage_id": "completion",
+      "stage_attempt_id": "fdce7c46-0e4b-4b1e-9c50-4fef1ff24094",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-11-30T11:26:06.956Z",
+      "ended_at": "2026-11-30T11:26:25.986Z",
+      "last_observed_at": "2026-11-30T11:26:25.986Z"
+    },
+    {
+      "id": "9c6c3fef-90f3-4adf-bf85-e95b8af955bc",
+      "stage_id": "completion",
+      "stage_attempt_id": "fdce7c46-0e4b-4b1e-9c50-4fef1ff24094",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting completion sign-off",
+      "started_at": "2026-11-30T11:26:25.986Z",
+      "ended_at": "2026-11-30T11:29:08.274Z",
+      "last_observed_at": "2026-11-30T11:29:08.274Z"
+    },
+    {
+      "id": "530204db-754c-4010-b5ad-ad06211134b8",
+      "stage_id": "completion",
+      "stage_attempt_id": "fdce7c46-0e4b-4b1e-9c50-4fef1ff24094",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-11-30T11:29:08.274Z",
+      "ended_at": "2026-11-30T11:29:18.769Z",
+      "last_observed_at": "2026-11-30T11:29:18.769Z"
+    },
+    {
+      "id": "86ca732a-ff63-403d-a424-c6330f881bf3",
+      "stage_id": "completion",
+      "stage_attempt_id": "fdce7c46-0e4b-4b1e-9c50-4fef1ff24094",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "HT-4 Done blocked: no estimate",
+      "started_at": "2026-11-30T11:29:18.769Z",
+      "ended_at": "2026-11-30T11:31:50.821Z",
+      "last_observed_at": "2026-11-30T11:31:50.821Z"
+    },
+    {
+      "id": "0d6f28e1-715c-4f44-b7b3-fe4f657fd484",
+      "stage_id": "completion",
+      "stage_attempt_id": "fdce7c46-0e4b-4b1e-9c50-4fef1ff24094",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-11-30T11:31:50.821Z",
+      "ended_at": "2026-11-30T11:32:06.774Z",
+      "last_observed_at": "2026-11-30T11:32:06.774Z"
     }
   ],
   "checks": [
@@ -1594,21 +1670,36 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "completion-signoff-01",
+      "stage_id": "completion",
+      "stage_attempt_id": "fdce7c46-0e4b-4b1e-9c50-4fef1ff24094",
+      "step": null,
+      "name": "Completion sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-11-30T11:29:08.332Z",
+      "ended_at": "2026-11-30T11:29:08.332Z",
+      "result": "passed",
+      "evidence_ref": "Developer: \"yes\" to moving HT-4 to Done (HT-6 already holds TD-1)",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-11-30T11:24:39.153Z",
+    "as_of": "2026-11-30T11:32:07.042Z",
     "lead_time_seconds": null,
-    "cycle_time_seconds": null,
-    "observed_work_seconds": 1281.007,
-    "observed_wait_seconds": 8085.247000000001,
+    "cycle_time_seconds": 9833.392,
+    "observed_work_seconds": 1326.54,
+    "observed_wait_seconds": 8480.196000000002,
     "open_work_seconds": 0,
-    "open_wait_seconds": 0.001,
-    "unclassified_seconds": 19.495999999999388,
+    "open_wait_seconds": 0,
+    "unclassified_seconds": 26.705999999996493,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 7876.548000000001,
+    "approval_wait_seconds": 8038.836000000001,
     "failed_checks": 1,
     "first_pass_verification_rate": 1,
     "human_reported_seconds": null,
@@ -1617,7 +1708,7 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-11-30T11:24:39.086Z",
+    "as_of": "2026-11-30T11:32:07.038Z",
     "source": "2-report.md",
     "source_sha256": "aaa7dd02f5c9a54cdf44f1361d6490b2e61d3bb6f2a2acdaac938cc6694dff4d",
     "findings": {

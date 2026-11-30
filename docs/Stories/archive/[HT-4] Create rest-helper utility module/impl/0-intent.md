@@ -11,7 +11,7 @@ updated: { by: process:dev-context, at: 2026-11-30T12:40:00Z }
 
 **Ticket:** HT-4 (Story, To Do, assigned to Davit Abovyan, labels implementation, rest-helper, spring-boot) · **Date:** 2026-11-30
 
-**Sources:** Jira HT-4 via `@scrum-master` (no acceptance criteria, no linked tickets, no Confluence links); [Code Conventions](../../../Engineering%20Guide/01%20Conventions.md) (DTOs live in a `rest-helper` module imported as a pom dependency); [System Overview](../../../Target%20Architecture%20%28HLD%29/v1/System%20Overview.md); the archived [HT-1 intent](../../archive/%5BHT-1%5D%20Init%20Spring%20Boot%20app%20for%20Payroll%20module/impl/0-intent.md), which deferred `rest-helper` to this ticket. No approved design exists. The developer's answers of 2026-11-30 (below) override the ticket where they differ.
+**Sources:** Jira HT-4 via `@scrum-master` (no acceptance criteria, no linked tickets, no Confluence links); [Code Conventions](../../../../Engineering%20Guide/01%20Conventions.md) (DTOs live in a `rest-helper` module imported as a pom dependency); [System Overview](../../../../Target%20Architecture%20%28HLD%29/v1/System%20Overview.md); the archived [HT-1 intent](../../%5BHT-1%5D%20Init%20Spring%20Boot%20app%20for%20Payroll%20module/impl/0-intent.md), which deferred `rest-helper` to this ticket. No approved design exists. The developer's answers of 2026-11-30 (below) override the ticket where they differ.
 
 ## Problem
 
