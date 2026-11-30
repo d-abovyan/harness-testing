@@ -185,3 +185,9 @@ Skipped because the developer deferred tests to a later ticket ("test will be ad
 >
 > Run (final sweep): `ls utilities/rest-helper/target/classes/com/accounting/resthelper/payroll/v1/dto | wc -l`, then `unzip -l utilities/rest-helper/target/rest-helper-0.0.1-SNAPSHOT.jar | grep -c 'v1/dto/.*class'`, then `git status --short`
 > Expected: 14, then 14, then only files under `utilities/` and the story folder (`AC-14`)
+
+## Addendum 1 — lowercase package names (2026-11-30)
+
+Added after approval, on the developer's instruction at Test sign-off: Java package names are all lowercase in every module, whatever the ticket says. In this plan the application packages `generalLedger` and `fixedAssets` (Solution, AC-4, Step 4) are therefore `generalledger` and `fixedassets`; `payroll`, `inventory` and `report` are unchanged. Class, record and field names keep normal Java casing. The original text above is unchanged.
+
+- [ ] `AC-16` — No directory under `utilities/*/src` and no `package` declaration contains an uppercase letter.

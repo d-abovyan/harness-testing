@@ -16,21 +16,21 @@ updated: { by: process:dev-context, at: 2026-11-30T12:00:00Z }
 | PR     | —                                                                                                              |
 | Author | davitabovyan |
 | Status | 🔄 In Progress _(→ ✅ Complete, set by Completion)_                                                            |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test 🔄 · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document 🔄 · 🏁 Completion ⏳ |
 
 ## Progress
 
 | #   | Step         | Status     | Notes | Test | Docs |
 | --- | ------------ | ---------- | ----- | ---- | ---- |
 | 1 | Tests (skipped: tests deferred by developer) | ⏭️ Skipped | | | |
-| 2 | exceptions: empty skeleton module | ✅ Done | `utilities/exceptions` pom only | | |
-| 3 | utils: empty skeleton module | ✅ Done | `utilities/utils` pom only | | |
-| 4 | rest-helper: module and package skeleton | ✅ Done | `rest-helper` pom + 20 package-info files, `utilities/.gitignore` | | |
-| 5 | rest-helper: payroll enums | ✅ Done | 4 enums in `enums` | | |
-| 6 | rest-helper: payroll leaf records | ✅ Done | Position, City, Address, Payment, Period | | |
-| 7 | rest-helper: payroll Employee, Department, Contract | ✅ Done | Department, Contract, Employee; references are String uuids | | |
-| 8 | rest-helper: payroll absence records | ✅ Done | Absence, Vacation, SickLeave, UnpaidLeave; `documented` | | |
-| 9 | rest-helper: Timesheet and Payslip | ✅ Done | Timesheet (31 day fields), Payslip (Long money) | | |
+| 2 | exceptions: empty skeleton module | ✅ Done | `utilities/exceptions` pom only | ✅ | |
+| 3 | utils: empty skeleton module | ✅ Done | `utilities/utils` pom only | ✅ | |
+| 4 | rest-helper: module and package skeleton | ✅ Done | `rest-helper` pom + 20 package-info files, `utilities/.gitignore` | ✅ | |
+| 5 | rest-helper: payroll enums | ✅ Done | 4 enums in `enums` | ✅ | |
+| 6 | rest-helper: payroll leaf records | ✅ Done | Position, City, Address, Payment, Period | ✅ | |
+| 7 | rest-helper: payroll Employee, Department, Contract | ✅ Done | Department, Contract, Employee; references are String uuids | ✅ | |
+| 8 | rest-helper: payroll absence records | ✅ Done | Absence, Vacation, SickLeave, UnpaidLeave; `documented` | ✅ | |
+| 9 | rest-helper: Timesheet and Payslip | ✅ Done | Timesheet (31 day fields), Payslip (Long money) | ✅ | |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -42,19 +42,19 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 4m 44s · Wait: 1h 19m 39s · Unclassified: 13s
+Observed work: 14m 50s · Wait: 1h 24m 41s · Unclassified: 20s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | context | 2026-11-30T08:48:13.452Z | 2026-11-30T09:27:45.870Z | 39m 32s | 43s | 38m 50s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | ceremony | 2026-11-30T09:27:49.891Z | 2026-11-30T09:44:48.894Z | 16m 59s | 14s | 16m 45s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | plan | 2026-11-30T09:44:51.954Z | 2026-11-30T10:08:01.484Z | 23m 10s | 2m 17s | 20m 52s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| implement | 2026-11-30T10:08:01.540Z | unavailable | unavailable | 1m 30s | 3m 12s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| test | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| implement | 2026-11-30T10:08:01.540Z | 2026-11-30T10:20:32.904Z | 12m 31s | 9m 14s | 3m 12s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| test | 2026-11-30T10:20:39.494Z | unavailable | unavailable | 2m 22s | 5m 1s | unavailable | unavailable | from_tracking_start | 1 | 1 | ⚠️ failed check |
 | document | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 
-Quality (recorded inventory): findings 9 · open 3 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 10 · open 3 · PR findings 1 · critical 0 · debt 0 · tests written 0 · latest failed cases unavailable · failed test runs 1. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -62,7 +62,7 @@ Quality (recorded inventory): findings 9 · open 3 · PR findings 0 · critical 
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 4m 44s · Wait: 1h 19m 39s · Unclassified: 13s
+Observed work: 14m 50s · Wait: 1h 24m 41s · Unclassified: 20s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -89,6 +89,7 @@ Observed work: 4m 44s · Wait: 1h 19m 39s · Unclassified: 13s
 | RF-007 | plan | plan-audit | docs | — | info | introduced | `ZonedDateTime` used per Conventions, but the UTC+4 serialisation zone is not stated for DTOs. | architect review; Conventions.md:33 | accepted | — | Zone handling belongs to the later `base` implementation; noted as a planning decision in 1-plan.md (auto-applied, no scope change). |
 | RF-008 | plan | plan-audit | docs | — | low | introduced | PL.md lists vacation, sick leave, paternity leave and unpaid leave; the DTOs have no paternity type (ticket has MATERNITY_LEAVE only). | architect review; PL.md:36 | open | — | Developer, 2026-11-30: remove paternity leave from PL.md. Document stage does it; set to doc-updated then. |
 | RF-009 | plan | plan-audit | design | — | info | introduced | Record component `Boolean isDocumented` yields accessor `isDocumented()`, awkward for bean-style JSON naming. | architect review; ticket field name | accepted | — | Developer, 2026-11-30: rename to `documented`, and apply the same to other components where applicable; none other starts with `is`. Plan changed. |
+| RF-010 | test | pr-review | design | — | info | introduced | Package names `generalLedger` and `fixedAssets` are camelCase, against the usual all-lowercase Java package convention. | utilities/rest-helper/src/main/java/com/accounting/resthelper/{generalLedger,fixedAssets} | fixed | — | Developer, 2026-11-30 (Test sign-off): package names are all lowercase in every module, regardless of the ticket. Renamed to `generalledger` and `fixedassets`; builds pass and the sweep (test-ac-sweep-03, with the new AC-16) has 0 failures. Plan Addendum 1 records it. |
 
 <!-- One row per underlying issue; see patterns/review-gate.md. Empty means no recorded findings, not proof of review. -->
 
@@ -128,6 +129,14 @@ Absence fields repeated in Vacation, SickLeave and UnpaidLeave; `Vacation.type` 
 
 31 `Integer dayN` components; `Payslip` money fields `Long`, hours `Integer`. Final sweep: 14 records in `dto`, 20 packages in the jar, no `extends`/`implements`, nothing changed outside `utilities/` and the story folder.
 
+### Test stage: AC sweep re-run
+
+The first AC sweep script (`test-ac-sweep-01`) exited 0 although it printed 24 FAIL lines: `javap` indents its output, so my first-component comparisons never matched, and the script did not return a non-zero status on failure. The check was recorded as passed in error; a failed correction check (`test-ac-sweep-01-correction`) is on record, and the fixed script passed 25 of 25 assertions with exit 0 (`test-ac-sweep-02`). No product code changed.
+
+### Test stage: lowercase package names (RF-010)
+
+On the developer's instruction, `generalLedger` and `fixedAssets` became `generalledger` and `fixedassets` (directories and `package` lines). `git mv` fails on a case-only rename on macOS, so the directories went through a temporary name. The plan stays unedited; Addendum 1 in `1-plan.md` records the change and adds AC-16. Builds of all three modules and the AC sweep were re-run clean.
+
 ### Metrics incident (step registration)
 
 The step titles were first registered one position off (a zsh array index slip), and the metrics CLI cannot rename a step. No work had been recorded on those steps, so `stat.json` was restored from the Plan commit and the resume, plan-complete and implement-start events were replayed; steps were then registered correctly. Plan's completion time and the commit wait are therefore recorded at replay time. The pre-restore file was kept in the session scratchpad only.
@@ -147,6 +156,9 @@ Rows are added here by the Implement stage (references/04-implement.md, tech deb
 
 | Project | Build | Tests | Typecheck | Lint | Written | Passed | Failed | Skipped | Evidence |
 | ------- | ----- | ----- | --------- | ---- | ------- | ------ | ------ | ------- | -------- |
+| exceptions | ✅ `mvn clean verify` | — no tests | — | — | 0 | unavailable | unavailable | unavailable | check test-build-exceptions-01; `git diff` shows no test files |
+| utils | ✅ `mvn clean verify` | — no tests | — | — | 0 | unavailable | unavailable | unavailable | check test-build-utils-01 |
+| rest-helper | ✅ `mvn clean verify` | — no tests | — | — | 0 | unavailable | unavailable | unavailable | check test-build-rest-helper-01; AC sweep test-ac-sweep-02 (25 assertions, 0 failures) |
 
 <!-- One row per non-overlapping project/suite scope, updated to its latest run.
 Written = new test cases in this change, not files/assertions. Passed/Failed/Skipped
