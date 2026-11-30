@@ -54,14 +54,14 @@
     },
     {
       "id": "implement",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "19566eb8-eee2-445f-9ba5-01b847cfe86e",
           "started_at": "2026-11-30T14:03:03.132Z",
-          "ended_at": null,
+          "ended_at": "2026-11-30T14:05:09.082Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": [
@@ -70,8 +70,16 @@
     },
     {
       "id": "test",
-      "status": "pending",
-      "attempts": [],
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "fb69242c-440f-4ef3-b570-d911cb1ddd9e",
+          "started_at": "2026-11-30T14:05:09.149Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     },
     {
@@ -583,8 +591,153 @@
       "reason": "user_input",
       "detail": "Awaiting commit",
       "started_at": "2026-11-30T14:04:37.887Z",
+      "ended_at": "2026-11-30T14:05:08.961Z",
+      "last_observed_at": "2026-11-30T14:05:08.961Z"
+    },
+    {
+      "id": "f0090fb1-1c71-4d7d-9e2b-0e515347ab73",
+      "stage_id": "implement",
+      "stage_attempt_id": "19566eb8-eee2-445f-9ba5-01b847cfe86e",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-30T14:05:08.961Z",
+      "ended_at": "2026-11-30T14:05:09.082Z",
+      "last_observed_at": "2026-11-30T14:05:09.082Z"
+    },
+    {
+      "id": "74eaff34-7bdb-4b93-a6f2-1e4d564c00a7",
+      "stage_id": "test",
+      "stage_attempt_id": "fb69242c-440f-4ef3-b570-d911cb1ddd9e",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-30T14:05:09.149Z",
+      "ended_at": "2026-11-30T14:05:25.934Z",
+      "last_observed_at": "2026-11-30T14:05:25.934Z"
+    },
+    {
+      "id": "24b84edc-a078-4770-b0b2-4cb5a619d0d5",
+      "stage_id": "test",
+      "stage_attempt_id": "fb69242c-440f-4ef3-b570-d911cb1ddd9e",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-30T14:05:25.934Z",
+      "ended_at": "2026-11-30T14:05:40.451Z",
+      "last_observed_at": "2026-11-30T14:05:40.451Z"
+    },
+    {
+      "id": "51bc78d1-ed6f-4c01-9b9d-819192bdb0d6",
+      "stage_id": "test",
+      "stage_attempt_id": "fb69242c-440f-4ef3-b570-d911cb1ddd9e",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-30T14:05:40.451Z",
+      "ended_at": "2026-11-30T14:05:55.351Z",
+      "last_observed_at": "2026-11-30T14:05:55.351Z"
+    },
+    {
+      "id": "2fef8845-f6be-48d2-a5b5-55fdc019802e",
+      "stage_id": "test",
+      "stage_attempt_id": "fb69242c-440f-4ef3-b570-d911cb1ddd9e",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-30T14:05:55.351Z",
+      "ended_at": "2026-11-30T14:05:55.458Z",
+      "last_observed_at": "2026-11-30T14:05:55.458Z"
+    },
+    {
+      "id": "b0d007c2-f571-484e-9e99-5b191e3ad77a",
+      "stage_id": "test",
+      "stage_attempt_id": "fb69242c-440f-4ef3-b570-d911cb1ddd9e",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-30T14:05:55.458Z",
+      "ended_at": "2026-11-30T14:05:55.564Z",
+      "last_observed_at": "2026-11-30T14:05:55.564Z"
+    },
+    {
+      "id": "a069ae3a-c5fd-47fc-8b7e-a9c87e522e5d",
+      "stage_id": "test",
+      "stage_attempt_id": "fb69242c-440f-4ef3-b570-d911cb1ddd9e",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-30T14:05:55.564Z",
+      "ended_at": "2026-11-30T14:05:55.656Z",
+      "last_observed_at": "2026-11-30T14:05:55.656Z"
+    },
+    {
+      "id": "bbe58e85-84de-409e-b202-202a2dbc3a00",
+      "stage_id": "test",
+      "stage_attempt_id": "fb69242c-440f-4ef3-b570-d911cb1ddd9e",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-30T14:05:55.656Z",
+      "ended_at": "2026-11-30T14:05:55.761Z",
+      "last_observed_at": "2026-11-30T14:05:55.761Z"
+    },
+    {
+      "id": "8033f3be-f909-402a-99a1-1389f793d0cd",
+      "stage_id": "test",
+      "stage_attempt_id": "fb69242c-440f-4ef3-b570-d911cb1ddd9e",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-30T14:05:55.761Z",
+      "ended_at": "2026-11-30T14:05:55.882Z",
+      "last_observed_at": "2026-11-30T14:05:55.882Z"
+    },
+    {
+      "id": "142f5dad-ed4c-4bf1-af67-619d46ff2a6e",
+      "stage_id": "test",
+      "stage_attempt_id": "fb69242c-440f-4ef3-b570-d911cb1ddd9e",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-30T14:05:55.882Z",
+      "ended_at": "2026-11-30T14:06:06.765Z",
+      "last_observed_at": "2026-11-30T14:06:06.765Z"
+    },
+    {
+      "id": "3356b37a-920b-4d0f-acc8-230011bfd8e2",
+      "stage_id": "test",
+      "stage_attempt_id": "fb69242c-440f-4ef3-b570-d911cb1ddd9e",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting test sign-off",
+      "started_at": "2026-11-30T14:06:06.765Z",
+      "ended_at": "2026-11-30T14:06:36.642Z",
+      "last_observed_at": "2026-11-30T14:06:36.642Z"
+    },
+    {
+      "id": "e312ced0-ee8c-4d40-b5a8-5c81deffbef2",
+      "stage_id": "test",
+      "stage_attempt_id": "fb69242c-440f-4ef3-b570-d911cb1ddd9e",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-11-30T14:06:36.642Z",
+      "ended_at": "2026-11-30T14:06:36.939Z",
+      "last_observed_at": "2026-11-30T14:06:36.939Z"
+    },
+    {
+      "id": "b45b06a5-3709-45d8-8f19-db2be546062a",
+      "stage_id": "test",
+      "stage_attempt_id": "fb69242c-440f-4ef3-b570-d911cb1ddd9e",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting commit",
+      "started_at": "2026-11-30T14:06:36.939Z",
       "ended_at": null,
-      "last_observed_at": "2026-11-30T14:04:37.887Z"
+      "last_observed_at": "2026-11-30T14:06:36.939Z"
     }
   ],
   "checks": [
@@ -776,21 +929,179 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "implement-commit-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "19566eb8-eee2-445f-9ba5-01b847cfe86e",
+      "step": null,
+      "name": "Implement commit",
+      "kind": "acceptance",
+      "started_at": "2026-11-30T14:05:09.015Z",
+      "ended_at": "2026-11-30T14:05:09.015Z",
+      "result": "passed",
+      "evidence_ref": "aee5da5..a53f67c present, worktree clean",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-test-build-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "fb69242c-440f-4ef3-b570-d911cb1ddd9e",
+      "step": null,
+      "name": "documented PL command works",
+      "kind": "build",
+      "started_at": "2026-11-30T14:05:13.588Z",
+      "ended_at": "2026-11-30T14:05:25.934Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for documented PL command works",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-30T14:05:25.934Z"
+    },
+    {
+      "id": "step-test-build-run-02",
+      "stage_id": "test",
+      "stage_attempt_id": "fb69242c-440f-4ef3-b570-d911cb1ddd9e",
+      "step": null,
+      "name": "documented PL command works",
+      "kind": "build",
+      "started_at": "2026-11-30T14:05:32.628Z",
+      "ended_at": "2026-11-30T14:05:40.451Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for documented PL command works",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-30T14:05:40.451Z"
+    },
+    {
+      "id": "ac-1",
+      "stage_id": "test",
+      "stage_attempt_id": "fb69242c-440f-4ef3-b570-d911cb1ddd9e",
+      "step": null,
+      "name": "AC-1 pl.md",
+      "kind": "test",
+      "started_at": "2026-11-30T14:05:55.304Z",
+      "ended_at": "2026-11-30T14:05:55.351Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for AC-1 pl.md",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-30T14:05:55.351Z"
+    },
+    {
+      "id": "ac-2",
+      "stage_id": "test",
+      "stage_attempt_id": "fb69242c-440f-4ef3-b570-d911cb1ddd9e",
+      "step": null,
+      "name": "AC-2 onboarding.md",
+      "kind": "test",
+      "started_at": "2026-11-30T14:05:55.405Z",
+      "ended_at": "2026-11-30T14:05:55.458Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for AC-2 onboarding.md",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-30T14:05:55.458Z"
+    },
+    {
+      "id": "ac-3",
+      "stage_id": "test",
+      "stage_attempt_id": "fb69242c-440f-4ef3-b570-d911cb1ddd9e",
+      "step": null,
+      "name": "AC-3 05-test.md",
+      "kind": "test",
+      "started_at": "2026-11-30T14:05:55.510Z",
+      "ended_at": "2026-11-30T14:05:55.564Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for AC-3 05-test.md",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-30T14:05:55.564Z"
+    },
+    {
+      "id": "ac-4",
+      "stage_id": "test",
+      "stage_attempt_id": "fb69242c-440f-4ef3-b570-d911cb1ddd9e",
+      "step": null,
+      "name": "AC-4 README.md",
+      "kind": "test",
+      "started_at": "2026-11-30T14:05:55.614Z",
+      "ended_at": "2026-11-30T14:05:55.656Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for AC-4 README.md",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-30T14:05:55.656Z"
+    },
+    {
+      "id": "ac-5",
+      "stage_id": "test",
+      "stage_attempt_id": "fb69242c-440f-4ef3-b570-d911cb1ddd9e",
+      "step": null,
+      "name": "AC-5 identical string",
+      "kind": "test",
+      "started_at": "2026-11-30T14:05:55.706Z",
+      "ended_at": "2026-11-30T14:05:55.761Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for AC-5 identical string",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-30T14:05:55.761Z"
+    },
+    {
+      "id": "ac-6",
+      "stage_id": "test",
+      "stage_attempt_id": "fb69242c-440f-4ef3-b570-d911cb1ddd9e",
+      "step": null,
+      "name": "AC-6 boundary",
+      "kind": "test",
+      "started_at": "2026-11-30T14:05:55.811Z",
+      "ended_at": "2026-11-30T14:05:55.882Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for AC-6 boundary",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-11-30T14:05:55.882Z"
+    },
+    {
+      "id": "test-signoff-01",
+      "stage_id": "test",
+      "stage_attempt_id": "fb69242c-440f-4ef3-b570-d911cb1ddd9e",
+      "step": null,
+      "name": "Test sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-11-30T14:06:36.692Z",
+      "ended_at": "2026-11-30T14:06:36.692Z",
+      "result": "passed",
+      "evidence_ref": "Developer: 'go, continue'",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-11-30T14:04:37.887Z",
+    "as_of": "2026-11-30T14:06:36.940Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 149.95799999999997,
-    "observed_wait_seconds": 3615.0060000000003,
+    "observed_work_seconds": 207.992,
+    "observed_wait_seconds": 3675.9570000000003,
     "open_work_seconds": 0,
-    "open_wait_seconds": 0,
-    "unclassified_seconds": 16.11299999999983,
+    "open_wait_seconds": 0.001,
+    "unclassified_seconds": 16.179999999999584,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 3531.4410000000003,
+    "approval_wait_seconds": 3561.318,
     "failed_checks": 1,
     "first_pass_verification_rate": 0.8,
     "human_reported_seconds": null,
@@ -799,16 +1110,16 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-11-30T14:04:37.818Z",
+    "as_of": "2026-11-30T14:06:36.868Z",
     "source": "2-report.md",
-    "source_sha256": "d60d34bcebf6b96dc4451ccbfc6149e33523b3320d1255da032d7d3769ad7630",
+    "source_sha256": "3b9fb55afb976b27acb9461d2f944476987e9009e2a8134c4ae3040f350b440d",
     "findings": {
-      "total": 0,
+      "total": 1,
       "by_kind": {
         "deviation": 0,
         "bug": 0,
         "design": 0,
-        "improve": 0,
+        "improve": 1,
         "security": 0,
         "performance": 0,
         "docs": 0
@@ -817,19 +1128,19 @@
         "critical": 0,
         "high": 0,
         "medium": 0,
-        "low": 0,
+        "low": 1,
         "info": 0
       },
       "by_classification": {
         "introduced": 0,
-        "pre-existing": 0,
+        "pre-existing": 1,
         "ruled-out": 0,
         "advisory": 0
       },
       "by_resolution": {
         "open": 0,
         "fixed": 0,
-        "accepted": 0,
+        "accepted": 1,
         "tech-debt": 0,
         "doc-updated": 0
       },
@@ -839,12 +1150,12 @@
         "omission": 0
       },
       "pr_review": {
-        "total": 0,
+        "total": 1,
         "by_kind": {
           "deviation": 0,
           "bug": 0,
           "design": 0,
-          "improve": 0,
+          "improve": 1,
           "security": 0,
           "performance": 0,
           "docs": 0
@@ -853,7 +1164,7 @@
           "critical": 0,
           "high": 0,
           "medium": 0,
-          "low": 0,
+          "low": 1,
           "info": 0
         }
       }
@@ -864,14 +1175,14 @@
       "unticketed": 0
     },
     "tests": {
-      "written": null,
-      "passed": null,
-      "failed": null,
-      "skipped": null,
-      "scopes": 0
+      "written": 0,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "scopes": 1
     },
     "test_runs": {
-      "recorded": 6,
+      "recorded": 12,
       "failed": 1,
       "errors": 0,
       "interrupted": 0

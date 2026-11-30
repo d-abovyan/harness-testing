@@ -16,18 +16,18 @@ updated: { by: process:dev-context, at: 2026-11-30T13:01:36Z }
 | PR     | —                                                                                                              |
 | Author | davitabovyan |
 | Status | 🔄 In Progress _(→ ✅ Complete, set by Completion)_                                                            |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test 🔄 · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document 🔄 · 🏁 Completion ⏳ |
 
 ## Progress
 
 | #   | Step         | Status     | Notes | Test | Docs |
 | --- | ------------ | ---------- | ----- | ---- | ---- |
 | 1   | Tests: skipped (Markdown only, grep-verified) | ⏭️ Skipped |       | —    | —    |
-| 2   | `@pl` agent: state the PL build command | ✅ Done | PL command replaces stale text; lint/typecheck still none |      |      |
-| 3   | `@onboarding` agent: install step names the build command | ✅ Done | Install step names PL command, other modules none; env/URL table left as is |      |      |
-| 4   | `/dev test` reference: state the build command | ✅ Done | PL and utilities commands added; Never invent one kept |      |      |
-| 5   | `README.md`: state the run and build command | ✅ Done | Line 3 and Run locally updated; no run command added |      |      |
-| 6   | Cross-check all edited files | ✅ Done | Command in 5 files; only 4 expected files changed |      |      |
+| 2   | `@pl` agent: state the PL build command | ✅ Done | PL command replaces stale text; lint/typecheck still none | ✅ |      |
+| 3   | `@onboarding` agent: install step names the build command | ✅ Done | Install step names PL command, other modules none; env/URL table left as is | ✅ |      |
+| 4   | `/dev test` reference: state the build command | ✅ Done | PL and utilities commands added; Never invent one kept | ✅ |      |
+| 5   | `README.md`: state the run and build command | ✅ Done | Line 3 and Run locally updated; no run command added | ✅ |      |
+| 6   | Cross-check all edited files | ✅ Done | Command in 5 files; only 4 expected files changed | ✅ |      |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -39,19 +39,19 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 2m 30s · Wait: 1h 0m 15s · Unclassified: 16s
+Observed work: 3m 28s · Wait: 1h 1m 16s · Unclassified: 16s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | context | 2026-11-30T13:01:36.871Z | 2026-11-30T13:55:54.164Z | 54m 17s | 24s | 53m 53s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | ceremony | 2026-11-30T13:55:54.226Z | 2026-11-30T13:58:06.218Z | 2m 12s | 41s | 1m 31s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | plan | 2026-11-30T13:58:06.285Z | 2026-11-30T14:03:03.075Z | 4m 57s | 34s | 4m 23s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| implement | 2026-11-30T14:03:03.132Z | unavailable | unavailable | 50s | 28s | unavailable | unavailable | from_tracking_start | 1 | 1 | ⚠️ failed check |
-| test | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| implement | 2026-11-30T14:03:03.132Z | 2026-11-30T14:05:09.082Z | 2m 6s | 51s | 59s | unavailable | unavailable | from_tracking_start | 1 | 1 | ⚠️ failed check |
+| test | 2026-11-30T14:05:09.149Z | unavailable | unavailable | 58s | 30s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | document | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 
-Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 1. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 1 · open 0 · PR findings 1 · critical 0 · debt 0 · tests written 0 · latest failed cases 0 · failed test runs 1. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -59,7 +59,7 @@ Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 2m 30s · Wait: 1h 0m 15s · Unclassified: 16s
+Observed work: 3m 28s · Wait: 1h 1m 16s · Unclassified: 16s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -74,6 +74,7 @@ Observed work: 2m 30s · Wait: 1h 0m 15s · Unclassified: 16s
 
 | ID  | Stage | Origin | Kind | Deviation type | Severity | Classification | Finding | Evidence | Resolution | TD  | Decision |
 | --- | ----- | ------ | ---- | -------------- | -------- | -------------- | ------- | -------- | ---------- | --- | -------- |
+| RF-001 | test | pr-review | improve | — | low | pre-existing | The command uses `/usr/libexec/java_home`, which exists on macOS only; a Linux or Windows developer would need a different way to select JDK 17. | `CLAUDE.md:18`, `pl/README.md`, `docs/Engineering Guide/01 Conventions.md:41` use the same string; the ticket gives it verbatim | accepted | — | Accepted, out of scope: the ticket and CLAUDE.md fix the command, and no other platform is in use. Copied unchanged (agent review, no human decision needed). |
 
 <!-- One row per underlying issue; see patterns/review-gate.md. Empty means no recorded findings, not proof of review. -->
 
@@ -100,6 +101,9 @@ Replaced the "not configured yet (module not scaffolded)" sentence in `.claude/a
 ### Step 6 — Cross-check
 The first run (step-06-test-run-01) failed because of my check script, not the files: macOS `wc -l` pads its output with spaces, so `"       5" = 5` was false. Fixed the comparison with `tr -d " "` and re-ran as step-06-test-run-02, which passed: the command string is in all five files and only the four expected files changed.
 
+### Test stage note
+The first build run (`step-test-build-run-01`) piped Maven through `tail`, which hid Maven's exit status, so it is not counted as evidence. `step-test-build-run-02` re-ran it with the real exit status; the log shows `BUILD SUCCESS` and `Tests run: 1, Failures: 0`. Acceptance checks ac-1 to ac-6 all passed.
+
 ## Tech Debt
 
 | #   | Description | Type | Tracker | Finding | Owner | Next action |
@@ -115,6 +119,7 @@ Rows are added here by the Implement stage (references/04-implement.md, tech deb
 
 | Project | Build | Tests | Typecheck | Lint | Written | Passed | Failed | Skipped | Evidence |
 | ------- | ----- | ----- | --------- | ---- | ------- | ------ | ------ | ------- | -------- |
+| pl (documented command, run to prove it) | ✅ BUILD SUCCESS | ✅ | — | — | 0 | 1 | 0 | 0 | `mvn -f pl/pom.xml clean verify`, 1 test (DummyApiTest) passed, check `step-test-build-run-02` |
 
 <!-- One row per non-overlapping project/suite scope, updated to its latest run.
 Written = new test cases in this change, not files/assertions. Passed/Failed/Skipped
