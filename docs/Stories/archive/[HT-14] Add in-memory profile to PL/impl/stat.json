@@ -1122,7 +1122,7 @@
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-01T07:27:46.314Z",
+    "as_of": "2026-12-01T07:29:48.747Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": 3559.983,
     "observed_work_seconds": 431.73100000000005,
@@ -1141,7 +1141,7 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-01T07:27:46.311Z",
+    "as_of": "2026-12-01T07:29:48.743Z",
     "source": "2-report.md",
     "source_sha256": "1d4f97be4d9ff6462a22cdf6a850e7dbabb536f4b5264d9459c1d9a88fe86dd9",
     "findings": {

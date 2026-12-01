@@ -14,7 +14,7 @@ updated: { by: process:dev-context, at: 2026-12-01T06:28:25Z }
 | ------ | -------------------------------------------------------------------------------------------------------------- |
 | Ticket | HT-14                                                                                             |
 | Branch | `feat/HT-14-in-memory-profile`                                                     |
-| PR     | —                                                                                                              |
+| PR     | https://github.com/d-abovyan/harness-testing/pull/5 |
 | Author | davitabovyan                                                                                  |
 | Status | ✅ Complete |
 | Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion ✅ |
