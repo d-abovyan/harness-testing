@@ -14,7 +14,7 @@ updated: { by: process:dev-context, at: 2026-12-01T10:28:19Z }
 | ------ | -------------------------------------------------------------------------------------------------------------- |
 | Ticket | HT-16                                                                                             |
 | Branch | `feat/HT-16-contract-crud-api`                                                     |
-| PR     | —                                                                                                              |
+| PR     | https://github.com/d-abovyan/harness-testing/pull/8 |
 | Author | davitabovyan                                                                                  |
 | Status | ✅ Complete |
 | Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion ✅ |
