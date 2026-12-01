@@ -4,3 +4,8 @@ spring:
     driver-class-name: org.h2.Driver
     username: sa
     password: ""
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
