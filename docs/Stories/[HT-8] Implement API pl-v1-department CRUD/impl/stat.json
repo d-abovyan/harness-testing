@@ -1,0 +1,287 @@
+{
+  "schema_version": 2,
+  "lifecycle": "dev",
+  "ticket": "HT-8",
+  "author": "davitabovyan",
+  "tracking_started_at": "2026-12-01T08:39:01.821Z",
+  "ticket_created_at": null,
+  "ticket_created_source": null,
+  "started_at": "2026-12-01T08:39:01.876Z",
+  "completed_at": null,
+  "coverage": "from_tracking_start",
+  "stages": [
+    {
+      "id": "context",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "f8ee9eba-55cc-4d76-bde5-617f3cde7cce",
+          "started_at": "2026-12-01T08:39:01.876Z",
+          "ended_at": "2026-12-01T08:43:08.839Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "ceremony",
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "c99c8837-a34f-421c-b132-3cdda5637b43",
+          "started_at": "2026-12-01T08:43:08.881Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "plan",
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    },
+    {
+      "id": "implement",
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    },
+    {
+      "id": "test",
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    },
+    {
+      "id": "document",
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    },
+    {
+      "id": "completion",
+      "status": "pending",
+      "attempts": [],
+      "flags": []
+    }
+  ],
+  "steps": [],
+  "intervals": [
+    {
+      "id": "d1f288f0-0686-4336-925d-dffec2747cf3",
+      "stage_id": "context",
+      "stage_attempt_id": "f8ee9eba-55cc-4d76-bde5-617f3cde7cce",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-01T08:39:01.876Z",
+      "ended_at": "2026-12-01T08:39:02.004Z",
+      "last_observed_at": "2026-12-01T08:39:02.004Z"
+    },
+    {
+      "id": "94f922e8-8699-479e-bad8-fc782ece652f",
+      "stage_id": "context",
+      "stage_attempt_id": "f8ee9eba-55cc-4d76-bde5-617f3cde7cce",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting context sign-off",
+      "started_at": "2026-12-01T08:39:02.004Z",
+      "ended_at": "2026-12-01T08:43:08.598Z",
+      "last_observed_at": "2026-12-01T08:43:08.598Z"
+    },
+    {
+      "id": "0ee2a884-fc4e-445a-a1a9-704c40bdbb33",
+      "stage_id": "context",
+      "stage_attempt_id": "f8ee9eba-55cc-4d76-bde5-617f3cde7cce",
+      "step": null,
+      "kind": "work",
+      "activity": "investigation",
+      "started_at": "2026-12-01T08:43:08.598Z",
+      "ended_at": "2026-12-01T08:43:08.839Z",
+      "last_observed_at": "2026-12-01T08:43:08.839Z"
+    },
+    {
+      "id": "1ea4d474-8ef2-45a3-a95c-f34f60071e12",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "c99c8837-a34f-421c-b132-3cdda5637b43",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-01T08:43:08.881Z",
+      "ended_at": "2026-12-01T08:43:34.664Z",
+      "last_observed_at": "2026-12-01T08:43:34.664Z"
+    },
+    {
+      "id": "2e3017b6-e837-4769-af83-3fa1fffd5f64",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "c99c8837-a34f-421c-b132-3cdda5637b43",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting Ceremony sign-off (branch checkout)",
+      "started_at": "2026-12-01T08:43:34.664Z",
+      "ended_at": "2026-12-01T08:45:23.657Z",
+      "last_observed_at": "2026-12-01T08:45:23.657Z"
+    },
+    {
+      "id": "7fb0a249-3e7c-4f37-9df9-d7cab52f5b0f",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "c99c8837-a34f-421c-b132-3cdda5637b43",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-01T08:45:23.657Z",
+      "ended_at": "2026-12-01T08:45:23.864Z",
+      "last_observed_at": "2026-12-01T08:45:23.864Z"
+    },
+    {
+      "id": "867e775d-9512-4bdc-9ed9-65cb535ff052",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "c99c8837-a34f-421c-b132-3cdda5637b43",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting commit",
+      "started_at": "2026-12-01T08:45:23.864Z",
+      "ended_at": null,
+      "last_observed_at": "2026-12-01T08:45:23.864Z"
+    }
+  ],
+  "checks": [
+    {
+      "id": "context-signoff-01",
+      "stage_id": "context",
+      "stage_attempt_id": "f8ee9eba-55cc-4d76-bde5-617f3cde7cce",
+      "step": null,
+      "name": "Context sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T08:43:08.700Z",
+      "ended_at": "2026-12-01T08:43:08.700Z",
+      "result": "passed",
+      "evidence_ref": "Developer replied: yes to all (eight open questions answered as proposed; question 5 read as the recommended copy option)",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "ceremony-signoff-01",
+      "stage_id": "ceremony",
+      "stage_attempt_id": "c99c8837-a34f-421c-b132-3cdda5637b43",
+      "step": null,
+      "name": "Ceremony sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T08:45:23.702Z",
+      "ended_at": "2026-12-01T08:45:23.702Z",
+      "result": "passed",
+      "evidence_ref": "Developer confirmed on branch feat/HT-8-department-crud-api (verified in Git, HT-15 work present)",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
+    }
+  ],
+  "usage_samples": [],
+  "metrics": {
+    "as_of": "2026-12-01T08:45:23.864Z",
+    "lead_time_seconds": null,
+    "cycle_time_seconds": null,
+    "observed_work_seconds": 26.359,
+    "observed_wait_seconds": 355.587,
+    "open_work_seconds": 0,
+    "open_wait_seconds": 0,
+    "unclassified_seconds": 0.09700000000003683,
+    "rework_seconds": 0,
+    "blocked_seconds": 0,
+    "approval_wait_seconds": 355.587,
+    "failed_checks": 0,
+    "first_pass_verification_rate": null,
+    "human_reported_seconds": null,
+    "tokens": null,
+    "token_coverage": "unavailable"
+  },
+  "quality": {
+    "version": 1,
+    "as_of": "2026-12-01T08:45:23.811Z",
+    "source": "2-report.md",
+    "source_sha256": "d60d34bcebf6b96dc4451ccbfc6149e33523b3320d1255da032d7d3769ad7630",
+    "findings": {
+      "total": 0,
+      "by_kind": {
+        "deviation": 0,
+        "bug": 0,
+        "design": 0,
+        "improve": 0,
+        "security": 0,
+        "performance": 0,
+        "docs": 0
+      },
+      "by_severity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0
+      },
+      "by_classification": {
+        "introduced": 0,
+        "pre-existing": 0,
+        "ruled-out": 0,
+        "advisory": 0
+      },
+      "by_resolution": {
+        "open": 0,
+        "fixed": 0,
+        "accepted": 0,
+        "tech-debt": 0,
+        "doc-updated": 0
+      },
+      "deviations_by_type": {
+        "contradiction": 0,
+        "extension": 0,
+        "omission": 0
+      },
+      "pr_review": {
+        "total": 0,
+        "by_kind": {
+          "deviation": 0,
+          "bug": 0,
+          "design": 0,
+          "improve": 0,
+          "security": 0,
+          "performance": 0,
+          "docs": 0
+        },
+        "by_severity": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "info": 0
+        }
+      }
+    },
+    "tech_debt": {
+      "total": 0,
+      "ticketed": 0,
+      "unticketed": 0
+    },
+    "tests": {
+      "written": null,
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "scopes": 0
+    },
+    "test_runs": {
+      "recorded": 0,
+      "failed": 0,
+      "errors": 0,
+      "interrupted": 0
+    },
+    "closure_issues": []
+  }
+}
