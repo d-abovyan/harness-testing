@@ -5,7 +5,7 @@ title: Code Conventions
 description: Java, Spring, data and collaboration rules every module follows
 tags: [conventions, java, spring]
 generated: { by: artisyn-harness/4.2, at: 2026-11-29T11:00:00Z }
-updated: { by: process:dev-document, at: 2026-12-01T07:17:48Z }
+updated: { by: process:dev-document, at: 2026-12-01T08:03:04Z }
 ---
 
 # Code Conventions
@@ -25,7 +25,8 @@ Rules every module (`gl/`, `pl/`, `iv/`, `fa/`, `rp/`) follows. Only `pl/` is sc
 | Schema init mode    | When `schema.sql` is the Liquibase changelog, set `spring.sql.init.mode: never`; otherwise Spring Boot runs it as its own SQL script                                                                           | HT-1 implementation             | Observed in HT-1      |
 | API path            | REST endpoints live under `/api/{module}/v1/{objectType}`, for example `/api/pl/v1/position`                                                                                                                   | HT-7 developer decision         | Observed in HT-7      |
 | Persistence code    | Entities and repositories use JPA annotations and Spring Data only, no Hibernate-specific API, so the database or JPA provider can change                                                                      | HT-7 developer decision         | Observed in HT-7      |
-| Local run on H2     | Run a module locally without MySQL through the Spring profile `in-memory` (`application-in-memory.yaml` sets the H2 datasource only) plus the opt-in Maven profile of the same name, which adds H2 at runtime scope. The default stays MySQL 8 | HT-14 developer decision | Observed in HT-14 |
+| Local run on H2     | Run a module locally without MySQL through the Spring profile `in-memory` (`application-in-memory.yaml` sets the H2 datasource and enables the springdoc docs) plus the opt-in Maven profile of the same name, which adds H2 at runtime scope. The default stays MySQL 8 | HT-14 developer decision | Observed in HT-14 |
+| API documentation   | Document the REST API with springdoc-openapi, generated from the controllers, with no hand-written OpenAPI annotations on endpoints; endpoints added later are documented the same way. For now it is switched on only under the `in-memory` Spring profile: `springdoc.api-docs.enabled` and `springdoc.swagger-ui.enabled` are `false` by default | HT-15 developer decision | Observed in HT-15 |
 | Mapping             | Use MapStruct. Add `mapstruct-processor` as an annotation processor and `lombok-mapstruct-binding`, listing Lombok before MapStruct in the processor path. Set default policies once in a shared `@MapperConfig`, not on every mapper | Confluence HD: Codding conventions | Documented team decision |
 
 ## Data, identity and time

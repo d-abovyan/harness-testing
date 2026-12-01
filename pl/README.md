@@ -16,7 +16,7 @@ Then build and test PL:
 JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f pl/pom.xml clean verify
 ```
 
-Tests run on in-memory H2 (MySQL mode) through the `in-memory` Spring profile, activated by `@ActiveProfiles("in-memory")` on the Spring test classes. No MySQL instance is needed. Spring datasource properties set in the environment (for example `SPRING_DATASOURCE_URL`) override the profile's H2 URL, so unset them before testing.
+Tests run on in-memory H2 (MySQL mode) through the `in-memory` Spring profile, activated by `@ActiveProfiles("in-memory")` on the Spring test classes, except the Swagger-disabled test, which uses no profile and sets H2 through test properties so it checks the default `application.yaml`. No MySQL instance is needed. Spring datasource properties set in the environment (for example `SPRING_DATASOURCE_URL`) override the profile's H2 URL, so unset them before testing. An exported `SPRING_PROFILES_ACTIVE` or `SPRINGDOC_*` environment variable likewise overrides the defaults the Swagger tests rely on, so unset it before running the tests.
 
 ## Run locally without MySQL
 
