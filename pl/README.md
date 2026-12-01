@@ -16,7 +16,17 @@ Then build and test PL:
 JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f pl/pom.xml clean verify
 ```
 
-Tests run on in-memory H2 (MySQL mode). No MySQL instance is needed.
+Tests run on in-memory H2 (MySQL mode) through the `in-memory` Spring profile, activated by `@ActiveProfiles("in-memory")` on the Spring test classes. No MySQL instance is needed. Spring datasource properties set in the environment (for example `SPRING_DATASOURCE_URL`) override the profile's H2 URL, so unset them before testing.
+
+## Run locally without MySQL
+
+Run the app on in-memory H2 with the Maven profile `in-memory` (adds the H2 jar) and the Spring profile `in-memory` (selects the H2 datasource):
+
+```bash
+JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f pl/pom.xml spring-boot:run -Pin-memory -Dspring-boot.run.profiles=in-memory
+```
+
+Liquibase creates the tables at startup and the API listens on port 8080. Data is lost at restart. There is no H2 console and no seed data. Without the two profiles the app uses MySQL (see Configuration).
 
 ## Configuration
 
