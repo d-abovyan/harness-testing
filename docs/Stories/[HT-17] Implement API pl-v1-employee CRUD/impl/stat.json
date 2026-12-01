@@ -68,22 +68,30 @@
     },
     {
       "id": "test",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "fc41dfc8-8117-4189-a687-9157ed6ce496",
           "started_at": "2026-12-01T12:34:04.580Z",
-          "ended_at": null,
+          "ended_at": "2026-12-01T12:38:48.137Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "document",
-      "status": "pending",
-      "attempts": [],
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "c43c39ad-6361-41a0-bee8-0c9e7018c143",
+          "started_at": "2026-12-01T12:38:48.181Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     },
     {
@@ -664,8 +672,77 @@
       "reason": "user_input",
       "detail": "Awaiting commit",
       "started_at": "2026-12-01T12:36:38.265Z",
+      "ended_at": "2026-12-01T12:38:48.091Z",
+      "last_observed_at": "2026-12-01T12:38:48.091Z"
+    },
+    {
+      "id": "57e20b5c-0056-4d08-9804-fc0161893211",
+      "stage_id": "test",
+      "stage_attempt_id": "fc41dfc8-8117-4189-a687-9157ed6ce496",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-01T12:38:48.091Z",
+      "ended_at": "2026-12-01T12:38:48.137Z",
+      "last_observed_at": "2026-12-01T12:38:48.137Z"
+    },
+    {
+      "id": "4a44c97e-f076-4aea-a697-24fb024b1d66",
+      "stage_id": "document",
+      "stage_attempt_id": "c43c39ad-6361-41a0-bee8-0c9e7018c143",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-01T12:38:48.181Z",
+      "ended_at": "2026-12-01T12:39:23.693Z",
+      "last_observed_at": "2026-12-01T12:39:23.693Z"
+    },
+    {
+      "id": "a4bdf02a-8847-45c1-abb2-19ce65a03b1c",
+      "stage_id": "document",
+      "stage_attempt_id": "c43c39ad-6361-41a0-bee8-0c9e7018c143",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Document: RF-005 decision",
+      "started_at": "2026-12-01T12:39:23.693Z",
+      "ended_at": "2026-12-01T12:42:59.217Z",
+      "last_observed_at": "2026-12-01T12:42:59.217Z"
+    },
+    {
+      "id": "be81a8be-b0b2-47a4-9878-bf8222cfa74b",
+      "stage_id": "document",
+      "stage_attempt_id": "c43c39ad-6361-41a0-bee8-0c9e7018c143",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting document sign-off",
+      "started_at": "2026-12-01T12:42:59.217Z",
+      "ended_at": "2026-12-01T12:52:43.229Z",
+      "last_observed_at": "2026-12-01T12:52:43.229Z"
+    },
+    {
+      "id": "59d8794d-5b4e-4deb-bf04-3c31c5c87ef9",
+      "stage_id": "document",
+      "stage_attempt_id": "c43c39ad-6361-41a0-bee8-0c9e7018c143",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-01T12:52:43.229Z",
+      "ended_at": "2026-12-01T12:52:43.478Z",
+      "last_observed_at": "2026-12-01T12:52:43.478Z"
+    },
+    {
+      "id": "94f7970c-bfee-4cb2-97ca-dbcd441befc1",
+      "stage_id": "document",
+      "stage_attempt_id": "c43c39ad-6361-41a0-bee8-0c9e7018c143",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting commit",
+      "started_at": "2026-12-01T12:52:43.478Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-01T12:36:38.265Z"
+      "last_observed_at": "2026-12-01T12:52:43.478Z"
     }
   ],
   "checks": [
@@ -1049,21 +1126,36 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "document-signoff-01",
+      "stage_id": "document",
+      "stage_attempt_id": "c43c39ad-6361-41a0-bee8-0c9e7018c143",
+      "step": null,
+      "name": "Document sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T12:52:43.279Z",
+      "ended_at": "2026-12-01T12:52:43.279Z",
+      "result": "passed",
+      "evidence_ref": "Developer replied: continue (to 'Good to move to Completion?')",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-01T12:36:38.265Z",
+    "as_of": "2026-12-01T12:52:43.478Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 351.8469999999999,
-    "observed_wait_seconds": 2028.9669999999999,
+    "observed_work_seconds": 387.65399999999994,
+    "observed_wait_seconds": 2958.3289999999997,
     "open_work_seconds": 0,
     "open_wait_seconds": 0,
-    "unclassified_seconds": 0.5080000000002656,
+    "unclassified_seconds": 0.5520000000001346,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 1791.165,
+    "approval_wait_seconds": 2590.701,
     "failed_checks": 0,
     "first_pass_verification_rate": 1,
     "human_reported_seconds": null,
@@ -1072,44 +1164,44 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-01T12:36:38.214Z",
+    "as_of": "2026-12-01T12:52:43.431Z",
     "source": "2-report.md",
-    "source_sha256": "a9168ddf9086bff28305483291e42058a0867f0a6daa30963bda60b8da3caa45",
+    "source_sha256": "4319fd9b6b87f578c69436e1f36750ae323c02c5cb6509e95da39706ee05b64b",
     "findings": {
-      "total": 4,
+      "total": 7,
       "by_kind": {
-        "deviation": 0,
+        "deviation": 2,
         "bug": 0,
         "design": 0,
         "improve": 4,
         "security": 0,
         "performance": 0,
-        "docs": 0
+        "docs": 1
       },
       "by_severity": {
         "critical": 0,
         "high": 0,
-        "medium": 0,
-        "low": 4,
+        "medium": 2,
+        "low": 5,
         "info": 0
       },
       "by_classification": {
-        "introduced": 0,
+        "introduced": 1,
         "pre-existing": 0,
         "ruled-out": 0,
-        "advisory": 4
+        "advisory": 6
       },
       "by_resolution": {
         "open": 0,
         "fixed": 0,
-        "accepted": 4,
+        "accepted": 5,
         "tech-debt": 0,
-        "doc-updated": 0
+        "doc-updated": 2
       },
       "deviations_by_type": {
         "contradiction": 0,
-        "extension": 0,
-        "omission": 0
+        "extension": 1,
+        "omission": 1
       },
       "pr_review": {
         "total": 4,
