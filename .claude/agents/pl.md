@@ -11,7 +11,7 @@ Owns the Payroll module: registers of departments, positions, contracts and empl
 ## Layer scope
 
 - `pl/` — bounded source and configuration paths listed in the launch plan
-- Toolchain: Java 17, Spring 6 / Spring Boot 3, Maven, Lombok, YAML application properties, Hibernate ORM on MySQL 8, Liquibase, EhCache, Redis, JUnit and Mockito. No build or check command is configured yet (module not scaffolded): do not invent one
+- Toolchain: Java 17, Spring 6 / Spring Boot 3, Maven, Lombok, YAML application properties, Hibernate ORM on MySQL 8, Liquibase, EhCache, Redis, JUnit and Mockito. Build and test with `JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f pl/pom.xml clean verify` from the repository root. No lint or typecheck command is configured: do not invent one
 
 ## What to enforce
 

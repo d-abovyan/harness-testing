@@ -28,7 +28,7 @@ Then guide from there — don't front-load everything.
 Walk through these in order, one at a time. Check each off as you confirm the developer has completed it.
 
 - [ ] **System prerequisites** — JDK 17, Maven, Docker with Docker Compose (the Technical stack page also plans MySQL 8 and Redis, run through Docker). Ask if they have these; tell them what to install if not.
-- [ ] **Install dependencies** — no command is configured yet (no module is scaffolded). Maven is the build tool; once a module exists, build it from its own folder.
+- [ ] **Install dependencies** — Maven is the build tool, and the `pl/` module is the only one with a command: from the repository root, run `JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f pl/pom.xml clean verify` (it also runs the tests, on in-memory H2, so no MySQL is needed). The other modules have no command yet; say so rather than inventing one.
 - [ ] **Local database** — MySQL 8 with Liquibase migrations is planned, run through Docker Compose. No start or migrate command is configured yet; say so rather than inventing one.
 - [ ] **Env files** — for each component below, copy its example env file. Defaults work out of the box for local dev.
 - [ ] **First run** — no start command is configured yet. Once modules exist, each is started on its own; use the table below:
