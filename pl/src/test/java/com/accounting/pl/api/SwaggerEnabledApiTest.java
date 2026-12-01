@@ -39,6 +39,8 @@ class SwaggerEnabledApiTest {
                 .andExpect(jsonPath("$.paths['/api/pl/v1/department/{uuid}']").exists())
                 .andExpect(jsonPath("$.paths['/api/pl/v1/contract']").exists())
                 .andExpect(jsonPath("$.paths['/api/pl/v1/contract/{uuid}']").exists())
+                .andExpect(jsonPath("$.paths['/api/pl/v1/employee']").exists())
+                .andExpect(jsonPath("$.paths['/api/pl/v1/employee/{uuid}']").exists())
                 .andExpect(jsonPath("$.paths['/api/dummy']").exists());
     }
 
