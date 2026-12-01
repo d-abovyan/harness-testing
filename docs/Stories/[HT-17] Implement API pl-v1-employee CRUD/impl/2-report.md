@@ -16,17 +16,17 @@ updated: { by: process:dev-context, at: 2026-12-01T11:56:56Z }
 | PR     | —                                                                                                              |
 | Author | davitabovyan                                                                                  |
 | Status | 🔄 In Progress _(→ ✅ Complete, set by Completion)_                                                            |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement 🔄 · 🧪 Test ⏳ · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test 🔄 · 📝 Document ⏳ · 🏁 Completion ⏳ |
 
 ## Progress
 
 | #   | Step         | Status     | Notes | Test | Docs |
 | --- | ------------ | ---------- | ----- | ---- | ---- |
-| 1   | Data: Liquibase changeset and entity | ⏳ Pending |       |      |      |
-| 2   | Data: repository and its tests | ⏳ Pending |       |      |      |
-| 3   | Mapping: EmployeeMapper and its unit test | ⏳ Pending |       |      |      |
-| 4   | Backend: service | ⏳ Pending |       |      |      |
-| 5   | API: controller and tests | ⏳ Pending |       |      |      |
+| 1   | Data: Liquibase changeset and entity | ✅ Done | pl:5 and entity; H2 accepted the SQL |      |      |
+| 2   | Data: repository and its tests | ✅ Done | repository and 10 repository tests green |      |      |
+| 3   | Mapping: EmployeeMapper and its unit test | ✅ Done | mapper and 12 mapper unit tests green |      |      |
+| 4   | Backend: service | ✅ Done | service added; build green |      |      |
+| 5   | API: controller and tests | ✅ Done | controller, 5 API tests, Swagger path check; 83 tests green |      |      |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -38,14 +38,14 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 21s · Wait: 19m 46s · Unclassified: 0s
+Observed work: 4m 45s · Wait: 31m 33s · Unclassified: 1s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | context | 2026-12-01T11:56:56.985Z | 2026-12-01T12:12:45.451Z | 15m 48s | 0s | 15m 48s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | ceremony | 2026-12-01T12:12:45.492Z | 2026-12-01T12:14:59.001Z | 2m 14s | 20s | 1m 53s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| plan | 2026-12-01T12:14:59.044Z | unavailable | unavailable | 0s | 2m 5s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| implement | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| plan | 2026-12-01T12:14:59.044Z | 2026-12-01T12:19:16.997Z | 4m 18s | 0s | 4m 18s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| implement | 2026-12-01T12:19:17.045Z | unavailable | unavailable | 4m 24s | 9m 34s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | test | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | document | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
@@ -58,11 +58,15 @@ Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 21s · Wait: 19m 46s · Unclassified: 0s
+Observed work: 4m 45s · Wait: 31m 33s · Unclassified: 1s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
+| step-01: Data: Liquibase changeset and entity | 2026-12-01T12:19:17.340Z | 2026-12-01T12:20:05.163Z | 48s | 48s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-02: Data: repository and its tests | 2026-12-01T12:20:05.208Z | 2026-12-01T12:20:56.208Z | 51s | 51s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-03: Mapping: EmployeeMapper and its unit test | 2026-12-01T12:20:56.252Z | 2026-12-01T12:21:54.216Z | 58s | 58s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-04: Backend: service | 2026-12-01T12:21:54.266Z | 2026-12-01T12:22:35.050Z | 41s | 41s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-05: API: controller and tests | 2026-12-01T12:22:35.094Z | 2026-12-01T12:23:40.943Z | 1m 6s | 1m 6s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 <!-- dev-metrics-step:end -->
 
 ## Review Findings
@@ -77,6 +81,26 @@ Observed work: 21s · Wait: 19m 46s · Unclassified: 0s
 - Ceremony: HT-17 was unassigned and in To Do; auto-assigned to the authenticated user and moved to In Progress.
 
 _Added for every step — a brief confirmation for smooth steps, detailed notes for surprises, workarounds, or decisions made._
+
+### Step 1 — Data: Liquibase changeset and entity
+
+Appended changeset `pl:5` (table `employee`, MySQL types kept, no AUTO_INCREMENT, rollback) and `EmployeeEntity` (`payment` as the rest-helper `PaymentMethod` with `@Enumerated(EnumType.STRING)`, dates as `LocalDate`, references as `Long`). `mvn clean verify`: BUILD SUCCESS, 56 tests, Liquibase ran `pl::5` on H2; the plan's H2 risk (`DATE`, `ENUM`, a column named `contract`) did not materialise; no `org.hibernate` in `pl/src`.
+
+### Step 2 — Data: repository and its tests
+
+Added `EmployeeRepository` (three derived queries) and `EmployeeRepositoryTest` (`@DataJpaTest`, `@ActiveProfiles("in-memory")`, 10 cases: save/read of all fields incl. enum and dates, unique `(company_id, seq_num)`, last-by-id, empty, state filters (2), created_at default, missing contract rejected, missing start date rejected, only required fields). `mvn clean verify`: 66 tests, 0 failures, BUILD SUCCESS.
+
+### Step 3 — Mapping: EmployeeMapper and its unit test
+
+Added `EmployeeMapper` (`toDto`, `toEntity`, `updateEntity`; hex uuid and the three references, `payment` converted by name with `CASH` when null on create and update and `IllegalArgumentException` for an unknown value, dates passed through) and `EmployeeMapperTest` (plain JUnit on `EmployeeMapperImpl`, 12 cases). `mvn clean verify`: 78 tests, 0 failures, BUILD SUCCESS; `EmployeeMapperImpl` generated with `@Component`.
+
+### Step 4 — Backend: service
+
+Added `EmployeeService` (copy of the `ContractService` semantics: `COMPANY_ID`, id and seqNum as last row + 1 including deleted rows, soft delete, `CURRENT` reads, `@Transactional` writes, constructor injection). `mvn clean verify`: BUILD SUCCESS, 78 tests; `grep 10000 pl/src/main` matches only `PlConstants.java`. Behaviour is covered by the API tests in Step 5.
+
+### Step 5 — API: controller and tests
+
+Added `EmployeeController` (five endpoints on `/api/pl/v1/employee`; 200, 204, 404 via `ResponseEntity`; constructor injection; no exception handler, no OpenAPI annotation), `EmployeeApiTest` (`@SpringBootTest`, MockMvc, `@ActiveProfiles("in-memory")`, table cleared before and after each test, exactly five tests) and two `employee` path assertions in `SwaggerEnabledApiTest`. `mvn clean verify`: 83 tests (56 existing, 10 repository, 12 mapper, 5 API), 0 failures, BUILD SUCCESS. grep finds no `ControllerAdvice`/`ExceptionHandler`, `io.swagger` only in `OpenApiConfiguration`, no `org.hibernate`; the Position, Department and Contract files are unchanged versus `main`.
 
 ## Tech Debt
 
