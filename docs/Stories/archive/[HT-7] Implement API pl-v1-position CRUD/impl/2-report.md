@@ -16,8 +16,8 @@ updated: { by: process:dev-context, at: 2026-11-30T18:46:10Z }
 | Branch | `feat/HT-7-position-crud-api`                                                     |
 | PR     | —                                                                                                              |
 | Author | davitabovyan                                                                                  |
-| Status | 🔄 In Progress _(→ ✅ Complete, set by Completion)_                                                            |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion 🔄 |
+| Status | ✅ Complete |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion ✅ |
 
 ## Progress
 
@@ -40,7 +40,7 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 14m 16s · Wait: 11h 10m 1s · Unclassified: 33s
+Observed work: 15m 24s · Wait: 11h 13m 52s · Unclassified: 37s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -49,8 +49,8 @@ Observed work: 14m 16s · Wait: 11h 10m 1s · Unclassified: 33s
 | plan | 2026-12-01T05:07:53.623Z | 2026-12-01T05:28:04.275Z | 20m 11s | 2m 0s | 18m 11s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | implement | 2026-12-01T05:28:08.860Z | 2026-12-01T05:42:36.969Z | 14m 28s | 4m 45s | 9m 42s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | test | 2026-12-01T05:42:44.320Z | 2026-12-01T05:47:11.847Z | 4m 28s | 2m 27s | 2m 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| document | 2026-12-01T05:47:19.172Z | unavailable | unavailable | 4m 3s | 19m 39s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| document | 2026-12-01T05:47:19.172Z | 2026-12-01T06:12:33.162Z | 25m 14s | 4m 3s | 21m 11s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| completion | 2026-12-01T06:12:36.654Z | 2026-12-01T06:16:03.199Z | 3m 27s | 1m 8s | 2m 19s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 
 Quality (recorded inventory): findings 13 · open 0 · PR findings 7 · critical 0 · debt 5 · tests written 12 · latest failed cases 0 · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
@@ -60,7 +60,7 @@ Quality (recorded inventory): findings 13 · open 0 · PR findings 7 · critical
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 14m 16s · Wait: 11h 10m 1s · Unclassified: 33s
+Observed work: 15m 24s · Wait: 11h 13m 52s · Unclassified: 37s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -130,10 +130,10 @@ The first batch of AC records (`test-ac-02` to `test-ac-13` in `stat.json`) carr
 
 | #   | Description | Type | Tracker | Finding | Owner | Next action |
 | --- | ----------- | ---- | ------- | ------- | ----- | ----------- |
-| TD-1 | Endpoints are unauthenticated and `COMPANY_ID` is the constant 10000; the HLD input contract expects JWT read/write masks and the tenant id from the JWT | security | — | — | Developer | Replace `PlConstants.COMPANY_ID` with the JWT value and add the mask checks when PL security is built |
-| TD-2 | Id and `seqNum` use "last row + 1"; Conventions "Entity IDs" defines server digit, tenant, epochDay and random part. Concurrent creates can collide on id or `(company_id, seq_num)`, and because the service sets the primitive id, `save` merges and a collided id silently overwrites the row (RF-002) | cleanup | — | — | Developer | Move to the pre-generated id rule and handle the race (developer decisions 5 and 8) |
-| TD-3 | A malformed uuid (not hex) throws `NumberFormatException`, so the API answers 500; no error handling by decision | cleanup | — | — | Developer | Add error handling for the PL API (ticket said "for now") |
-| TD-4 | No time zone configuration for `ZonedDateTime` columns (RF-003); the zone follows the JVM default | cleanup | — | RF-003 | Developer | Configure the zone (JDBC time zone property or DB level) before `updated_at` is written |
+| TD-1 | Endpoints are unauthenticated and `COMPANY_ID` is the constant 10000; the HLD input contract expects JWT read/write masks and the tenant id from the JWT | security | HT-10 | — | Developer | Replace `PlConstants.COMPANY_ID` with the JWT value and add the mask checks when PL security is built |
+| TD-2 | Id and `seqNum` use "last row + 1"; Conventions "Entity IDs" defines server digit, tenant, epochDay and random part. Concurrent creates can collide on id or `(company_id, seq_num)`, and because the service sets the primitive id, `save` merges and a collided id silently overwrites the row (RF-002) | cleanup | HT-11 | — | Developer | Move to the pre-generated id rule and handle the race (developer decisions 5 and 8) |
+| TD-3 | A malformed uuid (not hex) throws `NumberFormatException`, so the API answers 500; no error handling by decision | cleanup | HT-12 | — | Developer | Add error handling for the PL API (ticket said "for now") |
+| TD-4 | No time zone configuration for `ZonedDateTime` columns (RF-003); the zone follows the JVM default | cleanup | HT-13 | RF-003 | Developer | Configure the zone (JDBC time zone property or DB level) before `updated_at` is written |
 | TD-5 | EhCache entity caching is not configured and `PositionEntity` has no cache region, though the HLD names EhCache the application-level entity cache (RF-008) | performance | HT-9 | RF-008 | Developer | Configure EhCache with JPA-level annotations for the registers, Position first |
 
 <!--
@@ -176,3 +176,10 @@ identified, not that docs were skipped; say so in a line below the table. -->
 
 | Date | Phase | Human time | AI tokens | Notes |
 | ---- | ----- | ---------- | --------- | ----- |
+
+## Completion
+
+- Date: 2026-12-01
+- Archive: `docs/Stories/archive/[HT-7] Implement API pl-v1-position CRUD/`
+- PR title: `feat(pl): add position crud api at /api/pl/v1/position`
+- External actions (developer answered "all"): HT-7 moved to Done. Tech-debt tickets created and linked to HT-7: HT-10 (TD-1, JWT security and company id), HT-11 (TD-2, entity id rule), HT-12 (TD-3, API error handling), HT-13 (TD-4, time zone). TD-5 was already HT-9. None has an Epic yet.

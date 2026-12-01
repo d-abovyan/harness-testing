@@ -10,7 +10,7 @@ updated: { by: process:dev-context, at: 2026-11-30T18:46:32Z }
 # HT-7: Implement API pl/v1/position CRUD - Intent
 
 **Ticket:** HT-7 (Task, To Do, Medium, no assignee, no estimate). **Date:** 2026-11-30.
-**Sources:** Jira HT-7 (description only: no ACs, no linked tickets, no Confluence links); HLD [PL container](../../../Target%20Architecture%20%28HLD%29/v1/Containers/PL.md); LLD [PL Overview](../../../System%20Architecture%20%28LLD%29/PL/00.%20Overview.md); LLD [Utilities Overview](../../../System%20Architecture%20%28LLD%29/utilities/00.%20Overview.md); the existing `Position` DTO in `utilities/rest-helper` (HT-4). No approved design exists for HT-7. The developer gave no extra words beyond the ticket.
+**Sources:** Jira HT-7 (description only: no ACs, no linked tickets, no Confluence links); HLD [PL container](../../../../Target%20Architecture%20%28HLD%29/v1/Containers/PL.md); LLD [PL Overview](../../../../System%20Architecture%20%28LLD%29/PL/00.%20Overview.md); LLD [Utilities Overview](../../../../System%20Architecture%20%28LLD%29/utilities/00.%20Overview.md); the existing `Position` DTO in `utilities/rest-helper` (HT-4). No approved design exists for HT-7. The developer gave no extra words beyond the ticket.
 
 ## Problem
 
