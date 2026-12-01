@@ -54,14 +54,14 @@
     },
     {
       "id": "implement",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "861e9720-1c43-4b4b-b257-15f7b016a377",
           "started_at": "2026-12-01T07:48:51.098Z",
-          "ended_at": null,
+          "ended_at": "2026-12-01T07:54:02.968Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": [
@@ -70,8 +70,16 @@
     },
     {
       "id": "test",
-      "status": "pending",
-      "attempts": [],
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "8c51fc2d-a2e0-47c7-a263-5b4440898260",
+          "started_at": "2026-12-01T07:54:03.028Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     },
     {
@@ -526,8 +534,76 @@
       "reason": "user_input",
       "detail": "Awaiting commit",
       "started_at": "2026-12-01T07:53:24.393Z",
+      "ended_at": "2026-12-01T07:54:02.919Z",
+      "last_observed_at": "2026-12-01T07:54:02.919Z"
+    },
+    {
+      "id": "c14f66a3-5922-4f3c-a4c7-3055959f2d8b",
+      "stage_id": "implement",
+      "stage_attempt_id": "861e9720-1c43-4b4b-b257-15f7b016a377",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-01T07:54:02.919Z",
+      "ended_at": "2026-12-01T07:54:02.968Z",
+      "last_observed_at": "2026-12-01T07:54:02.968Z"
+    },
+    {
+      "id": "2081051a-3cfc-46a3-8201-8573ae7139e6",
+      "stage_id": "test",
+      "stage_attempt_id": "8c51fc2d-a2e0-47c7-a263-5b4440898260",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-01T07:54:03.028Z",
+      "ended_at": "2026-12-01T07:54:23.660Z",
+      "last_observed_at": "2026-12-01T07:54:23.660Z"
+    },
+    {
+      "id": "6e2574cf-a760-4868-8080-c2c1bdd16382",
+      "stage_id": "test",
+      "stage_attempt_id": "8c51fc2d-a2e0-47c7-a263-5b4440898260",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-01T07:54:23.660Z",
+      "ended_at": "2026-12-01T07:54:51.900Z",
+      "last_observed_at": "2026-12-01T07:54:51.900Z"
+    },
+    {
+      "id": "6e51fd19-4d64-4f61-8ff5-e059c127f92c",
+      "stage_id": "test",
+      "stage_attempt_id": "8c51fc2d-a2e0-47c7-a263-5b4440898260",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting test sign-off",
+      "started_at": "2026-12-01T07:54:51.900Z",
+      "ended_at": "2026-12-01T07:56:18.375Z",
+      "last_observed_at": "2026-12-01T07:56:18.375Z"
+    },
+    {
+      "id": "0f6a3983-a8d3-4e30-accf-8e0e56a5c686",
+      "stage_id": "test",
+      "stage_attempt_id": "8c51fc2d-a2e0-47c7-a263-5b4440898260",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-01T07:56:18.375Z",
+      "ended_at": "2026-12-01T07:56:18.666Z",
+      "last_observed_at": "2026-12-01T07:56:18.666Z"
+    },
+    {
+      "id": "52ed736a-4802-41d1-998b-d7a3a1b91968",
+      "stage_id": "test",
+      "stage_attempt_id": "8c51fc2d-a2e0-47c7-a263-5b4440898260",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting commit",
+      "started_at": "2026-12-01T07:56:18.666Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-01T07:53:24.393Z"
+      "last_observed_at": "2026-12-01T07:56:18.666Z"
     }
   ],
   "checks": [
@@ -737,21 +813,172 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "test-build-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "8c51fc2d-a2e0-47c7-a263-5b4440898260",
+      "step": null,
+      "name": "pl clean verify (committed tree)",
+      "kind": "test",
+      "started_at": "2026-12-01T07:54:08.552Z",
+      "ended_at": "2026-12-01T07:54:23.660Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for pl clean verify (committed tree)",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-01T07:54:23.660Z"
+    },
+    {
+      "id": "test-ac-01",
+      "stage_id": "test",
+      "stage_attempt_id": "8c51fc2d-a2e0-47c7-a263-5b4440898260",
+      "step": null,
+      "name": "AC-1",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T07:54:51.134Z",
+      "ended_at": "2026-12-01T07:54:51.134Z",
+      "result": "passed",
+      "evidence_ref": "pom has org.springdoc:springdoc-openapi-starter-webmvc-ui with springdoc.version 2.8.17; clean verify BUILD SUCCESS, 18 tests, 0 failures (test-build-run-01)",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-02",
+      "stage_id": "test",
+      "stage_attempt_id": "8c51fc2d-a2e0-47c7-a263-5b4440898260",
+      "step": null,
+      "name": "AC-2",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T07:54:51.213Z",
+      "ended_at": "2026-12-01T07:54:51.213Z",
+      "result": "passed",
+      "evidence_ref": "live run (step-03-live-run-01): /v3/api-docs is openapi 3.1.0, info title 'PL API' version 'v1', paths /api/dummy, /api/pl/v1/position, /api/pl/v1/position/{uuid}; also asserted by SwaggerEnabledApiTest.apiDocsDescribePlApi (green)",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-03",
+      "stage_id": "test",
+      "stage_attempt_id": "8c51fc2d-a2e0-47c7-a263-5b4440898260",
+      "step": null,
+      "name": "AC-3",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T07:54:51.274Z",
+      "ended_at": "2026-12-01T07:54:51.274Z",
+      "result": "passed",
+      "evidence_ref": "live run: /swagger-ui.html 302 to http://localhost:8080/swagger-ui/index.html, index 200 text/html; also SwaggerEnabledApiTest redirect and index tests (green)",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-04",
+      "stage_id": "test",
+      "stage_attempt_id": "8c51fc2d-a2e0-47c7-a263-5b4440898260",
+      "step": null,
+      "name": "AC-4",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T07:54:51.330Z",
+      "ended_at": "2026-12-01T07:54:51.330Z",
+      "result": "passed",
+      "evidence_ref": "SwaggerDisabledByDefaultApiTest 2 tests green: /v3/api-docs and /swagger-ui/index.html answer 404 without the in-memory profile, using the real application.yaml; it was red in Step 2 when docs were on",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-05",
+      "stage_id": "test",
+      "stage_attempt_id": "8c51fc2d-a2e0-47c7-a263-5b4440898260",
+      "step": null,
+      "name": "AC-5",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T07:54:51.397Z",
+      "ended_at": "2026-12-01T07:54:51.397Z",
+      "result": "passed",
+      "evidence_ref": "application-in-memory.yaml has both switches true and the H2 datasource; git diff main on application.yaml adds only the springdoc block (api-docs.enabled false, swagger-ui.enabled false: the two switches)",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-06",
+      "stage_id": "test",
+      "stage_attempt_id": "8c51fc2d-a2e0-47c7-a263-5b4440898260",
+      "step": null,
+      "name": "AC-6",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T07:54:51.499Z",
+      "ended_at": "2026-12-01T07:54:51.499Z",
+      "result": "passed",
+      "evidence_ref": "git diff main on api/controller is empty; grep io.swagger in pl/src/main lists only OpenApiConfiguration.java",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-07",
+      "stage_id": "test",
+      "stage_attempt_id": "8c51fc2d-a2e0-47c7-a263-5b4440898260",
+      "step": null,
+      "name": "AC-7",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T07:54:51.568Z",
+      "ended_at": "2026-12-01T07:54:51.568Z",
+      "result": "passed",
+      "evidence_ref": "pl/README.md has swagger-ui.html, v3/api-docs, SPRING_PROFILES_ACTIVE and -Pin-memory; its command is identical to the one run live in step-03-live-run-01",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-08",
+      "stage_id": "test",
+      "stage_attempt_id": "8c51fc2d-a2e0-47c7-a263-5b4440898260",
+      "step": null,
+      "name": "AC-8",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T07:54:51.625Z",
+      "ended_at": "2026-12-01T07:54:51.625Z",
+      "result": "passed",
+      "evidence_ref": "18 tests pass: 13 existing plus SwaggerEnabledApiTest 3 and SwaggerDisabledByDefaultApiTest 2",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-signoff-01",
+      "stage_id": "test",
+      "stage_attempt_id": "8c51fc2d-a2e0-47c7-a263-5b4440898260",
+      "step": null,
+      "name": "Test sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T07:56:18.425Z",
+      "ended_at": "2026-12-01T07:56:18.425Z",
+      "result": "passed",
+      "evidence_ref": "Developer replied: go",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-01T07:53:24.394Z",
+    "as_of": "2026-12-01T07:56:18.666Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 271.232,
-    "observed_wait_seconds": 920.384,
+    "observed_work_seconds": 320.444,
+    "observed_wait_seconds": 1045.385,
     "open_work_seconds": 0,
-    "open_wait_seconds": 0.001,
-    "unclassified_seconds": 0.6459999999999345,
+    "open_wait_seconds": 0,
+    "unclassified_seconds": 0.706000000000131,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 689.5989999999999,
+    "approval_wait_seconds": 776.074,
     "failed_checks": 2,
     "first_pass_verification_rate": 0.5,
     "human_reported_seconds": null,
@@ -760,16 +987,16 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-01T07:53:24.329Z",
+    "as_of": "2026-12-01T07:56:18.590Z",
     "source": "2-report.md",
-    "source_sha256": "d60d34bcebf6b96dc4451ccbfc6149e33523b3320d1255da032d7d3769ad7630",
+    "source_sha256": "f19ac439c795a94ada78beb583138835ca5f2d0a32a6eb5262a8b49b218538e9",
     "findings": {
-      "total": 0,
+      "total": 3,
       "by_kind": {
         "deviation": 0,
         "bug": 0,
         "design": 0,
-        "improve": 0,
+        "improve": 3,
         "security": 0,
         "performance": 0,
         "docs": 0
@@ -777,20 +1004,20 @@
       "by_severity": {
         "critical": 0,
         "high": 0,
-        "medium": 0,
-        "low": 0,
-        "info": 0
+        "medium": 1,
+        "low": 1,
+        "info": 1
       },
       "by_classification": {
-        "introduced": 0,
+        "introduced": 2,
         "pre-existing": 0,
         "ruled-out": 0,
-        "advisory": 0
+        "advisory": 1
       },
       "by_resolution": {
         "open": 0,
         "fixed": 0,
-        "accepted": 0,
+        "accepted": 3,
         "tech-debt": 0,
         "doc-updated": 0
       },
@@ -800,12 +1027,12 @@
         "omission": 0
       },
       "pr_review": {
-        "total": 0,
+        "total": 3,
         "by_kind": {
           "deviation": 0,
           "bug": 0,
           "design": 0,
-          "improve": 0,
+          "improve": 3,
           "security": 0,
           "performance": 0,
           "docs": 0
@@ -813,9 +1040,9 @@
         "by_severity": {
           "critical": 0,
           "high": 0,
-          "medium": 0,
-          "low": 0,
-          "info": 0
+          "medium": 1,
+          "low": 1,
+          "info": 1
         }
       }
     },
@@ -825,14 +1052,14 @@
       "unticketed": 0
     },
     "tests": {
-      "written": null,
-      "passed": null,
-      "failed": null,
-      "skipped": null,
-      "scopes": 0
+      "written": 5,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "scopes": 1
     },
     "test_runs": {
-      "recorded": 5,
+      "recorded": 6,
       "failed": 2,
       "errors": 0,
       "interrupted": 0
