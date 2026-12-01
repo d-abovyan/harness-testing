@@ -1,6 +1,6 @@
 # PL (Payroll)
 
-Spring Boot 3 PL module (Java 17, Maven). It serves the Position CRUD API at `/api/pl/v1/position` and the Department CRUD API at `/api/pl/v1/department` (each: create, list, get, update, soft delete) and keeps the scaffolding chain `POST /api/dummy`, which has no payroll behaviour.
+Spring Boot 3 PL module (Java 17, Maven). It serves the Position CRUD API at `/api/pl/v1/position`, the Department CRUD API at `/api/pl/v1/department` and the Contract CRUD API at `/api/pl/v1/contract` (each: create, list, get, update, soft delete) and keeps the scaffolding chain `POST /api/dummy`, which has no payroll behaviour.
 
 ## Build and test
 
