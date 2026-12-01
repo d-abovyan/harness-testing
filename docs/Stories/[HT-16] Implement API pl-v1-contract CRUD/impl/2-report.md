@@ -16,17 +16,17 @@ updated: { by: process:dev-context, at: 2026-12-01T10:28:19Z }
 | PR     | —                                                                                                              |
 | Author | davitabovyan                                                                                  |
 | Status | 🔄 In Progress _(→ ✅ Complete, set by Completion)_                                                            |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test 🔄 · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document 🔄 · 🏁 Completion ⏳ |
 
 ## Progress
 
 | #   | Step         | Status     | Notes | Test | Docs |
 | --- | ------------ | ---------- | ----- | ---- | ---- |
-| 1   | Data: Liquibase changeset and entity | ✅ Done | pl:4 and entity; H2 accepted the SQL |      |      |
-| 2   | Data: repository and its tests | ✅ Done | repository and 9 repository tests green |      |      |
-| 3   | Mapping: ContractMapper and its unit test | ✅ Done | mapper and 9 mapper unit tests green |      |      |
-| 4   | Backend: service | ✅ Done | service added; build green |      |      |
-| 5   | API: controller and tests | ✅ Done | controller, 5 API tests, Swagger path check; 54 tests green |      |      |
+| 1   | Data: Liquibase changeset and entity | ✅ Done | pl:4 and entity; H2 accepted the SQL | ✅ |      |
+| 2   | Data: repository and its tests | ✅ Done | repository and 9 repository tests green | ✅ |      |
+| 3   | Mapping: ContractMapper and its unit test | ✅ Done | mapper and 9 mapper unit tests green | ✅ |      |
+| 4   | Backend: service | ✅ Done | service added; build green | ✅ |      |
+| 5   | API: controller and tests | ✅ Done | controller, 5 API tests, Swagger path check; 54 tests green | ✅ |      |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -38,19 +38,19 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 4m 48s · Wait: 14m 56s · Unclassified: 1s
+Observed work: 6m 12s · Wait: 16m 25s · Unclassified: 1s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | context | 2026-12-01T10:28:19.968Z | 2026-12-01T10:32:28.297Z | 4m 8s | 0s | 4m 8s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | ceremony | 2026-12-01T10:32:28.344Z | 2026-12-01T10:39:37.890Z | 7m 10s | 21s | 6m 48s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | plan | 2026-12-01T10:39:37.931Z | 2026-12-01T10:42:17.361Z | 2m 39s | 38s | 2m 2s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| implement | 2026-12-01T10:42:17.404Z | unavailable | unavailable | 3m 49s | 1m 57s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| test | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| implement | 2026-12-01T10:42:17.404Z | 2026-12-01T10:49:08.456Z | 6m 51s | 3m 50s | 3m 1s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| test | 2026-12-01T10:49:08.499Z | unavailable | unavailable | 1m 23s | 26s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | document | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 
-Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 4 · open 0 · PR findings 4 · critical 0 · debt 0 · tests written 27 · latest failed cases 0 · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -58,7 +58,7 @@ Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 4m 48s · Wait: 14m 56s · Unclassified: 1s
+Observed work: 6m 12s · Wait: 16m 25s · Unclassified: 1s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -73,6 +73,10 @@ Observed work: 4m 48s · Wait: 14m 56s · Unclassified: 1s
 
 | ID  | Stage | Origin | Kind | Deviation type | Severity | Classification | Finding | Evidence | Resolution | TD  | Decision |
 | --- | ----- | ------ | ---- | -------------- | -------- | -------------- | ------- | -------- | ---------- | --- | -------- |
+| RF-001 | test | pr-review | design | — | low | advisory | `weekly_hours` and `vacation_per_year` are `TINYINT UNSIGNED` (0 to 255) and `salary` is `BIGINT UNSIGNED`, but the entity and DTO use `Integer` and `Long`: a value above 255, or any negative value, passes the mapper and fails at MySQL (HTTP 500); H2 may accept it, so tests cannot catch it | `schema.sql` pl:4, `ContractEntity` | accepted | — | Falls under "no error handling for now" (HT-12); the Document stage records the limits |
+| RF-002 | test | pr-review | improve | — | low | introduced | A PUT with `positions` or `department` null clears them (full replace) and the mapper tests covered only the non-null path; `toEntity` with a null department was not covered | `ContractMapperTest.java` | fixed | — | Two cases added (`toEntityWithNullDepartmentKeepsDepartmentNull`, `updateEntityWithNullPositionsAndDepartmentClearsThem`); clean verify: 56 tests, 0 failures (test-build-run-02) |
+| RF-003 | test | pr-review | improve | — | low | advisory | `ContractMapperTest` builds `new ContractMapperImpl()`, which works only while the mapper has no injected collaborators | `ContractMapperTest.java` | accepted | — | Fine today (no `uses` in the shared config); would fail visibly if that changes |
+| RF-004 | test | pr-review | improve | — | low | advisory | The second-company id 20000 is a literal in two tests | `ContractApiTest.java`, `ContractRepositoryTest.java` | accepted | — | Test-only, harmless; cleanup runs before and after each test |
 
 <!-- One row per underlying issue; see patterns/review-gate.md. Empty means no recorded findings, not proof of review. -->
 
@@ -117,6 +121,7 @@ Rows are added here by the Implement stage (references/04-implement.md, tech deb
 
 | Project | Build | Tests | Typecheck | Lint | Written | Passed | Failed | Skipped | Evidence |
 | ------- | ----- | ----- | --------- | ---- | ------- | ------ | ------ | ------- | -------- |
+| pl | ✅ `mvn -f pl/pom.xml clean verify` | ✅ | — | — | 27 | 56 | 0 | 0 | surefire after the review additions (56 tests): ContractRepositoryTest 9, ContractMapperTest 11, ContractApiTest 5, plus the 31 earlier tests; 25 cases written for the story plus 2 from the review fixes; plus two path assertions in an existing Swagger test; checks test-build-run-01 and test-build-run-02 in stat.json |
 
 <!-- One row per non-overlapping project/suite scope, updated to its latest run.
 Written = new test cases in this change, not files/assertions. Passed/Failed/Skipped
