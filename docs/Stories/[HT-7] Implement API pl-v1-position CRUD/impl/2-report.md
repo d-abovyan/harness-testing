@@ -16,18 +16,18 @@ updated: { by: process:dev-context, at: 2026-11-30T18:46:10Z }
 | PR     | —                                                                                                              |
 | Author | davitabovyan                                                                                  |
 | Status | 🔄 In Progress _(→ ✅ Complete, set by Completion)_                                                            |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test 🔄 · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document 🔄 · 🏁 Completion ⏳ |
 
 ## Progress
 
 | #   | Step         | Status     | Notes | Test | Docs |
 | --- | ------------ | ---------- | ----- | ---- | ---- |
-| 1   | Build: rest-helper and MapStruct wiring | ✅ Done | pom wired; rest-helper installed to local .m2 |      |      |
-| 2   | Data: Liquibase changeset and entities | ✅ Done | H2 accepted the script as written; no dbms fallback needed |      |      |
-| 3   | Data: repository and its tests | ✅ Done | 7 repository tests green |      |      |
-| 4   | Mapping: shared config and PositionMapper | ✅ Done | mapper generated, build green |      |      |
-| 5   | Backend: service and constant | ✅ Done | service and COMPANY_ID done, build green |      |      |
-| 6   | API: controller and integration tests | ✅ Done | controller and 5 API tests green; full build 13 tests |      |      |
+| 1   | Build: rest-helper and MapStruct wiring | ✅ Done | pom wired; rest-helper installed to local .m2 | ✅ |      |
+| 2   | Data: Liquibase changeset and entities | ✅ Done | H2 accepted the script as written; no dbms fallback needed | ✅ |      |
+| 3   | Data: repository and its tests | ✅ Done | 7 repository tests green | ✅ |      |
+| 4   | Mapping: shared config and PositionMapper | ✅ Done | mapper generated, build green | ✅ |      |
+| 5   | Backend: service and constant | ✅ Done | service and COMPANY_ID done, build green | ✅ |      |
+| 6   | API: controller and integration tests | ✅ Done | controller and 5 API tests green; full build 13 tests | ✅ |      |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -39,19 +39,19 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 7m 45s · Wait: 10h 40m 23s · Unclassified: 19s
+Observed work: 10m 13s · Wait: 10h 48m 53s · Unclassified: 26s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | context | 2026-11-30T18:46:10.947Z | 2026-11-30T19:23:20.505Z | 37m 10s | 31s | 36m 38s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | ceremony | 2026-11-30T19:23:30.439Z | 2026-12-01T05:07:50.274Z | 9h 44m 20s | 29s | 9h 43m 50s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | plan | 2026-12-01T05:07:53.623Z | 2026-12-01T05:28:04.275Z | 20m 11s | 2m 0s | 18m 11s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| implement | 2026-12-01T05:28:08.860Z | unavailable | unavailable | 4m 45s | 1m 43s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| test | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| implement | 2026-12-01T05:28:08.860Z | 2026-12-01T05:42:36.969Z | 14m 28s | 4m 45s | 9m 42s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| test | 2026-12-01T05:42:44.320Z | unavailable | unavailable | 2m 27s | 31s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | document | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 
-Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 0 · debt 3 · tests written unavailable · latest failed cases unavailable · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 7 · open 0 · PR findings 7 · critical 0 · debt 4 · tests written 12 · latest failed cases 0 · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -59,7 +59,7 @@ Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 7m 45s · Wait: 10h 40m 23s · Unclassified: 19s
+Observed work: 10m 13s · Wait: 10h 48m 53s · Unclassified: 26s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -75,6 +75,13 @@ Observed work: 7m 45s · Wait: 10h 40m 23s · Unclassified: 19s
 
 | ID  | Stage | Origin | Kind | Deviation type | Severity | Classification | Finding | Evidence | Resolution | TD  | Decision |
 | --- | ----- | ------ | ---- | -------------- | -------- | -------------- | ------- | -------- | ---------- | --- | -------- |
+| RF-001 | test | pr-review | bug | — | high | introduced | Test isolation: PositionApiTest commits rows and cleared them only in `@BeforeEach`, so PositionRepositoryTest (same named H2) could see leftovers depending on class order | `PositionApiTest.java` review by @pl | fixed | — | Added `@AfterEach` cleanup; full build green and both surefire orders (alphabetical, reversealphabetical) green: 13 tests |
+| RF-002 | test | pr-review | design | — | medium | introduced | `BaseEntity.id` is a primitive set by the service, so `save` runs merge (select then insert); on an id collision merge overwrites the existing row instead of failing | `PositionService.java:36`, `BaseEntity.java` | tech-debt | TD-2 | Folded into TD-2 (id rule and race, developer decisions 5 and 8); fix options: `Persistable` or `EntityManager.persist` |
+| RF-003 | test | pr-review | design | — | medium | introduced | No time zone configuration: `createdAt` and `updatedAt` are `ZonedDateTime` over plain `TIMESTAMP`, the zone depends on the JVM default; the intent said it is set at database level but nothing in the repo does it | `application.yaml` (main and test) | tech-debt | TD-4 | Nothing writes `updated_at` yet; configure before it does |
+| RF-004 | test | pr-review | improve | — | low | introduced | POST create parses a body `uuid` that the service then overwrites, so a non-hex body uuid answers 500 | `PositionMapper.java:40` | accepted | — | Falls under "no error handling for now" (TD-3); mapper maps `id` from uuid as planned |
+| RF-005 | test | pr-review | improve | — | low | introduced | AC-6 test did not assert the POST response `uuid` | `PositionApiTest.java` | fixed | — | Test now reads the POST response uuid and compares it with the hex of the new id; build green |
+| RF-006 | test | pr-review | improve | — | low | introduced | Tests used the literal 10000 instead of `PlConstants.COMPANY_ID` | `PositionApiTest.java`, `PositionRepositoryTest.java` | fixed | — | Literals replaced, `grep -rn 10000 pl/src/test` finds nothing; build green |
+| RF-007 | test | pr-review | improve | — | info | advisory | Read methods lack `@Transactional(readOnly = true)`; `record_state` is nullable with a default; `created_at` test does not re-read the entity; PUT with a null name hits the NOT NULL column | `PositionService.java`, `schema.sql:13` | accepted | — | Optional hardening, no bug today; PUT null name falls under "no error handling" (TD-3) |
 
 <!-- One row per underlying issue; see patterns/review-gate.md. Empty means no recorded findings, not proof of review. -->
 
@@ -108,13 +115,18 @@ Added `PlConstants.COMPANY_ID = 10000` (only place the number appears in `pl/src
 
 Added `PositionController` (five endpoints on `/api/pl/v1/position`; 200, 204, 404 via `ResponseEntity`; constructor injection; no exception handler) and `PositionApiTest` (`@SpringBootTest` + MockMvc, exactly five tests, one per endpoint; table cleaned in `@BeforeEach`). `mvn clean verify`: 13 tests (7 repository, 5 API, 1 dummy), 0 failures, BUILD SUCCESS. `grep ControllerAdvice|ExceptionHandler pl/src` finds nothing; `grep org.hibernate pl/src` finds nothing.
 
+### Test stage — acceptance check records
+
+The first batch of AC records (`test-ac-02` to `test-ac-13` in `stat.json`) carries the previous criterion's evidence text, because of an off-by-one in the shell loop that recorded them; `test-ac-01` holds the correct AC-1 evidence. The correct records are `test-acv2-01` to `test-acv2-13`. The superseded records were not removed, since `stat.json` is not edited by hand.
+
 ## Tech Debt
 
 | #   | Description | Type | Tracker | Finding | Owner | Next action |
 | --- | ----------- | ---- | ------- | ------- | ----- | ----------- |
 | TD-1 | Endpoints are unauthenticated and `COMPANY_ID` is the constant 10000; the HLD input contract expects JWT read/write masks and the tenant id from the JWT | security | — | — | Developer | Replace `PlConstants.COMPANY_ID` with the JWT value and add the mask checks when PL security is built |
-| TD-2 | Id and `seqNum` use "last row + 1"; Conventions "Entity IDs" defines server digit, tenant, epochDay and random part. Concurrent creates can collide on id or `(company_id, seq_num)` | cleanup | — | — | Developer | Move to the pre-generated id rule and handle the race (developer decisions 5 and 8) |
+| TD-2 | Id and `seqNum` use "last row + 1"; Conventions "Entity IDs" defines server digit, tenant, epochDay and random part. Concurrent creates can collide on id or `(company_id, seq_num)`, and because the service sets the primitive id, `save` merges and a collided id silently overwrites the row (RF-002) | cleanup | — | — | Developer | Move to the pre-generated id rule and handle the race (developer decisions 5 and 8) |
 | TD-3 | A malformed uuid (not hex) throws `NumberFormatException`, so the API answers 500; no error handling by decision | cleanup | — | — | Developer | Add error handling for the PL API (ticket said "for now") |
+| TD-4 | No time zone configuration for `ZonedDateTime` columns (RF-003); the zone follows the JVM default | cleanup | — | RF-003 | Developer | Configure the zone (JDBC time zone property or DB level) before `updated_at` is written |
 
 <!--
 Type values: blocker · dependency · cleanup · security · performance · ux
@@ -126,6 +138,7 @@ Rows are added here by the Implement stage (references/04-implement.md, tech deb
 
 | Project | Build | Tests | Typecheck | Lint | Written | Passed | Failed | Skipped | Evidence |
 | ------- | ----- | ----- | --------- | ---- | ------- | ------ | ------ | ------- | -------- |
+| pl | ✅ `mvn -f pl/pom.xml clean verify` | ✅ | — | — | 12 | 13 | 0 | 0 | surefire: PositionRepositoryTest 7, PositionApiTest 5, DummyApiTest 1 (12 written by HT-7, the 13th is the pre-existing dummy test); checks test-build-run-02 and test-order-* in stat.json |
 
 <!-- One row per non-overlapping project/suite scope, updated to its latest run.
 Written = new test cases in this change, not files/assertions. Passed/Failed/Skipped
