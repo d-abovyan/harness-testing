@@ -16,7 +16,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 class PositionRepositoryTest {
 
-    private static final int COMPANY = 10000;
+    private static final int COMPANY = com.accounting.pl.constant.PlConstants.COMPANY_ID;
     private static final int OTHER_COMPANY = 20000;
 
     private final PositionRepository repository;

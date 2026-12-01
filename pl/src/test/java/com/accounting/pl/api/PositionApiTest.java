@@ -1,5 +1,6 @@
 package com.accounting.pl.api;
 
+import static com.accounting.pl.constant.PlConstants.COMPANY_ID;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.hasSize;
@@ -11,6 +12,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.util.Map;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,19 +44,28 @@ class PositionApiTest {
         jdbcTemplate.update("delete from position");
     }
 
+    @AfterEach
+    void clearPositionsAfter() {
+        jdbcTemplate.update("delete from position");
+    }
+
     @Test
     void postPositionCreatesRow() throws Exception {
         String body = "{\"name\":\"Accountant\",\"description\":\"Keeps the books\"}";
 
-        mockMvc.perform(post(URL).contentType(MediaType.APPLICATION_JSON).content(body))
+        String firstResponse = mockMvc.perform(
+                        post(URL).contentType(MediaType.APPLICATION_JSON).content(body))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.seqNum").value(1))
                 .andExpect(jsonPath("$.name").value("Accountant"))
-                .andExpect(jsonPath("$.description").value("Keeps the books"));
+                .andExpect(jsonPath("$.description").value("Keeps the books"))
+                .andReturn().getResponse().getContentAsString();
 
         Map<String, Object> row = jdbcTemplate.queryForMap("select * from position");
         long firstId = ((Number) row.get("id")).longValue();
-        assertThat(row.get("company_id")).isEqualTo(10000);
+        String firstUuid = com.jayway.jsonpath.JsonPath.read(firstResponse, "$.uuid");
+        assertThat(firstUuid).isEqualTo(Long.toHexString(firstId));
+        assertThat(row.get("company_id")).isEqualTo(com.accounting.pl.constant.PlConstants.COMPANY_ID);
         assertThat(row.get("record_state")).isEqualTo("CURRENT");
         assertThat(row.get("updated_at")).isNull();
         assertThat(row.get("last_action_by")).isNull();
@@ -74,9 +85,9 @@ class PositionApiTest {
 
     @Test
     void getPositionsListsCurrentOnly() throws Exception {
-        jdbcTemplate.update(INSERT, 1, 1, "First", "d1", "CURRENT", 10000);
-        jdbcTemplate.update(INSERT, 2, 2, "Second", "d2", "CURRENT", 10000);
-        jdbcTemplate.update(INSERT, 3, 3, "Removed", "d3", "DELETED", 10000);
+        jdbcTemplate.update(INSERT, 1, 1, "First", "d1", "CURRENT", COMPANY_ID);
+        jdbcTemplate.update(INSERT, 2, 2, "Second", "d2", "CURRENT", COMPANY_ID);
+        jdbcTemplate.update(INSERT, 3, 3, "Removed", "d3", "DELETED", COMPANY_ID);
         jdbcTemplate.update(INSERT, 4, 1, "Other company", "d4", "CURRENT", 20000);
 
         mockMvc.perform(get(URL))
@@ -87,8 +98,8 @@ class PositionApiTest {
 
     @Test
     void getPositionByUuidReturnsPosition() throws Exception {
-        jdbcTemplate.update(INSERT, 255, 1, "Manager", "Leads", "CURRENT", 10000);
-        jdbcTemplate.update(INSERT, 256, 2, "Gone", "Removed", "DELETED", 10000);
+        jdbcTemplate.update(INSERT, 255, 1, "Manager", "Leads", "CURRENT", COMPANY_ID);
+        jdbcTemplate.update(INSERT, 256, 2, "Gone", "Removed", "DELETED", COMPANY_ID);
 
         mockMvc.perform(get(URL + "/ff"))
                 .andExpect(status().isOk())
@@ -103,7 +114,7 @@ class PositionApiTest {
 
     @Test
     void putPositionUpdatesNameAndDescription() throws Exception {
-        jdbcTemplate.update(INSERT, 255, 1, "Old name", "Old description", "CURRENT", 10000);
+        jdbcTemplate.update(INSERT, 255, 1, "Old name", "Old description", "CURRENT", COMPANY_ID);
         String body = "{\"name\":\"New name\",\"description\":\"New description\",\"seqNum\":99}";
 
         mockMvc.perform(put(URL + "/ff").contentType(MediaType.APPLICATION_JSON).content(body))
@@ -124,7 +135,7 @@ class PositionApiTest {
 
     @Test
     void deletePositionSoftDeletes() throws Exception {
-        jdbcTemplate.update(INSERT, 255, 1, "Manager", "Leads", "CURRENT", 10000);
+        jdbcTemplate.update(INSERT, 255, 1, "Manager", "Leads", "CURRENT", COMPANY_ID);
 
         mockMvc.perform(delete(URL + "/ff")).andExpect(status().isNoContent());
 
