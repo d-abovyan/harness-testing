@@ -16,15 +16,15 @@ updated: { by: process:dev-context, at: 2026-12-01T06:28:25Z }
 | PR     | —                                                                                                              |
 | Author | davitabovyan                                                                                  |
 | Status | 🔄 In Progress _(→ ✅ Complete, set by Completion)_                                                            |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement 🔄 · 🧪 Test ⏳ · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test 🔄 · 📝 Document ⏳ · 🏁 Completion ⏳ |
 
 ## Progress
 
 | #   | Step         | Status     | Notes | Test | Docs |
 | --- | ------------ | ---------- | ----- | ---- | ---- |
-| 1   | Build: Maven profile in-memory | ⏳ Pending |       |      |      |
-| 2   | Config: Spring profile in-memory | ⏳ Pending |       |      |      |
-| 3   | Tests: reuse the profile | ⏳ Pending |       |      |      |
+| 1   | Build: Maven profile in-memory | ✅ Done | profile added; h2 in jar only with -Pin-memory |      |      |
+| 2   | Config: Spring profile in-memory | ✅ Done | profile yaml added; live run on H2 works; default still MySQL |      |      |
+| 3   | Tests: reuse the profile | ✅ Done | tests run on in-memory profile; 13 tests green |      |      |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -36,14 +36,14 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 1m 17s · Wait: 17m 47s · Unclassified: 0s
+Observed work: 3m 17s · Wait: 37m 30s · Unclassified: 1s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | context | 2026-12-01T06:28:26.206Z | 2026-12-01T06:33:38.753Z | 5m 13s | 16s | 4m 57s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | ceremony | 2026-12-01T06:33:38.807Z | 2026-12-01T06:39:14.786Z | 5m 36s | 16s | 5m 20s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| plan | 2026-12-01T06:39:14.838Z | unavailable | unavailable | 45s | 7m 29s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| implement | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| plan | 2026-12-01T06:39:14.838Z | 2026-12-01T06:52:32.597Z | 13m 18s | 46s | 12m 32s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| implement | 2026-12-01T06:52:32.654Z | unavailable | unavailable | 2m 0s | 14m 40s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | test | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | document | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
@@ -56,11 +56,13 @@ Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 1m 17s · Wait: 17m 47s · Unclassified: 0s
+Observed work: 3m 17s · Wait: 37m 30s · Unclassified: 1s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
+| step-01: Build: Maven profile in-memory | 2026-12-01T06:52:38.469Z | 2026-12-01T06:53:12.187Z | 34s | 34s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-02: Config: Spring profile in-memory | 2026-12-01T06:53:12.246Z | 2026-12-01T06:54:06.317Z | 54s | 54s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-03: Tests: reuse the profile | 2026-12-01T06:54:06.366Z | 2026-12-01T06:54:33.169Z | 27s | 27s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 <!-- dev-metrics-step:end -->
 
 ## Review Findings
@@ -75,6 +77,18 @@ Observed work: 1m 17s · Wait: 17m 47s · Unclassified: 0s
 - Ceremony: HT-14 was unassigned and in To Do; auto-assigned to the authenticated user and moved to In Progress.
 
 _Added for every step — a brief confirmation for smooth steps, detailed notes for surprises, workarounds, or decisions made._
+
+### Step 1 — Build: Maven profile in-memory
+
+Added Maven profile `in-memory` (no activation) to `pl/pom.xml` with `h2` at `runtime` scope. `mvn clean package -DskipTests`: BUILD SUCCESS and no `BOOT-INF/lib/h2-*.jar`; with `-Pin-memory`: BUILD SUCCESS, no warnings, `BOOT-INF/lib/h2-2.3.232.jar` present.
+
+### Step 2 — Config: Spring profile in-memory
+
+Added `application-in-memory.yaml` (datasource only). Live run with `-Pin-memory -Dspring-boot.run.profiles=in-memory` (`PL_DB_URL` pointed at an unused port to prove it is not used): profile active, Hikari connected to `jdbc:h2:mem:pl`, Liquibase `pl::1` and `pl::2` ran, app started, POST then GET on `/api/pl/v1/position` returned the created position (seqNum 1). **Divergence from the plan text:** the no-profile check ran against an unused port (`PL_DB_URL=jdbc:mysql://localhost:3399/pl`) instead of `localhost:3306`, because a local MySQL is listening on 3306 and the check would have run Liquibase against the developer's real `pl` database. Result: startup failed on the MySQL connection, no H2 in the log, so no silent fallback.
+
+### Step 3 — Tests: reuse the profile
+
+Deleted `src/test/resources/application.yaml`; added `src/test/resources/application.properties` (`spring.profiles.active=in-memory`). `mvn clean verify`: BUILD SUCCESS, 13 tests (7 repository, 5 PositionApiTest, 1 dummy), 0 failures; test log shows profile `in-memory` active; no H2 console reference and no `data*.sql` under `pl/src`; `application.yaml` unchanged versus `main`.
 
 ## Tech Debt
 
