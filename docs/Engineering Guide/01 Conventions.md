@@ -5,7 +5,7 @@ title: Code Conventions
 description: Java, Spring, data and collaboration rules every module follows
 tags: [conventions, java, spring]
 generated: { by: artisyn-harness/4.2, at: 2026-11-29T11:00:00Z }
-updated: { by: process:dev-document, at: 2026-12-01T08:03:04Z }
+updated: { by: process:dev-document, at: 2026-12-01T09:34:39Z }
 ---
 
 # Code Conventions
@@ -37,6 +37,7 @@ Rules every module (`gl/`, `pl/`, `iv/`, `fa/`, `rp/`) follows. Only `pl/` is sc
 | Entity IDs | IDs are pre-generated, not database-generated: 1 digit server number (1–9; currently 1), 5 digits tenant id from the JWT `SecurityContext` (currently 10000), 5 digits epochDay, 7 digits `random.nextInt(10^8)`-based, so the value fits `BIGINT` / `Long` | Confluence HD: Architecture decisions   | Documented team decision |
 | Delete     | Delete is a soft delete: the row stays and its `record_state` changes from `CURRENT` to `DELETED`; reads return `CURRENT` rows only. See the record lifecycle in the [PL overview](../System%20Architecture%20%28LLD%29/PL/00.%20Overview.md)                                 | HT-7 developer decision                 | Observed in HT-7         |
 | Interim company id and ids | Until security and the id generator exist, a module takes the company id from a constant (`PlConstants.COMPANY_ID` in `pl/`), and sets `id` and `seqNum` to the company's last row plus 1. The target is the Entity IDs row above and the JWT tenant id | HT-7 developer decision | Observed in HT-7 |
+| Constraint names | Name each unique or other constraint with the table name, `uq_<table>_<columns>` (for example `uq_department_company_id_seq_num`), because H2, the test database, keeps constraint names schema-wide while MySQL keeps them per table. The `position` table keeps its older name `uq_company_id_seqNum` | HT-8 developer decision | Observed in HT-8 |
 | DTO uuid   | A DTO's `uuid` is the hex string of the entity's `Long` id (a pseudo UUID); it is not a random UUID                                                                                                                                              | HT-4 developer decision                 | Observed in HT-4         |
 | Dates      | Use `ZonedDateTime` at UTC+4 for fields that record when a record was added or updated (created at, updated at, approved at), in code and in DB tables. Use `LocalDate` for fields that say which calendar day an object belongs to (vacation start or end date, invoice date). A field whose name ends in "At" is usually a `ZonedDateTime`; when a ticket or spec gives such a field as `LocalDate` or `LocalDateTime`, ask the developer to confirm before implementing | Confluence HD: Architecture decisions; HT-4 | Documented team decision, extended by HT-4 developer decision |
 | Money      | Store money as `Long`; the last two digits are cents, applied at calculation and in the UI. Hours, days and counts are `Integer`                                                                                                                 | HT-4 developer decision                 | Observed in HT-4         |
@@ -44,7 +45,7 @@ Rules every module (`gl/`, `pl/`, `iv/`, `fa/`, `rp/`) follows. Only `pl/` is sc
 
 ## Verification
 
-JUnit 5 with Spring Boot Test is in use in `pl/`, on in-memory H2 through the `in-memory` Spring profile, activated with `@ActiveProfiles("in-memory")` on the Spring test classes: repository tests with `@DataJpaTest` and API tests with MockMvc, one test per endpoint. `pl/` needs `rest-helper` installed first (see [pl/README.md](../../pl/README.md)). Build and test the module from the repository root with `JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f pl/pom.xml clean verify`. Each utilities project (`rest-helper`, `exceptions`, `utils`) builds with `JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f utilities/<project>/pom.xml clean verify`; they have no tests yet. Other modules have no command yet. No lint or typecheck command is configured; do not assume one. Mockito comes with `spring-boot-starter-test` and is planned for unit tests (Confluence HD: Technical stack); no test uses it yet.
+JUnit 5 with Spring Boot Test is in use in `pl/`, on in-memory H2 through the `in-memory` Spring profile, activated with `@ActiveProfiles("in-memory")` on the Spring test classes (the Swagger-disabled-by-default test is the exception: it uses no profile and sets H2 through test properties): repository tests with `@DataJpaTest` and API tests with MockMvc, one test per endpoint. `pl/` needs `rest-helper` installed first (see [pl/README.md](../../pl/README.md)). Build and test the module from the repository root with `JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f pl/pom.xml clean verify`. Each utilities project (`rest-helper`, `exceptions`, `utils`) builds with `JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f utilities/<project>/pom.xml clean verify`; they have no tests yet. Other modules have no command yet. No lint or typecheck command is configured; do not assume one. Mockito comes with `spring-boot-starter-test` and is planned for unit tests (Confluence HD: Technical stack); no test uses it yet.
 
 ## Collaboration
 
