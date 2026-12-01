@@ -94,6 +94,27 @@ class ContractMapperTest {
     }
 
     @Test
+    void toEntityWithNullDepartmentKeepsDepartmentNull() {
+        assertThat(mapper.toEntity(dto(40, 20, null, null)).getDepartment()).isNull();
+    }
+
+    @Test
+    void updateEntityWithNullPositionsAndDepartmentClearsThem() {
+        ContractEntity entity = new ContractEntity();
+        entity.setId(7L);
+        entity.setSeqNum(3);
+        entity.setDepartment(255L);
+        entity.setPosition(31L);
+
+        mapper.updateEntity(dto(40, 20, null, null), entity);
+
+        assertThat(entity.getDepartment()).isNull();
+        assertThat(entity.getPosition()).isNull();
+        assertThat(entity.getId()).isEqualTo(7L);
+        assertThat(entity.getSeqNum()).isEqualTo(3);
+    }
+
+    @Test
     void departmentHexRoundTrips() {
         ContractEntity entity = mapper.toEntity(dto(40, 20, "1a2b3c", null));
 
