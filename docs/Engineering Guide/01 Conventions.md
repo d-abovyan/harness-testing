@@ -5,7 +5,7 @@ title: Code Conventions
 description: Java, Spring, data and collaboration rules every module follows
 tags: [conventions, java, spring]
 generated: { by: artisyn-harness/4.2, at: 2026-11-29T11:00:00Z }
-updated: { by: process:dev-document, at: 2026-11-30T11:22:22Z }
+updated: { by: process:dev-document, at: 2026-12-01T05:53:29Z }
 ---
 
 # Code Conventions
@@ -23,6 +23,8 @@ Rules every module (`gl/`, `pl/`, `iv/`, `fa/`, `rp/`) follows. Only `pl/` is sc
 | Boilerplate         | Use Lombok `@Getter` and `@Setter` on every object that is not a record                                                                                                                                        | Confluence HD: Codding conventions | Documented team decision |
 | Entities and models | Every class in the `entity` package has a counterpart in the `model` package. DTOs live in a separate utilities library imported as a pom dependency                                                | Confluence HD: Codding conventions | Documented team decision |
 | Schema init mode    | When `schema.sql` is the Liquibase changelog, set `spring.sql.init.mode: never`; otherwise Spring Boot runs it as its own SQL script                                                                           | HT-1 implementation             | Observed in HT-1      |
+| API path            | REST endpoints live under `/api/{module}/v1/{objectType}`, for example `/api/pl/v1/position`                                                                                                                   | HT-7 developer decision         | Observed in HT-7      |
+| Persistence code    | Entities and repositories use JPA annotations and Spring Data only, no Hibernate-specific API, so the database or JPA provider can change                                                                      | HT-7 developer decision         | Observed in HT-7      |
 | Mapping             | Use MapStruct. Add `mapstruct-processor` as an annotation processor and `lombok-mapstruct-binding`, listing Lombok before MapStruct in the processor path. Set default policies once in a shared `@MapperConfig`, not on every mapper | Confluence HD: Codding conventions | Documented team decision |
 
 ## Data, identity and time
@@ -31,6 +33,8 @@ Rules every module (`gl/`, `pl/`, `iv/`, `fa/`, `rp/`) follows. Only `pl/` is sc
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------- | ------------------------ |
 | Schema     | All schemas, with primary and foreign keys and indexes, go into `schema.sql` under the module's main resources folder, versioned through Liquibase                                                                                               | Confluence HD: Architecture decisions   | Documented team decision |
 | Entity IDs | IDs are pre-generated, not database-generated: 1 digit server number (1–9; currently 1), 5 digits tenant id from the JWT `SecurityContext` (currently 10000), 5 digits epochDay, 7 digits `random.nextInt(10^8)`-based, so the value fits `BIGINT` / `Long` | Confluence HD: Architecture decisions   | Documented team decision |
+| Delete     | Delete is a soft delete: the row stays and its `record_state` changes from `CURRENT` to `DELETED`; reads return `CURRENT` rows only. See the record lifecycle in the [PL overview](../System%20Architecture%20%28LLD%29/PL/00.%20Overview.md)                                 | HT-7 developer decision                 | Observed in HT-7         |
+| Interim company id and ids | Until security and the id generator exist, a module takes the company id from a constant (`PlConstants.COMPANY_ID` in `pl/`), and sets `id` and `seqNum` to the company's last row plus 1. The target is the Entity IDs row above and the JWT tenant id | HT-7 developer decision | Observed in HT-7 |
 | DTO uuid   | A DTO's `uuid` is the hex string of the entity's `Long` id (a pseudo UUID); it is not a random UUID                                                                                                                                              | HT-4 developer decision                 | Observed in HT-4         |
 | Dates      | Use `ZonedDateTime` at UTC+4 for fields that record when a record was added or updated (created at, updated at, approved at), in code and in DB tables. Use `LocalDate` for fields that say which calendar day an object belongs to (vacation start or end date, invoice date). A field whose name ends in "At" is usually a `ZonedDateTime`; when a ticket or spec gives such a field as `LocalDate` or `LocalDateTime`, ask the developer to confirm before implementing | Confluence HD: Architecture decisions; HT-4 | Documented team decision, extended by HT-4 developer decision |
 | Money      | Store money as `Long`; the last two digits are cents, applied at calculation and in the UI. Hours, days and counts are `Integer`                                                                                                                 | HT-4 developer decision                 | Observed in HT-4         |
@@ -38,7 +42,7 @@ Rules every module (`gl/`, `pl/`, `iv/`, `fa/`, `rp/`) follows. Only `pl/` is sc
 
 ## Verification
 
-JUnit 5 with Spring Boot Test is in use in `pl/`: one Spring integration test on in-memory H2. Build and test the module from the repository root with `JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f pl/pom.xml clean verify`. Each utilities project (`rest-helper`, `exceptions`, `utils`) builds with `JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f utilities/<project>/pom.xml clean verify`; they have no tests yet. Other modules have no command yet. No lint or typecheck command is configured; do not assume one. Mockito comes with `spring-boot-starter-test` and is planned for unit tests (Confluence HD: Technical stack); no test uses it yet.
+JUnit 5 with Spring Boot Test is in use in `pl/`, on in-memory H2: repository tests with `@DataJpaTest` and API tests with MockMvc, one test per endpoint. `pl/` needs `rest-helper` installed first (see [pl/README.md](../../pl/README.md)). Build and test the module from the repository root with `JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f pl/pom.xml clean verify`. Each utilities project (`rest-helper`, `exceptions`, `utils`) builds with `JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f utilities/<project>/pom.xml clean verify`; they have no tests yet. Other modules have no command yet. No lint or typecheck command is configured; do not assume one. Mockito comes with `spring-boot-starter-test` and is planned for unit tests (Confluence HD: Technical stack); no test uses it yet.
 
 ## Collaboration
 
