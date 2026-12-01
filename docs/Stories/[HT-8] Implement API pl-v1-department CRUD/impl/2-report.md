@@ -1,4 +1,5 @@
 ---
+id: 4b708d7a
 type: Implementation Report
 title: HT-8 Implement API pl/v1/department CRUD - Report
 description: Living implementation report for HT-8, the Department CRUD API in the PL module
@@ -16,17 +17,17 @@ updated: { by: process:dev-context, at: 2026-12-01T08:39:01Z }
 | PR     | —                                                                                                              |
 | Author | davitabovyan                                                                                  |
 | Status | 🔄 In Progress _(→ ✅ Complete, set by Completion)_                                                            |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document 🔄 · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion 🔄 |
 
 ## Progress
 
 | #   | Step         | Status     | Notes | Test | Docs |
 | --- | ------------ | ---------- | ----- | ---- | ---- |
-| 1   | Data: Liquibase changeset and entity | ✅ Done | pl:3 and entity; constraint renamed for H2 (developer decision) | ✅ |      |
-| 2   | Data: repository and its tests | ✅ Done | repository and 8 repository tests green | ✅ |      |
-| 3   | Mapping: DepartmentMapper | ✅ Done | mapper generated; build green | ✅ |      |
-| 4   | Backend: service | ✅ Done | service added; build green | ✅ |      |
-| 5   | API: controller and tests | ✅ Done | controller, 5 API tests, Swagger path check; 31 tests green | ✅ |      |
+| 1   | Data: Liquibase changeset and entity | ✅ Done | pl:3 and entity; constraint renamed for H2 (developer decision) | ✅ | ✅ |
+| 2   | Data: repository and its tests | ✅ Done | repository and 8 repository tests green | ✅ | ✅ |
+| 3   | Mapping: DepartmentMapper | ✅ Done | mapper generated; build green | ✅ | ✅ |
+| 4   | Backend: service | ✅ Done | service added; build green | ✅ | ✅ |
+| 5   | API: controller and tests | ✅ Done | controller, 5 API tests, Swagger path check; 31 tests green | ✅ | ✅ |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -38,7 +39,7 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 6m 39s · Wait: 38m 29s · Unclassified: 1s
+Observed work: 9m 54s · Wait: 47m 22s · Unclassified: 1s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -46,11 +47,11 @@ Observed work: 6m 39s · Wait: 38m 29s · Unclassified: 1s
 | ceremony | 2026-12-01T08:43:08.881Z | 2026-12-01T08:45:46.763Z | 2m 38s | 26s | 2m 12s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | plan | 2026-12-01T08:45:46.814Z | 2026-12-01T08:53:36.088Z | 7m 49s | 42s | 7m 7s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | implement | 2026-12-01T08:53:36.132Z | 2026-12-01T09:22:46.799Z | 29m 11s | 4m 37s | 24m 33s | unavailable | unavailable | from_tracking_start | 1 | 1 | ⚠️ failed check |
-| test | 2026-12-01T09:22:46.844Z | unavailable | unavailable | 54s | 30s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| document | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| test | 2026-12-01T09:22:46.844Z | 2026-12-01T09:32:20.170Z | 9m 33s | 54s | 8m 40s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| document | 2026-12-01T09:32:20.217Z | unavailable | unavailable | 3m 15s | 43s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 
-Quality (recorded inventory): findings 5 · open 0 · PR findings 5 · critical 0 · debt 0 · tests written 13 · latest failed cases 0 · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 7 · open 0 · PR findings 5 · critical 0 · debt 0 · tests written 13 · latest failed cases 0 · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -58,7 +59,7 @@ Quality (recorded inventory): findings 5 · open 0 · PR findings 5 · critical 
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 6m 39s · Wait: 38m 29s · Unclassified: 1s
+Observed work: 9m 54s · Wait: 47m 22s · Unclassified: 1s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -73,6 +74,8 @@ Observed work: 6m 39s · Wait: 38m 29s · Unclassified: 1s
 
 | ID  | Stage | Origin | Kind | Deviation type | Severity | Classification | Finding | Evidence | Resolution | TD  | Decision |
 | --- | ----- | ------ | ---- | -------------- | -------- | -------------- | ------- | -------- | ---------- | --- | -------- |
+| RF-007 | document | doc-consistency | docs | — | low | introduced | Four wording gaps: the PL index bullet missed "Swagger docs"; the Conventions Verification line did not name the Swagger-disabled test as the exception to `@ActiveProfiles`; the LLD row "Position number limit" also covers departments; the "Errors" row named a null `name` only for PUT | `PL/index.md`; `01 Conventions.md`; `PL/00. Overview.md` | doc-updated | — | All four corrected; consistency review otherwise found no contradictions (31 tests, endpoints, schema, links agree) |
+| RF-006 | document | hld-audit | deviation | omission | low | introduced | `updated_at` and `last_action_by` are never written on update or soft delete, though the HLD defines an updated-at field; the columns exist and stay null | `DepartmentService.java`; `System Overview.md` Time | accepted | — | Developer decision on record: for Position (HT-7 intent decision 6, 2026-11-30) and repeated for departments (HT-8 intent decision 3, 2026-12-01) these columns stay null for now; `last_action_by` needs the JWT (HT-10) |
 | RF-001 | test | pr-review | design | — | low | advisory | `desired_size` is `SMALLINT UNSIGNED` while `desiredSize` is an `Integer`: a value above 65535 or below 0 fails at the database (HTTP 500) | `DepartmentEntity`, `schema.sql` pl:3 | accepted | — | Falls under "no error handling for now" (HT-12); the Document stage records the 0 to 65535 limit next to the `seq_num` limit |
 | RF-002 | test | pr-review | design | — | low | advisory | A non-hex or over-63-bit hex `uuid` or `head` throws `NumberFormatException` in `Long.parseLong`, so the API answers 500; a null `head` passes through all three mapper methods | `DepartmentMapper` | accepted | — | Same as the accepted non-hex uuid behaviour (HT-12); no fix in this ticket |
 | RF-003 | test | pr-review | design | — | low | advisory | `updateEntity` copies nulls (no `NullValuePropertyMappingStrategy`), so PUT is a full replace: a PUT without `head` or `name` gives a 500 from the NOT NULL columns, and without `description`, `costCenter`, `revenueCenter` or `desiredSize` clears them; same as Position | `DepartmentMapper`, `MapperConfiguration` | accepted | — | Matches Position and the "no error handling" decision; the Document stage notes PUT as full replace; a partial update would be a shared decision for all mappers |
@@ -135,6 +138,9 @@ output and the diff supporting Written. Historical failed runs remain in stat.ch
 
 | Doc / section | Tier | Action | Why | Done |
 | ------------- | ---- | ------ | --- | ---- |
+| `docs/System Architecture (LLD)/PL/00. Overview.md` (component diagram and table, Record lifecycle, Contracts, Constraints, Tests) | LLD | updated | The Department chain, the `department` table (`pl:3`, `head`, cost and revenue centres, desired size), the five department endpoints, `head` as hex uuid without an existence check, the `desired_size` limit (0 to 65535), PUT as full replace, the renamed constraint, 31 tests (RF-001 to RF-003, RF-005) | ✅ |
+| `pl/README.md` (intro) | App README | updated | Names the Position API only; the Department API now exists | ✅ |
+| `docs/Engineering Guide/01 Conventions.md` (new row) | Eng Guide | updated | Constraint names must be unique per table (`uq_<table>_...`) because H2 constraint names are schema-wide; developer decision 2026-12-01 (RF-005) | ✅ |
 
 <!-- Written by the Document stage (references/06-document.md Step 3) before any doc
 is touched; Done is ticked as @docs-writer returns each row. Tier is one from
