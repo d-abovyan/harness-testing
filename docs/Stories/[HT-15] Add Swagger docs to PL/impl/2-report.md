@@ -16,16 +16,16 @@ updated: { by: process:dev-context, at: 2026-12-01T07:33:31Z }
 | PR     | —                                                                                                              |
 | Author | davitabovyan                                                                                  |
 | Status | 🔄 In Progress _(→ ✅ Complete, set by Completion)_                                                            |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement 🔄 · 🧪 Test ⏳ · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test 🔄 · 📝 Document ⏳ · 🏁 Completion ⏳ |
 
 ## Progress
 
 | #   | Step         | Status     | Notes | Test | Docs |
 | --- | ------------ | ---------- | ----- | ---- | ---- |
-| 1   | Tests: Swagger enabled under in-memory, off by default | ⏳ Pending |       |      |      |
-| 2   | Build: springdoc dependency | ⏳ Pending |       |      |      |
-| 3   | Config: switches, title and version | ⏳ Pending |       |      |      |
-| 4   | Docs: README | ⏳ Pending |       |      |      |
+| 1   | Tests: Swagger enabled under in-memory, off by default | ✅ Done | 2 test classes written; red for the expected reason |      |      |
+| 2   | Build: springdoc dependency | ✅ Done | springdoc added; docs now on everywhere (expected red until Step 3) |      |      |
+| 3   | Config: switches, title and version | ✅ Done | switches, title/version bean added; 18 tests green; live run serves Swagger |      |      |
+| 4   | Docs: README | ✅ Done | README updated with the verified command and Swagger links |      |      |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -37,19 +37,19 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 1m 20s · Wait: 10m 57s · Unclassified: 0s
+Observed work: 4m 31s · Wait: 15m 20s · Unclassified: 1s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | context | 2026-12-01T07:33:32.182Z | 2026-12-01T07:40:17.946Z | 6m 46s | 17s | 6m 29s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | ceremony | 2026-12-01T07:40:18.009Z | 2026-12-01T07:42:53.195Z | 2m 35s | 19s | 2m 16s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| plan | 2026-12-01T07:42:53.247Z | unavailable | unavailable | 44s | 2m 12s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| implement | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| plan | 2026-12-01T07:42:53.247Z | 2026-12-01T07:48:51.015Z | 5m 58s | 45s | 5m 13s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| implement | 2026-12-01T07:48:51.098Z | unavailable | unavailable | 3m 10s | 1m 22s | unavailable | unavailable | from_tracking_start | 1 | 2 | ⚠️ failed check |
 | test | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | document | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 
-Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 2. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -57,11 +57,14 @@ Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 1m 20s · Wait: 10m 57s · Unclassified: 0s
+Observed work: 4m 31s · Wait: 15m 20s · Unclassified: 1s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
+| step-01: Tests: Swagger enabled under in-memory, off by default | 2026-12-01T07:48:51.420Z | 2026-12-01T07:49:51.963Z | 1m 1s | 1m 1s | 0s | unavailable | unavailable | from_tracking_start | 1 | 1 | ⚠️ failed check |
+| step-02: Build: springdoc dependency | 2026-12-01T07:49:52.023Z | 2026-12-01T07:50:21.120Z | 29s | 29s | 0s | unavailable | unavailable | from_tracking_start | 1 | 1 | ⚠️ failed check |
+| step-03: Config: switches, title and version | 2026-12-01T07:50:21.201Z | 2026-12-01T07:51:37.478Z | 1m 16s | 1m 16s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-04: Docs: README | 2026-12-01T07:51:37.534Z | 2026-12-01T07:52:01.606Z | 24s | 24s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 <!-- dev-metrics-step:end -->
 
 ## Review Findings
@@ -76,6 +79,22 @@ Observed work: 1m 20s · Wait: 10m 57s · Unclassified: 0s
 - Ceremony: HT-15 was unassigned and in To Do; auto-assigned to the authenticated user and moved to In Progress.
 
 _Added for every step — a brief confirmation for smooth steps, detailed notes for surprises, workarounds, or decisions made._
+
+### Step 1 — Tests: Swagger enabled under in-memory, off by default
+
+Added `SwaggerEnabledApiTest` (3 tests: api-docs content, UI redirect, UI index) and `SwaggerDisabledByDefaultApiTest` (2 tests, no profile, H2 datasource through test properties). `mvn clean verify`: 18 tests, 3 failures, all in `SwaggerEnabledApiTest` with 404 because springdoc is not on the classpath yet; the 2 disabled-by-default tests and the 13 existing tests pass. The failed run is the expected red (check step-01-test-run-01 in `stat.json`).
+
+### Step 2 — Build: springdoc dependency
+
+Added `springdoc.version` 2.8.17 and `springdoc-openapi-starter-webmvc-ui` to `pl/pom.xml`. `mvn clean verify`: 18 tests, 3 failures, all expected: the 2 disabled-by-default tests (docs answer 200 without the profile; switches come in Step 3) and `apiDocsDescribePlApi` (default title 'OpenAPI definition'; the bean comes in Step 3). The UI redirect and index tests and the 13 existing tests pass, so springdoc works with Spring Boot 3.5.16.
+
+### Step 3 — Config: switches, title and version
+
+Added `springdoc.api-docs.enabled` and `springdoc.swagger-ui.enabled` as `false` in `application.yaml` and `true` in `application-in-memory.yaml`, and `OpenApiConfiguration` (`OpenAPI` bean: title 'PL API', version 'v1'). `mvn clean verify`: BUILD SUCCESS, 18 tests (13 existing, 3 enabled, 2 disabled-by-default), 0 failures. Live run with the command the README will show (`SPRING_PROFILES_ACTIVE=in-memory mvn -f pl/pom.xml spring-boot:run -Pin-memory`): app on H2, `/v3/api-docs` is OpenAPI 3.1.0 with title 'PL API', version 'v1' and the three paths, `/swagger-ui.html` answers 302 to `/swagger-ui/index.html`, which answers 200 HTML. **Incident:** my first live run failed because port 8080 was already taken by a Java process I had not started (PID 42513, probably the developer's own PL instance); my broad `pkill -f com.accounting.pl.PlApplication` then most likely stopped it. The developer was told; the rerun and its cleanup used the PID I started only.
+
+### Step 4 — Docs: README
+
+Updated the 'Run locally without MySQL' section of `pl/README.md` with the command verified in Step 3 (`SPRING_PROFILES_ACTIVE=in-memory ... spring-boot:run -Pin-memory`), why both the env var and the Maven profile are needed, and a 'Swagger' subsection with `/swagger-ui.html` and `/v3/api-docs`, noting the docs exist only under the `in-memory` profile. grep finds all four required terms.
 
 ## Tech Debt
 
