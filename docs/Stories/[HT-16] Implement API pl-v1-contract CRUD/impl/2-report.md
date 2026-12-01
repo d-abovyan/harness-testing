@@ -1,4 +1,5 @@
 ---
+id: 566a8a47
 type: Implementation Report
 title: HT-16 Implement API pl/v1/contract CRUD - Report
 description: Living implementation report for HT-16, the Contract CRUD API in the PL module
@@ -16,17 +17,17 @@ updated: { by: process:dev-context, at: 2026-12-01T10:28:19Z }
 | PR     | —                                                                                                              |
 | Author | davitabovyan                                                                                  |
 | Status | 🔄 In Progress _(→ ✅ Complete, set by Completion)_                                                            |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document 🔄 · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion 🔄 |
 
 ## Progress
 
 | #   | Step         | Status     | Notes | Test | Docs |
 | --- | ------------ | ---------- | ----- | ---- | ---- |
-| 1   | Data: Liquibase changeset and entity | ✅ Done | pl:4 and entity; H2 accepted the SQL | ✅ |      |
-| 2   | Data: repository and its tests | ✅ Done | repository and 9 repository tests green | ✅ |      |
-| 3   | Mapping: ContractMapper and its unit test | ✅ Done | mapper and 9 mapper unit tests green | ✅ |      |
-| 4   | Backend: service | ✅ Done | service added; build green | ✅ |      |
-| 5   | API: controller and tests | ✅ Done | controller, 5 API tests, Swagger path check; 54 tests green | ✅ |      |
+| 1   | Data: Liquibase changeset and entity | ✅ Done | pl:4 and entity; H2 accepted the SQL | ✅ | ✅ |
+| 2   | Data: repository and its tests | ✅ Done | repository and 9 repository tests green | ✅ | ✅ |
+| 3   | Mapping: ContractMapper and its unit test | ✅ Done | mapper and 9 mapper unit tests green | ✅ | ✅ |
+| 4   | Backend: service | ✅ Done | service added; build green | ✅ | ✅ |
+| 5   | API: controller and tests | ✅ Done | controller, 5 API tests, Swagger path check; 54 tests green | ✅ | ✅ |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -38,7 +39,7 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 6m 12s · Wait: 16m 25s · Unclassified: 1s
+Observed work: 6m 43s · Wait: 32m 57s · Unclassified: 1s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -46,11 +47,11 @@ Observed work: 6m 12s · Wait: 16m 25s · Unclassified: 1s
 | ceremony | 2026-12-01T10:32:28.344Z | 2026-12-01T10:39:37.890Z | 7m 10s | 21s | 6m 48s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | plan | 2026-12-01T10:39:37.931Z | 2026-12-01T10:42:17.361Z | 2m 39s | 38s | 2m 2s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | implement | 2026-12-01T10:42:17.404Z | 2026-12-01T10:49:08.456Z | 6m 51s | 3m 50s | 3m 1s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| test | 2026-12-01T10:49:08.499Z | unavailable | unavailable | 1m 23s | 26s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| document | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| test | 2026-12-01T10:49:08.499Z | 2026-12-01T10:54:41.623Z | 5m 33s | 1m 23s | 4m 10s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| document | 2026-12-01T10:54:41.684Z | unavailable | unavailable | 31s | 12m 48s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 
-Quality (recorded inventory): findings 4 · open 0 · PR findings 4 · critical 0 · debt 0 · tests written 27 · latest failed cases 0 · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 7 · open 0 · PR findings 4 · critical 0 · debt 0 · tests written 27 · latest failed cases 0 · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -58,7 +59,7 @@ Quality (recorded inventory): findings 4 · open 0 · PR findings 4 · critical 
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 6m 12s · Wait: 16m 25s · Unclassified: 1s
+Observed work: 6m 43s · Wait: 32m 57s · Unclassified: 1s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -73,6 +74,9 @@ Observed work: 6m 12s · Wait: 16m 25s · Unclassified: 1s
 
 | ID  | Stage | Origin | Kind | Deviation type | Severity | Classification | Finding | Evidence | Resolution | TD  | Decision |
 | --- | ----- | ------ | ---- | -------------- | -------- | -------------- | ------- | -------- | ---------- | --- | -------- |
+| RF-007 | document | doc-consistency | docs | — | low | introduced | Two wording gaps in the PL LLD Constraints: the Cache row named only Position and Department entities; the Errors row did not say a non-hex `department`, `positions` or `head` value also answers 500 | `PL/00. Overview.md` | doc-updated | — | Both corrected; consistency review otherwise found no contradictions (56 tests, eight `@ActiveProfiles` classes, endpoints, schema, diagram, links agree) |
+| RF-005 | document | hld-audit | deviation | omission | low | advisory | The HLD (PL container, primary flow 1) prefills timesheets from "each employee's daily work time per contract", but the contract stores only `weekly_hours` (the ticket's schema and the rest-helper DTO); the daily figure would have to be derived or held elsewhere | `Containers/PL.md` Primary flows; `schema.sql` pl:4; `Contract` DTO | accepted | — | Developer (2026-12-01): "ignore RF-005 for now"; no ticket, no doc note; the timesheet work will meet it |
+| RF-006 | document | hld-audit | deviation | extension | low | advisory | The single `position` column mapped to the DTO's `positions` set (at most one position per contract for now) is not described in the HLD, which only lists contracts and positions as registers | `ContractMapper.java`; `Containers/PL.md` | doc-updated | — | Described in the PL LLD (constraints and mapper rules), HLD untouched; consistency-reviewed |
 | RF-001 | test | pr-review | design | — | low | advisory | `weekly_hours` and `vacation_per_year` are `TINYINT UNSIGNED` (0 to 255) and `salary` is `BIGINT UNSIGNED`, but the entity and DTO use `Integer` and `Long`: a value above 255, or any negative value, passes the mapper and fails at MySQL (HTTP 500); H2 may accept it, so tests cannot catch it | `schema.sql` pl:4, `ContractEntity` | accepted | — | Falls under "no error handling for now" (HT-12); the Document stage records the limits |
 | RF-002 | test | pr-review | improve | — | low | introduced | A PUT with `positions` or `department` null clears them (full replace) and the mapper tests covered only the non-null path; `toEntity` with a null department was not covered | `ContractMapperTest.java` | fixed | — | Two cases added (`toEntityWithNullDepartmentKeepsDepartmentNull`, `updateEntityWithNullPositionsAndDepartmentClearsThem`); clean verify: 56 tests, 0 failures (test-build-run-02) |
 | RF-003 | test | pr-review | improve | — | low | advisory | `ContractMapperTest` builds `new ContractMapperImpl()`, which works only while the mapper has no injected collaborators | `ContractMapperTest.java` | accepted | — | Fine today (no `uses` in the shared config); would fail visibly if that changes |
@@ -134,6 +138,9 @@ output and the diff supporting Written. Historical failed runs remain in stat.ch
 
 | Doc / section | Tier | Action | Why | Done |
 | ------------- | ---- | ------ | --- | ---- |
+| `docs/System Architecture (LLD)/PL/00. Overview.md` (component diagram and table, Record lifecycle, Contracts, Constraints, Tests) | LLD | updated | The Contract chain and the `contract` table (`pl:4`: salary as `Long` cents, weekly hours, vacation per year, `department` and `position` references), the five endpoints, the position set rule (one position, two or more fail), defaults 40 and 20, the 0 to 255 limit of the two TINYINT columns, 56 tests (RF-001, RF-006) | ✅ |
+| `pl/README.md` (intro) | App README | updated | Names only the Position and Department APIs; the Contract API now exists | ✅ |
+| `docs/System Architecture (LLD)/PL/index.md` | LLD index | updated | The bullet must match the LLD description, which now names the Contract API | ✅ |
 
 <!-- Written by the Document stage (references/06-document.md Step 3) before any doc
 is touched; Done is ticked as @docs-writer returns each row. Tier is one from
