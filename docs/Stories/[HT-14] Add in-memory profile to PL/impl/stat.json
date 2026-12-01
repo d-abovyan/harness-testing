@@ -68,22 +68,30 @@
     },
     {
       "id": "test",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "2a68f207-5c3a-4845-9c85-2142c6688d38",
           "started_at": "2026-12-01T07:14:45.859Z",
-          "ended_at": null,
+          "ended_at": "2026-12-01T07:16:38.015Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "document",
-      "status": "pending",
-      "attempts": [],
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "b436b55b-b68f-47f0-bbb6-9b2fc4fd443c",
+          "started_at": "2026-12-01T07:16:38.077Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     },
     {
@@ -584,8 +592,110 @@
       "reason": "user_input",
       "detail": "Awaiting commit",
       "started_at": "2026-12-01T07:16:11.050Z",
+      "ended_at": "2026-12-01T07:16:37.971Z",
+      "last_observed_at": "2026-12-01T07:16:37.971Z"
+    },
+    {
+      "id": "553d571f-cd23-4f43-9068-1e8011b7522f",
+      "stage_id": "test",
+      "stage_attempt_id": "2a68f207-5c3a-4845-9c85-2142c6688d38",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-01T07:16:37.971Z",
+      "ended_at": "2026-12-01T07:16:38.015Z",
+      "last_observed_at": "2026-12-01T07:16:38.015Z"
+    },
+    {
+      "id": "017a5218-6550-4b1a-b60c-101025972e85",
+      "stage_id": "document",
+      "stage_attempt_id": "b436b55b-b68f-47f0-bbb6-9b2fc4fd443c",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-01T07:16:38.077Z",
+      "ended_at": "2026-12-01T07:17:49.258Z",
+      "last_observed_at": "2026-12-01T07:17:49.258Z"
+    },
+    {
+      "id": "8c160947-a35a-401b-ba7d-8d595b3f1fca",
+      "stage_id": "document",
+      "stage_attempt_id": "b436b55b-b68f-47f0-bbb6-9b2fc4fd443c",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Document: RF-005 properties file convention",
+      "started_at": "2026-12-01T07:17:49.258Z",
+      "ended_at": "2026-12-01T07:19:27.568Z",
+      "last_observed_at": "2026-12-01T07:19:27.568Z"
+    },
+    {
+      "id": "da7ab38d-c255-4563-8f63-1d6d6bd041b4",
+      "stage_id": "document",
+      "stage_attempt_id": "b436b55b-b68f-47f0-bbb6-9b2fc4fd443c",
+      "step": null,
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-01T07:19:27.568Z",
+      "ended_at": "2026-12-01T07:19:41.635Z",
+      "last_observed_at": "2026-12-01T07:19:41.635Z"
+    },
+    {
+      "id": "7c837abd-0ea7-4072-96a0-342c954e641b",
+      "stage_id": "document",
+      "stage_attempt_id": "b436b55b-b68f-47f0-bbb6-9b2fc4fd443c",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-01T07:19:41.635Z",
+      "ended_at": "2026-12-01T07:19:50.632Z",
+      "last_observed_at": "2026-12-01T07:19:50.632Z"
+    },
+    {
+      "id": "c62548e8-7785-49b5-83d0-75ac5d34c0e6",
+      "stage_id": "document",
+      "stage_attempt_id": "b436b55b-b68f-47f0-bbb6-9b2fc4fd443c",
+      "step": null,
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-01T07:19:50.632Z",
+      "ended_at": "2026-12-01T07:20:55.427Z",
+      "last_observed_at": "2026-12-01T07:20:55.427Z"
+    },
+    {
+      "id": "e09601f2-a6da-44f4-9cb0-43de16aae648",
+      "stage_id": "document",
+      "stage_attempt_id": "b436b55b-b68f-47f0-bbb6-9b2fc4fd443c",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting document sign-off",
+      "started_at": "2026-12-01T07:20:55.427Z",
+      "ended_at": "2026-12-01T07:23:20.872Z",
+      "last_observed_at": "2026-12-01T07:23:20.872Z"
+    },
+    {
+      "id": "c54c1bff-7192-4721-83eb-a0ae551c7e8a",
+      "stage_id": "document",
+      "stage_attempt_id": "b436b55b-b68f-47f0-bbb6-9b2fc4fd443c",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-01T07:23:20.872Z",
+      "ended_at": "2026-12-01T07:23:21.176Z",
+      "last_observed_at": "2026-12-01T07:23:21.176Z"
+    },
+    {
+      "id": "b7cf6ea4-0d33-4bd1-a84d-0a78b636d4a4",
+      "stage_id": "document",
+      "stage_attempt_id": "b436b55b-b68f-47f0-bbb6-9b2fc4fd443c",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting commit",
+      "started_at": "2026-12-01T07:23:21.176Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-01T07:16:11.050Z"
+      "last_observed_at": "2026-12-01T07:23:21.176Z"
     }
   ],
   "checks": [
@@ -894,21 +1004,67 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "rf005-fix-build-run-01",
+      "stage_id": "document",
+      "stage_attempt_id": "b436b55b-b68f-47f0-bbb6-9b2fc4fd443c",
+      "step": null,
+      "name": "pl clean verify after ActiveProfiles fix",
+      "kind": "test",
+      "started_at": "2026-12-01T07:19:41.635Z",
+      "ended_at": "2026-12-01T07:19:50.632Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for pl clean verify after ActiveProfiles fix",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-01T07:19:50.632Z"
+    },
+    {
+      "id": "rf005-ac5-01",
+      "stage_id": "document",
+      "stage_attempt_id": "b436b55b-b68f-47f0-bbb6-9b2fc4fd443c",
+      "step": null,
+      "name": "AC-5 after RF-005 fix",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T07:20:30.937Z",
+      "ended_at": "2026-12-01T07:20:30.937Z",
+      "result": "passed",
+      "evidence_ref": "No application.properties or application.yaml under pl/src/test; @ActiveProfiles(in-memory) on 3 Spring test classes; test log shows profile in-memory active; clean verify BUILD SUCCESS 13 tests 0 failures (rf005-fix-build-run-01)",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "document-signoff-01",
+      "stage_id": "document",
+      "stage_attempt_id": "b436b55b-b68f-47f0-bbb6-9b2fc4fd443c",
+      "step": null,
+      "name": "Document sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T07:23:20.924Z",
+      "ended_at": "2026-12-01T07:23:20.924Z",
+      "result": "passed",
+      "evidence_ref": "Developer replied: continue",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-01T07:16:11.051Z",
+    "as_of": "2026-12-01T07:23:21.176Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 246.91600000000003,
-    "observed_wait_seconds": 2617.422,
+    "observed_work_seconds": 406.30400000000003,
+    "observed_wait_seconds": 2888.098,
     "open_work_seconds": 0,
-    "open_wait_seconds": 0.001,
-    "unclassified_seconds": 0.5529999999996326,
+    "open_wait_seconds": 0,
+    "unclassified_seconds": 0.6149999999997817,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 1952.6459999999997,
+    "approval_wait_seconds": 2196.401,
     "failed_checks": 0,
     "first_pass_verification_rate": 1,
     "human_reported_seconds": null,
@@ -917,43 +1073,43 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-01T07:16:10.996Z",
+    "as_of": "2026-12-01T07:23:21.125Z",
     "source": "2-report.md",
-    "source_sha256": "0155ef186db39d95b2e4a4854e325bc615af19fae2614199433775fdf2bd7ff6",
+    "source_sha256": "1d4f97be4d9ff6462a22cdf6a850e7dbabb536f4b5264d9459c1d9a88fe86dd9",
     "findings": {
-      "total": 3,
+      "total": 6,
       "by_kind": {
-        "deviation": 0,
+        "deviation": 2,
         "bug": 0,
         "design": 1,
         "improve": 1,
         "security": 0,
         "performance": 0,
-        "docs": 1
+        "docs": 2
       },
       "by_severity": {
         "critical": 0,
         "high": 0,
-        "medium": 0,
-        "low": 2,
+        "medium": 1,
+        "low": 4,
         "info": 1
       },
       "by_classification": {
-        "introduced": 2,
+        "introduced": 3,
         "pre-existing": 0,
         "ruled-out": 0,
-        "advisory": 1
+        "advisory": 3
       },
       "by_resolution": {
         "open": 0,
-        "fixed": 0,
-        "accepted": 3,
+        "fixed": 2,
+        "accepted": 2,
         "tech-debt": 0,
-        "doc-updated": 0
+        "doc-updated": 2
       },
       "deviations_by_type": {
-        "contradiction": 0,
-        "extension": 0,
+        "contradiction": 1,
+        "extension": 1,
         "omission": 0
       },
       "pr_review": {
@@ -989,7 +1145,7 @@
       "scopes": 1
     },
     "test_runs": {
-      "recorded": 3,
+      "recorded": 4,
       "failed": 0,
       "errors": 0,
       "interrupted": 0
