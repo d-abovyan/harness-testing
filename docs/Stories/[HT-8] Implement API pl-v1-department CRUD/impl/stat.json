@@ -54,14 +54,14 @@
     },
     {
       "id": "implement",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "e6ef6197-9baa-4158-846c-5d6302e06b6b",
           "started_at": "2026-12-01T08:53:36.132Z",
-          "ended_at": null,
+          "ended_at": "2026-12-01T09:22:46.799Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": [
@@ -70,8 +70,16 @@
     },
     {
       "id": "test",
-      "status": "pending",
-      "attempts": [],
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "e9c76ae4-c38d-4a69-8c46-0c60afd062f1",
+          "started_at": "2026-12-01T09:22:46.844Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     },
     {
@@ -677,8 +685,76 @@
       "reason": "user_input",
       "detail": "Awaiting commit",
       "started_at": "2026-12-01T09:21:41.508Z",
+      "ended_at": "2026-12-01T09:22:46.755Z",
+      "last_observed_at": "2026-12-01T09:22:46.755Z"
+    },
+    {
+      "id": "0e9b701d-96c1-4926-b4ff-870120693371",
+      "stage_id": "implement",
+      "stage_attempt_id": "e6ef6197-9baa-4158-846c-5d6302e06b6b",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-01T09:22:46.755Z",
+      "ended_at": "2026-12-01T09:22:46.799Z",
+      "last_observed_at": "2026-12-01T09:22:46.799Z"
+    },
+    {
+      "id": "17494ed0-e378-4de4-a26b-1435d186e56c",
+      "stage_id": "test",
+      "stage_attempt_id": "e9c76ae4-c38d-4a69-8c46-0c60afd062f1",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-01T09:22:46.844Z",
+      "ended_at": "2026-12-01T09:23:02.565Z",
+      "last_observed_at": "2026-12-01T09:23:02.565Z"
+    },
+    {
+      "id": "e52caa5e-3713-430e-8974-0c82eacd7c24",
+      "stage_id": "test",
+      "stage_attempt_id": "e9c76ae4-c38d-4a69-8c46-0c60afd062f1",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-01T09:23:02.565Z",
+      "ended_at": "2026-12-01T09:23:40.369Z",
+      "last_observed_at": "2026-12-01T09:23:40.369Z"
+    },
+    {
+      "id": "9b304c0d-c1a2-4a01-a002-cc4add3ed602",
+      "stage_id": "test",
+      "stage_attempt_id": "e9c76ae4-c38d-4a69-8c46-0c60afd062f1",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting test sign-off",
+      "started_at": "2026-12-01T09:23:40.369Z",
+      "ended_at": "2026-12-01T09:24:09.948Z",
+      "last_observed_at": "2026-12-01T09:24:09.948Z"
+    },
+    {
+      "id": "c16b9265-4982-452a-ad82-faef693ef573",
+      "stage_id": "test",
+      "stage_attempt_id": "e9c76ae4-c38d-4a69-8c46-0c60afd062f1",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-01T09:24:09.948Z",
+      "ended_at": "2026-12-01T09:24:10.163Z",
+      "last_observed_at": "2026-12-01T09:24:10.163Z"
+    },
+    {
+      "id": "d7efc089-e250-4346-a521-ab8d8be71b6d",
+      "stage_id": "test",
+      "stage_attempt_id": "e9c76ae4-c38d-4a69-8c46-0c60afd062f1",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting commit",
+      "started_at": "2026-12-01T09:24:10.163Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-01T09:21:41.508Z"
+      "last_observed_at": "2026-12-01T09:24:10.163Z"
     }
   ],
   "checks": [
@@ -874,21 +950,232 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "test-build-run-01",
+      "stage_id": "test",
+      "stage_attempt_id": "e9c76ae4-c38d-4a69-8c46-0c60afd062f1",
+      "step": null,
+      "name": "pl clean verify (committed tree)",
+      "kind": "test",
+      "started_at": "2026-12-01T09:22:52.135Z",
+      "ended_at": "2026-12-01T09:23:02.565Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for pl clean verify (committed tree)",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-01T09:23:02.565Z"
+    },
+    {
+      "id": "test-ac-01",
+      "stage_id": "test",
+      "stage_attempt_id": "e9c76ae4-c38d-4a69-8c46-0c60afd062f1",
+      "step": null,
+      "name": "AC-1",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T09:23:39.593Z",
+      "ended_at": "2026-12-01T09:23:39.593Z",
+      "result": "passed",
+      "evidence_ref": "clean verify BUILD SUCCESS on the committed tree: 31 tests (18 existing, 8 DepartmentRepositoryTest, 5 DepartmentApiTest), 0 failures, 0 skipped (test-build-run-01)",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-02",
+      "stage_id": "test",
+      "stage_attempt_id": "e9c76ae4-c38d-4a69-8c46-0c60afd062f1",
+      "step": null,
+      "name": "AC-2",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T09:23:39.657Z",
+      "ended_at": "2026-12-01T09:23:39.657Z",
+      "result": "passed",
+      "evidence_ref": "schema.sql has changeset pl:3 creating department with the ticket's columns, unique constraint uq_department_company_id_seq_num (renamed, developer decision) on (company_id, seq_num) and rollback DROP TABLE department; Liquibase ran pl::3 on H2 in every context",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-03",
+      "stage_id": "test",
+      "stage_attempt_id": "e9c76ae4-c38d-4a69-8c46-0c60afd062f1",
+      "step": null,
+      "name": "AC-3",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T09:23:39.706Z",
+      "ended_at": "2026-12-01T09:23:39.706Z",
+      "result": "passed",
+      "evidence_ref": "DepartmentEntity extends BaseEntity, maps name, description, head, cost_center, revenue_center, desired_size with jakarta.persistence only; grep org.hibernate in pl/src finds 0",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-04",
+      "stage_id": "test",
+      "stage_attempt_id": "e9c76ae4-c38d-4a69-8c46-0c60afd062f1",
+      "step": null,
+      "name": "AC-4",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T09:23:39.755Z",
+      "ended_at": "2026-12-01T09:23:39.755Z",
+      "result": "passed",
+      "evidence_ref": "DepartmentRepositoryTest 8 cases pass: save and read all fields, unique (company_id, seq_num), findFirst by id desc, empty, state filters (2), created_at default with updated_at and last_action_by null, missing head rejected",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-05",
+      "stage_id": "test",
+      "stage_attempt_id": "e9c76ae4-c38d-4a69-8c46-0c60afd062f1",
+      "step": null,
+      "name": "AC-5",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T09:23:39.839Z",
+      "ended_at": "2026-12-01T09:23:39.839Z",
+      "result": "passed",
+      "evidence_ref": "DepartmentApiTest.postDepartmentCreatesRow passes: seqNum 1, uuid hex of the new id, head echoed, company id constant, CURRENT, updated_at and last_action_by null; second POST seqNum 2 and id +1",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-06",
+      "stage_id": "test",
+      "stage_attempt_id": "e9c76ae4-c38d-4a69-8c46-0c60afd062f1",
+      "step": null,
+      "name": "AC-6",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T09:23:39.894Z",
+      "ended_at": "2026-12-01T09:23:39.894Z",
+      "result": "passed",
+      "evidence_ref": "DepartmentApiTest.getDepartmentByUuidReturnsDepartment passes: all fields for ff, ffff and a DELETED row answer 404",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-07",
+      "stage_id": "test",
+      "stage_attempt_id": "e9c76ae4-c38d-4a69-8c46-0c60afd062f1",
+      "step": null,
+      "name": "AC-7",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T09:23:39.957Z",
+      "ended_at": "2026-12-01T09:23:39.957Z",
+      "result": "passed",
+      "evidence_ref": "DepartmentApiTest.getDepartmentsListsCurrentOnly passes: only the CURRENT rows of the company",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-08",
+      "stage_id": "test",
+      "stage_attempt_id": "e9c76ae4-c38d-4a69-8c46-0c60afd062f1",
+      "step": null,
+      "name": "AC-8",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T09:23:40.015Z",
+      "ended_at": "2026-12-01T09:23:40.015Z",
+      "result": "passed",
+      "evidence_ref": "DepartmentApiTest.putDepartmentUpdatesFields passes: the six fields change, uuid and seqNum kept with body seqNum 99 ignored, unknown uuid 404",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-09",
+      "stage_id": "test",
+      "stage_attempt_id": "e9c76ae4-c38d-4a69-8c46-0c60afd062f1",
+      "step": null,
+      "name": "AC-9",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T09:23:40.068Z",
+      "ended_at": "2026-12-01T09:23:40.068Z",
+      "result": "passed",
+      "evidence_ref": "DepartmentApiTest.deleteDepartmentSoftDeletes passes: 204, row DELETED and kept, GET 404, unknown 404",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-10",
+      "stage_id": "test",
+      "stage_attempt_id": "e9c76ae4-c38d-4a69-8c46-0c60afd062f1",
+      "step": null,
+      "name": "AC-10",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T09:23:40.114Z",
+      "ended_at": "2026-12-01T09:23:40.114Z",
+      "result": "passed",
+      "evidence_ref": "DepartmentApiTest holds exactly 5 @Test (grep count 5) and all pass",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-11",
+      "stage_id": "test",
+      "stage_attempt_id": "e9c76ae4-c38d-4a69-8c46-0c60afd062f1",
+      "step": null,
+      "name": "AC-11",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T09:23:40.173Z",
+      "ended_at": "2026-12-01T09:23:40.173Z",
+      "result": "passed",
+      "evidence_ref": "SwaggerEnabledApiTest.apiDocsDescribePlApi asserts /api/pl/v1/department and /api/pl/v1/department/{uuid} and passes; grep ControllerAdvice|ExceptionHandler pl/src finds 0; io.swagger only in OpenApiConfiguration; 10000 in pl/src/main only in PlConstants",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-12",
+      "stage_id": "test",
+      "stage_attempt_id": "e9c76ae4-c38d-4a69-8c46-0c60afd062f1",
+      "step": null,
+      "name": "AC-12",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T09:23:40.222Z",
+      "ended_at": "2026-12-01T09:23:40.222Z",
+      "result": "passed",
+      "evidence_ref": "git diff main --stat on the five Position files prints nothing",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-signoff-01",
+      "stage_id": "test",
+      "stage_attempt_id": "e9c76ae4-c38d-4a69-8c46-0c60afd062f1",
+      "step": null,
+      "name": "Test sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-01T09:24:09.999Z",
+      "ended_at": "2026-12-01T09:24:09.999Z",
+      "result": "passed",
+      "evidence_ref": "Developer replied: continue",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-01T09:21:41.509Z",
+    "as_of": "2026-12-01T09:24:10.164Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 345.26899999999995,
-    "observed_wait_seconds": 2213.885,
+    "observed_work_seconds": 399.05299999999994,
+    "observed_wait_seconds": 2308.7110000000002,
     "open_work_seconds": 0,
     "open_wait_seconds": 0.001,
-    "unclassified_seconds": 0.5330000000001055,
+    "unclassified_seconds": 0.5779999999997235,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 894.7180000000001,
+    "approval_wait_seconds": 924.297,
     "failed_checks": 1,
     "first_pass_verification_rate": 0.8,
     "human_reported_seconds": null,
@@ -897,37 +1184,37 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-01T09:21:41.460Z",
+    "as_of": "2026-12-01T09:24:10.114Z",
     "source": "2-report.md",
-    "source_sha256": "d60d34bcebf6b96dc4451ccbfc6149e33523b3320d1255da032d7d3769ad7630",
+    "source_sha256": "74f79bf8d3b93f6854d11cb02a58f026f741e09f6118e4e25f18254b3100934e",
     "findings": {
-      "total": 0,
+      "total": 5,
       "by_kind": {
         "deviation": 0,
         "bug": 0,
-        "design": 0,
-        "improve": 0,
+        "design": 3,
+        "improve": 1,
         "security": 0,
         "performance": 0,
-        "docs": 0
+        "docs": 1
       },
       "by_severity": {
         "critical": 0,
         "high": 0,
         "medium": 0,
-        "low": 0,
-        "info": 0
+        "low": 4,
+        "info": 1
       },
       "by_classification": {
         "introduced": 0,
         "pre-existing": 0,
         "ruled-out": 0,
-        "advisory": 0
+        "advisory": 5
       },
       "by_resolution": {
         "open": 0,
         "fixed": 0,
-        "accepted": 0,
+        "accepted": 5,
         "tech-debt": 0,
         "doc-updated": 0
       },
@@ -937,22 +1224,22 @@
         "omission": 0
       },
       "pr_review": {
-        "total": 0,
+        "total": 5,
         "by_kind": {
           "deviation": 0,
           "bug": 0,
-          "design": 0,
-          "improve": 0,
+          "design": 3,
+          "improve": 1,
           "security": 0,
           "performance": 0,
-          "docs": 0
+          "docs": 1
         },
         "by_severity": {
           "critical": 0,
           "high": 0,
           "medium": 0,
-          "low": 0,
-          "info": 0
+          "low": 4,
+          "info": 1
         }
       }
     },
@@ -962,14 +1249,14 @@
       "unticketed": 0
     },
     "tests": {
-      "written": null,
-      "passed": null,
-      "failed": null,
-      "skipped": null,
-      "scopes": 0
+      "written": 13,
+      "passed": 31,
+      "failed": 0,
+      "skipped": 0,
+      "scopes": 1
     },
     "test_runs": {
-      "recorded": 2,
+      "recorded": 3,
       "failed": 0,
       "errors": 0,
       "interrupted": 0
