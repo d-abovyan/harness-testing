@@ -10,7 +10,7 @@ updated: { by: process:dev-context, at: 2026-12-01T07:33:47Z }
 # HT-15: Add Swagger docs to PL - Intent
 
 **Ticket:** HT-15 (Task, To Do, Medium, no assignee, no estimate, no Epic, no links). **Date:** 2026-12-01.
-**Sources:** Jira HT-15, two free-text lines (verbatim): "Add swagger to PL api. Update README with link to swagger and mention about env var SPRING_PROFILES_ACTIVE=in-memory to run the application locally with in memory db". No acceptance criteria, no Confluence links. HLD [PL container](../../../Target%20Architecture%20%28HLD%29/v1/Containers/PL.md); LLD [PL Overview](../../../System%20Architecture%20%28LLD%29/PL/00.%20Overview.md); the current `pl/README.md` (the in-memory profile from HT-14) and `pl/pom.xml`. No approved design exists. The developer gave no words beyond the ticket.
+**Sources:** Jira HT-15, two free-text lines (verbatim): "Add swagger to PL api. Update README with link to swagger and mention about env var SPRING_PROFILES_ACTIVE=in-memory to run the application locally with in memory db". No acceptance criteria, no Confluence links. HLD [PL container](../../../../Target%20Architecture%20%28HLD%29/v1/Containers/PL.md); LLD [PL Overview](../../../../System%20Architecture%20%28LLD%29/PL/00.%20Overview.md); the current `pl/README.md` (the in-memory profile from HT-14) and `pl/pom.xml`. No approved design exists. The developer gave no words beyond the ticket.
 
 ## Problem
 

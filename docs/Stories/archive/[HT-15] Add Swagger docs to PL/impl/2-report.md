@@ -16,8 +16,8 @@ updated: { by: process:dev-context, at: 2026-12-01T07:33:31Z }
 | Branch | `feat/HT-15-swagger-docs`                                                     |
 | PR     | —                                                                                                              |
 | Author | davitabovyan                                                                                  |
-| Status | 🔄 In Progress _(→ ✅ Complete, set by Completion)_                                                            |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion 🔄 |
+| Status | ✅ Complete |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion ✅ |
 
 ## Progress
 
@@ -38,7 +38,7 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 5m 48s · Wait: 27m 12s · Unclassified: 1s
+Observed work: 6m 11s · Wait: 29m 25s · Unclassified: 1s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -47,8 +47,8 @@ Observed work: 5m 48s · Wait: 27m 12s · Unclassified: 1s
 | plan | 2026-12-01T07:42:53.247Z | 2026-12-01T07:48:51.015Z | 5m 58s | 45s | 5m 13s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | implement | 2026-12-01T07:48:51.098Z | 2026-12-01T07:54:02.968Z | 5m 12s | 3m 11s | 2m 1s | unavailable | unavailable | from_tracking_start | 1 | 2 | ⚠️ failed check |
 | test | 2026-12-01T07:54:03.028Z | 2026-12-01T07:58:13.151Z | 4m 10s | 49s | 3m 21s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| document | 2026-12-01T07:58:13.216Z | unavailable | unavailable | 28s | 7m 52s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| document | 2026-12-01T07:58:13.216Z | 2026-12-01T08:07:18.075Z | 9m 5s | 28s | 8m 37s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| completion | 2026-12-01T08:07:18.130Z | 2026-12-01T08:09:09.340Z | 1m 51s | 23s | 1m 28s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 
 Quality (recorded inventory): findings 9 · open 0 · PR findings 3 · critical 0 · debt 1 · tests written 5 · latest failed cases 0 · failed test runs 2. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
@@ -58,7 +58,7 @@ Quality (recorded inventory): findings 9 · open 0 · PR findings 3 · critical 
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 5m 48s · Wait: 27m 12s · Unclassified: 1s
+Observed work: 6m 11s · Wait: 29m 25s · Unclassified: 1s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -149,3 +149,11 @@ identified, not that docs were skipped; say so in a line below the table. -->
 
 | Date | Phase | Human time | AI tokens | Notes |
 | ---- | ----- | ---------- | --------- | ----- |
+
+## Completion
+
+- Date: 2026-12-01
+- Archive: `docs/Stories/archive/[HT-15] Add Swagger docs to PL/`
+- PR title: `feat(pl): add swagger docs served under the in-memory profile`
+- Tech debt: TD-1 (JWT bearer scheme in the OpenAPI description) already tracked in HT-10, with a comment added there during Document.
+- External actions (developer answered "yes"): HT-15 moved to Done. No new tech-debt tickets (TD-1 is tracked in HT-10).
