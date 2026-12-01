@@ -1,10 +1,16 @@
 # PL (Payroll)
 
-Empty Spring Boot 3 skeleton of the PL module (Java 17, Maven). It holds one dummy API chain, `POST /api/dummy`, that stores a row in the `dummy` table. The chain is scaffolding and has no payroll behaviour yet.
+Spring Boot 3 PL module (Java 17, Maven). It serves the Position CRUD API at `/api/pl/v1/position` (create, list, get, update, soft delete) and keeps the scaffolding chain `POST /api/dummy`, which has no payroll behaviour.
 
 ## Build and test
 
-Run from the repository root:
+PL depends on `rest-helper`, which is not published anywhere. Install it into the local Maven repository first, from the repository root:
+
+```bash
+JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f utilities/rest-helper/pom.xml clean install
+```
+
+Then build and test PL:
 
 ```bash
 JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f pl/pom.xml clean verify

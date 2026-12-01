@@ -1,3 +1,3 @@
 # PL
 
-- [PL Overview](00.%20Overview.md) - Components of the PL Spring Boot skeleton - one dummy API chain, Liquibase schema and configuration
+- [PL Overview](00.%20Overview.md) - Components of the PL module - Position CRUD API, record lifecycle, Liquibase schema, tests and configuration, plus the dummy API chain

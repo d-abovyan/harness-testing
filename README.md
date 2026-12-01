@@ -1,6 +1,6 @@
 # harness
 
-Accounting application for small non-retail companies, split into five independently deployed modules: GL (General Ledger), PL (Payroll), IV (Inventory), FA (Fixed Assets) and RP (Reporting). No module is scaffolded yet.
+Accounting application for small non-retail companies, split into five independently deployed modules: GL (General Ledger), PL (Payroll), IV (Inventory), FA (Fixed Assets) and RP (Reporting). Only PL is scaffolded, with the Position CRUD API; the other modules are not.
 
 ## Run locally
 
