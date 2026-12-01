@@ -14,7 +14,7 @@ updated: { by: process:dev-context, at: 2026-12-01T11:56:56Z }
 | ------ | -------------------------------------------------------------------------------------------------------------- |
 | Ticket | HT-17                                                                                             |
 | Branch | `feat/HT-17-employee-crud-api`                                                     |
-| PR     | —                                                                                                              |
+| PR     | https://github.com/d-abovyan/harness-testing/pull/9 |
 | Author | davitabovyan                                                                                  |
 | Status | ✅ Complete |
 | Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion ✅ |
