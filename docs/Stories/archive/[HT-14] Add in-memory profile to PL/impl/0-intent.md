@@ -10,7 +10,7 @@ updated: { by: process:dev-context, at: 2026-12-01T06:28:41Z }
 # HT-14: Add in-memory profile to PL - Intent
 
 **Ticket:** HT-14 (Task, To Do, Medium, no assignee, no estimate, no Epic, no links). **Date:** 2026-12-01.
-**Sources:** Jira HT-14, which has a summary only ("For PL application add profile in-memory to run application locally with in-memory db"): no description, no acceptance criteria, no Confluence links; HLD [PL container](../../../Target%20Architecture%20%28HLD%29/v1/Containers/PL.md); LLD [PL Overview](../../../System%20Architecture%20%28LLD%29/PL/00.%20Overview.md); the current `pl/` configuration and README. No approved design exists. The developer gave no words beyond the ticket.
+**Sources:** Jira HT-14, which has a summary only ("For PL application add profile in-memory to run application locally with in-memory db"): no description, no acceptance criteria, no Confluence links; HLD [PL container](../../../../Target%20Architecture%20%28HLD%29/v1/Containers/PL.md); LLD [PL Overview](../../../../System%20Architecture%20%28LLD%29/PL/00.%20Overview.md); the current `pl/` configuration and README. No approved design exists. The developer gave no words beyond the ticket.
 
 ## Problem
 
