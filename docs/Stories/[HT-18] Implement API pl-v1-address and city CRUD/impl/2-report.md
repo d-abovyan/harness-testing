@@ -16,12 +16,18 @@ updated: { by: process:dev-context, at: 2026-12-02T14:18:09Z }
 | PR     | —                                                                                                              |
 | Author | davitabovyan |
 | Status | 🔄 In Progress |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan 🔄 · 🔨 Implement ⏳ · 🧪 Test ⏳ · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement 🔄 · 🧪 Test ⏳ · 📝 Document ⏳ · 🏁 Completion ⏳ |
 
 ## Progress
 
 | #   | Step         | Status     | Notes | Test | Docs |
 | --- | ------------ | ---------- | ----- | ---- | ---- |
+| 1 | DTO: rest-helper Address, drop City | ⏳ Pending |  |  |  |
+| 2 | Data: Liquibase changeset and entity | ⏳ Pending |  |  |  |
+| 3 | Data: repository and its tests | ⏳ Pending |  |  |  |
+| 4 | Mapping: AddressMapper | ⏳ Pending |  |  |  |
+| 5 | Backend: service | ⏳ Pending |  |  |  |
+| 6 | API: controller and tests | ⏳ Pending |  |  |  |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -33,13 +39,13 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 59s · Wait: 1h 25m 5s · Unclassified: 0s
+Observed work: 1m 45s · Wait: 1h 25m 51s · Unclassified: 0s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | context | 2026-12-02T14:18:11.074Z | 2026-12-02T15:42:52.978Z | 1h 24m 42s | 22s | 1h 24m 20s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| ceremony | 2026-12-02T15:42:53.035Z | unavailable | unavailable | 38s | 44s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| plan | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| ceremony | 2026-12-02T15:42:53.035Z | 2026-12-02T15:44:37.477Z | 1m 44s | 38s | 1m 7s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| plan | 2026-12-02T15:44:37.532Z | unavailable | unavailable | 46s | 24s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | implement | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | test | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | document | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
@@ -53,7 +59,7 @@ Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 59s · Wait: 1h 25m 5s · Unclassified: 0s
+Observed work: 1m 45s · Wait: 1h 25m 51s · Unclassified: 0s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
