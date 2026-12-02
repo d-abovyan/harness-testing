@@ -16,8 +16,8 @@ updated: { by: process:dev-context, at: 2026-12-02T14:18:09Z }
 | Branch | `feat/HT-18-address-crud-api` |
 | PR     | —                                                                                                              |
 | Author | davitabovyan |
-| Status | 🔄 In Progress |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion 🔄 |
+| Status | ✅ Complete |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion ✅ |
 
 ## Progress
 
@@ -40,7 +40,7 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 10m 53s · Wait: 1h 49m 10s · Unclassified: 9s
+Observed work: 11m 32s · Wait: 1h 49m 58s · Unclassified: 9s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -49,8 +49,8 @@ Observed work: 10m 53s · Wait: 1h 49m 10s · Unclassified: 9s
 | plan | 2026-12-02T15:44:37.532Z | 2026-12-02T15:46:07.786Z | 1m 30s | 46s | 44s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | implement | 2026-12-02T15:46:15.859Z | 2026-12-02T16:10:56.236Z | 24m 40s | 2m 57s | 21m 42s | unavailable | unavailable | from_tracking_start | 1 | 1 | ⚠️ failed check |
 | test | 2026-12-02T16:10:56.303Z | 2026-12-02T16:13:18.133Z | 2m 22s | 1m 37s | 45s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| document | 2026-12-02T16:13:18.181Z | unavailable | unavailable | 4m 32s | 33s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| document | 2026-12-02T16:13:18.181Z | 2026-12-02T16:18:49.478Z | 5m 31s | 4m 33s | 59s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| completion | 2026-12-02T16:18:49.530Z | 2026-12-02T16:19:50.354Z | 1m 1s | 39s | 21s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 
 Quality (recorded inventory): findings 8 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written 13 · latest failed cases 0 · failed test runs 1. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
@@ -60,7 +60,7 @@ Quality (recorded inventory): findings 8 · open 0 · PR findings 0 · critical 
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 10m 53s · Wait: 1h 49m 10s · Unclassified: 9s
+Observed work: 11m 32s · Wait: 1h 49m 58s · Unclassified: 9s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -166,3 +166,10 @@ No documentation row was skipped; no HLD change (RF-007 accepted, no HLD edit). 
 
 | Date | Phase | Human time | AI tokens | Notes |
 | ---- | ----- | ---------- | --------- | ----- |
+
+## Completion
+
+- Date: 2026-12-02
+- Archive: `docs/Stories/archive/[HT-18] Implement API pl-v1-address and city CRUD/`
+- PR title: `feat(pl): add address crud api`
+- External actions: HT-18 moved to Done through `@scrum-master` on the developer's "yes" (estimate, sprint and labels overridden by the developer). No tech-debt rows; the paging follow-up is HT-19.
