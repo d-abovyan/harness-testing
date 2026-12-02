@@ -81,3 +81,14 @@ CREATE TABLE employee (
   CONSTRAINT uq_employee_company_id_seqNum UNIQUE (company_id, seq_num)
 ) ENGINE=InnoDB DEFAULT CHARSET=UTF8MB4;
 --rollback DROP TABLE employee;
+
+--changeset pl:6
+CREATE TABLE address (
+  id BIGINT UNSIGNED NOT NULL PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(100) NOT NULL,
+  country_code CHAR(3) NOT NULL,
+  postal_code VARCHAR(6),
+  address_details VARCHAR(255) NOT NULL,
+  company_id MEDIUMINT UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=UTF8MB4;
+--rollback DROP TABLE address;
