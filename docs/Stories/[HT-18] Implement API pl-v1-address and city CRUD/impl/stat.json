@@ -70,22 +70,30 @@
     },
     {
       "id": "test",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "df14bb05-166e-4a53-b133-378dc46438ab",
           "started_at": "2026-12-02T16:10:56.303Z",
-          "ended_at": null,
+          "ended_at": "2026-12-02T16:13:18.133Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "document",
-      "status": "pending",
-      "attempts": [],
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "68ec0969-30b1-4195-bdd0-b6d060f987c5",
+          "started_at": "2026-12-02T16:13:18.181Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     },
     {
@@ -792,8 +800,65 @@
       "reason": "user_input",
       "detail": "Awaiting commit",
       "started_at": "2026-12-02T16:12:50.297Z",
+      "ended_at": "2026-12-02T16:13:18.083Z",
+      "last_observed_at": "2026-12-02T16:13:18.083Z"
+    },
+    {
+      "id": "4783adef-6d6d-4796-863a-9693cb6f14a5",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T16:13:18.083Z",
+      "ended_at": "2026-12-02T16:13:18.133Z",
+      "last_observed_at": "2026-12-02T16:13:18.133Z"
+    },
+    {
+      "id": "1ff8ce4e-76f6-48bc-a283-455000710166",
+      "stage_id": "document",
+      "stage_attempt_id": "68ec0969-30b1-4195-bdd0-b6d060f987c5",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T16:13:18.181Z",
+      "ended_at": "2026-12-02T16:17:50.479Z",
+      "last_observed_at": "2026-12-02T16:17:50.479Z"
+    },
+    {
+      "id": "eacdf3a2-7d08-4297-a6a0-7e92e2971e9c",
+      "stage_id": "document",
+      "stage_attempt_id": "68ec0969-30b1-4195-bdd0-b6d060f987c5",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting document sign-off",
+      "started_at": "2026-12-02T16:17:50.479Z",
+      "ended_at": "2026-12-02T16:18:23.097Z",
+      "last_observed_at": "2026-12-02T16:18:23.097Z"
+    },
+    {
+      "id": "bf9b02e6-5874-4812-a610-3e7239d1fc9c",
+      "stage_id": "document",
+      "stage_attempt_id": "68ec0969-30b1-4195-bdd0-b6d060f987c5",
+      "step": null,
+      "kind": "work",
+      "activity": "documentation",
+      "started_at": "2026-12-02T16:18:23.097Z",
+      "ended_at": "2026-12-02T16:18:23.316Z",
+      "last_observed_at": "2026-12-02T16:18:23.316Z"
+    },
+    {
+      "id": "09841c44-d098-45ad-8526-ff62de38cb90",
+      "stage_id": "document",
+      "stage_attempt_id": "68ec0969-30b1-4195-bdd0-b6d060f987c5",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting commit",
+      "started_at": "2026-12-02T16:18:23.316Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-02T16:12:50.297Z"
+      "last_observed_at": "2026-12-02T16:18:23.316Z"
     }
   ],
   "checks": [
@@ -1247,21 +1312,36 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "document-signoff-01",
+      "stage_id": "document",
+      "stage_attempt_id": "68ec0969-30b1-4195-bdd0-b6d060f987c5",
+      "step": null,
+      "name": "Document sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T16:18:23.142Z",
+      "ended_at": "2026-12-02T16:18:23.142Z",
+      "result": "passed",
+      "evidence_ref": "Developer replied \"continue\" to \"Good to move to Completion (archive, PR)?\"",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-02T16:12:50.298Z",
+    "as_of": "2026-12-02T16:18:23.316Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 380.25899999999996,
-    "observed_wait_seconds": 6490.0109999999995,
+    "observed_work_seconds": 652.826,
+    "observed_wait_seconds": 6550.415,
     "open_work_seconds": 0,
-    "open_wait_seconds": 0.001,
-    "unclassified_seconds": 9.002000000000612,
+    "open_wait_seconds": 0,
+    "unclassified_seconds": 9.050000000000182,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 6398.380999999999,
+    "approval_wait_seconds": 6430.999,
     "failed_checks": 1,
     "first_pass_verification_rate": 0.8333333333333334,
     "human_reported_seconds": null,
@@ -1270,44 +1350,44 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-02T16:12:50.236Z",
+    "as_of": "2026-12-02T16:18:23.259Z",
     "source": "2-report.md",
-    "source_sha256": "4c7c83b2c049a0b06347b263219d2a8fdab7f2a51122ce1a0875a9814cd8984d",
+    "source_sha256": "99a4a5e4964e50b859a19d631a97fe761d56ca091b38b527997c106c54538b47",
     "findings": {
-      "total": 5,
+      "total": 8,
       "by_kind": {
-        "deviation": 1,
+        "deviation": 3,
         "bug": 0,
         "design": 2,
         "improve": 2,
         "security": 0,
         "performance": 0,
-        "docs": 0
+        "docs": 1
       },
       "by_severity": {
         "critical": 0,
         "high": 0,
         "medium": 1,
-        "low": 4,
+        "low": 7,
         "info": 0
       },
       "by_classification": {
-        "introduced": 3,
-        "pre-existing": 0,
+        "introduced": 4,
+        "pre-existing": 1,
         "ruled-out": 0,
-        "advisory": 2
+        "advisory": 3
       },
       "by_resolution": {
-        "open": 1,
-        "fixed": 2,
-        "accepted": 2,
+        "open": 0,
+        "fixed": 3,
+        "accepted": 4,
         "tech-debt": 0,
-        "doc-updated": 0
+        "doc-updated": 1
       },
       "deviations_by_type": {
         "contradiction": 0,
-        "extension": 1,
-        "omission": 0
+        "extension": 2,
+        "omission": 1
       },
       "pr_review": {
         "total": 0,
@@ -1347,8 +1427,6 @@
       "errors": 0,
       "interrupted": 0
     },
-    "closure_issues": [
-      "RF-001: open"
-    ]
+    "closure_issues": []
   }
 }
