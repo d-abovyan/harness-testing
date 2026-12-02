@@ -14,7 +14,7 @@ updated: { by: process:dev-context, at: 2026-12-02T14:18:09Z }
 | ------ | -------------------------------------------------------------------------------------------------------------- |
 | Ticket | HT-18 |
 | Branch | `feat/HT-18-address-crud-api` |
-| PR     | —                                                                                                              |
+| PR     | [#10](https://github.com/d-abovyan/harness-testing/pull/10) |
 | Author | davitabovyan |
 | Status | ✅ Complete |
 | Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion ✅ |
@@ -172,4 +172,5 @@ No documentation row was skipped; no HLD change (RF-007 accepted, no HLD edit). 
 - Date: 2026-12-02
 - Archive: `docs/Stories/archive/[HT-18] Implement API pl-v1-address and city CRUD/`
 - PR title: `feat(pl): add address crud api`
+- PR: https://github.com/d-abovyan/harness-testing/pull/10
 - External actions: HT-18 moved to Done through `@scrum-master` on the developer's "yes" (estimate, sprint and labels overridden by the developer). No tech-debt rows; the paging follow-up is HT-19.
