@@ -115,6 +115,7 @@ class AddressApiTest {
     @Test
     void putAddressUpdatesFields() throws Exception {
         long id = insert("Old name", "Old details", COMPANY_ID);
+        long otherId = insert("Other name", "Other details", 20000);
         String uuid = Long.toHexString(id);
         String body = "{\"uuid\":\"ffff\",\"name\":\"New name\",\"countryCode\":\"GEO\","
                 + "\"postalCode\":\"0105\",\"addressDetails\":\"New details\"}";
@@ -134,12 +135,22 @@ class AddressApiTest {
 
         mockMvc.perform(put(URL + "/ffffff").contentType(MediaType.APPLICATION_JSON).content(body))
                 .andExpect(status().isNotFound());
+        mockMvc.perform(put(URL + "/" + Long.toHexString(otherId))
+                        .contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isNotFound());
+        assertThat(jdbcTemplate.queryForObject(
+                "select name from address where id = ?", String.class, otherId)).isEqualTo("Other name");
     }
 
     @Test
     void deleteAddressRemovesRow() throws Exception {
         long id = insert("Yerevan", "Street 1", COMPANY_ID);
+        long otherId = insert("Elsewhere", "Street 2", 20000);
         String uuid = Long.toHexString(id);
+
+        mockMvc.perform(delete(URL + "/" + Long.toHexString(otherId))).andExpect(status().isNotFound());
+        assertThat(jdbcTemplate.queryForObject(
+                "select count(*) from address where id = ?", Integer.class, otherId)).isEqualTo(1);
 
         mockMvc.perform(delete(URL + "/" + uuid)).andExpect(status().isNoContent());
 
