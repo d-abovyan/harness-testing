@@ -54,14 +54,14 @@
     },
     {
       "id": "implement",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "aa1677b0-e659-4c47-8909-1a7e3679e262",
           "started_at": "2026-12-02T15:46:15.859Z",
-          "ended_at": null,
+          "ended_at": "2026-12-02T16:10:56.236Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": [
@@ -70,8 +70,16 @@
     },
     {
       "id": "test",
-      "status": "pending",
-      "attempts": [],
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "df14bb05-166e-4a53-b133-378dc46438ab",
+          "started_at": "2026-12-02T16:10:56.303Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
       "flags": []
     },
     {
@@ -694,8 +702,98 @@
       "reason": "user_input",
       "detail": "Awaiting commits",
       "started_at": "2026-12-02T16:10:28.176Z",
+      "ended_at": "2026-12-02T16:10:56.189Z",
+      "last_observed_at": "2026-12-02T16:10:56.189Z"
+    },
+    {
+      "id": "85168cf9-06f7-428a-a6b5-b0973100d973",
+      "stage_id": "implement",
+      "stage_attempt_id": "aa1677b0-e659-4c47-8909-1a7e3679e262",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-02T16:10:56.189Z",
+      "ended_at": "2026-12-02T16:10:56.236Z",
+      "last_observed_at": "2026-12-02T16:10:56.236Z"
+    },
+    {
+      "id": "d5df68af-3307-4910-9ad5-e6412aa916fa",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-02T16:10:56.303Z",
+      "ended_at": "2026-12-02T16:11:04.193Z",
+      "last_observed_at": "2026-12-02T16:11:04.193Z"
+    },
+    {
+      "id": "bd10a4b0-3f52-41a8-bf10-408a2ae0df37",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-02T16:11:04.193Z",
+      "ended_at": "2026-12-02T16:11:15.968Z",
+      "last_observed_at": "2026-12-02T16:11:15.968Z"
+    },
+    {
+      "id": "036c898c-97d7-47b1-9667-ab5f75d85463",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-02T16:11:15.968Z",
+      "ended_at": "2026-12-02T16:12:19.221Z",
+      "last_observed_at": "2026-12-02T16:12:19.221Z"
+    },
+    {
+      "id": "c06d02fd-01eb-4f77-ae28-cc7cfa738b82",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-02T16:12:19.221Z",
+      "ended_at": "2026-12-02T16:12:33.268Z",
+      "last_observed_at": "2026-12-02T16:12:33.268Z"
+    },
+    {
+      "id": "d8bc366e-42a3-494b-be00-dfa5f4b57519",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting test sign-off",
+      "started_at": "2026-12-02T16:12:33.268Z",
+      "ended_at": "2026-12-02T16:12:50.035Z",
+      "last_observed_at": "2026-12-02T16:12:50.035Z"
+    },
+    {
+      "id": "74ce5062-c79f-4b18-845d-d99fa54c04c2",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-02T16:12:50.035Z",
+      "ended_at": "2026-12-02T16:12:50.297Z",
+      "last_observed_at": "2026-12-02T16:12:50.297Z"
+    },
+    {
+      "id": "4d8f8f62-ac8e-46ec-90c8-1e2d0e07b88e",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting commit",
+      "started_at": "2026-12-02T16:12:50.297Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-02T16:10:28.176Z"
+      "last_observed_at": "2026-12-02T16:12:50.297Z"
     }
   ],
   "checks": [
@@ -891,21 +989,279 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "test-build-rest-helper-01",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "name": "rest-helper clean verify",
+      "kind": "build",
+      "started_at": "2026-12-02T16:11:01.384Z",
+      "ended_at": "2026-12-02T16:11:04.193Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for rest-helper clean verify",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-02T16:11:04.193Z"
+    },
+    {
+      "id": "test-build-pl-01",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "name": "pl clean verify",
+      "kind": "test",
+      "started_at": "2026-12-02T16:11:04.254Z",
+      "ended_at": "2026-12-02T16:11:15.968Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for pl clean verify",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-02T16:11:15.968Z"
+    },
+    {
+      "id": "test-ac-1",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "name": "AC-1",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T16:11:38.134Z",
+      "ended_at": "2026-12-02T16:11:38.134Z",
+      "result": "passed",
+      "evidence_ref": "pl clean verify BUILD SUCCESS, 96 tests (83 existing + 13 new), 0 failures, 0 skipped",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-2",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "name": "AC-2",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T16:11:38.196Z",
+      "ended_at": "2026-12-02T16:11:38.196Z",
+      "result": "passed",
+      "evidence_ref": "schema.sql changeset pl:6 read: address with AUTO_INCREMENT id, name, country_code, postal_code, address_details, company_id, no city column, rollback; Liquibase applied it (AddressRepositoryTest and AddressApiTest run against it)",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-3",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "name": "AC-3",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T16:11:38.250Z",
+      "ended_at": "2026-12-02T16:11:38.250Z",
+      "result": "passed",
+      "evidence_ref": "AddressEntity has no superclass; grep org.hibernate pl/src = 0; no City* file in pl or rest-helper; only 'city' in pl/src is the negative path assertion in SwaggerEnabledApiTest",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-4",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "name": "AC-4",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T16:11:38.324Z",
+      "ended_at": "2026-12-02T16:11:38.324Z",
+      "result": "passed",
+      "evidence_ref": "Address record is (uuid,name,countryCode,postalCode,addressDetails); City.java gone; rest-helper clean install and clean verify BUILD SUCCESS",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-5",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "name": "AC-5",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T16:11:38.391Z",
+      "ended_at": "2026-12-02T16:11:38.391Z",
+      "result": "passed",
+      "evidence_ref": "AddressRepositoryTest 8/8: save and read back with generated id, growing ids, company-scoped finders, null name/country_code/address_details rejected, null postal_code accepted",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-6",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "name": "AC-6",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T16:11:38.443Z",
+      "ended_at": "2026-12-02T16:11:38.443Z",
+      "result": "passed",
+      "evidence_ref": "AddressApiTest.postAddressCreatesRow passes: uuid = hex of row id and body uuid ignored, company_id 10000, second POST has higher id",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-7",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "name": "AC-7",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T16:11:38.507Z",
+      "ended_at": "2026-12-02T16:11:38.507Z",
+      "result": "passed",
+      "evidence_ref": "AddressApiTest.getAddressByUuidReturnsAddress passes: all fields; other company and unknown uuid 404",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-8",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "name": "AC-8",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T16:11:38.577Z",
+      "ended_at": "2026-12-02T16:11:38.577Z",
+      "result": "passed",
+      "evidence_ref": "AddressApiTest.getAddressesListsCompanyRowsOnly passes: 2 rows of company 10000, none of company 20000, one unpaged list",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-9",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "name": "AC-9",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T16:11:38.641Z",
+      "ended_at": "2026-12-02T16:11:38.641Z",
+      "result": "passed",
+      "evidence_ref": "AddressApiTest.putAddressUpdatesFields passes: four fields changed, uuid and company_id kept, unknown uuid 404",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-10",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "name": "AC-10",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T16:11:38.701Z",
+      "ended_at": "2026-12-02T16:11:38.701Z",
+      "result": "passed",
+      "evidence_ref": "AddressApiTest.deleteAddressRemovesRow passes: 204, row count 0, GET 404, second DELETE 404",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-11",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "name": "AC-11",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T16:11:38.766Z",
+      "ended_at": "2026-12-02T16:11:38.766Z",
+      "result": "passed",
+      "evidence_ref": "AddressApiTest has exactly 5 tests (Surefire: Tests run: 5), all pass",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-12",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "name": "AC-12",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T16:11:38.835Z",
+      "ended_at": "2026-12-02T16:11:38.835Z",
+      "result": "passed",
+      "evidence_ref": "SwaggerEnabledApiTest passes with address paths present and no city path; no OpenAPI annotation in controllers (grep empty); grep ControllerAdvice/ExceptionHandler pl/src empty; 10000 in pl/src/main only in PlConstants",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-ac-13",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "name": "AC-13",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T16:11:38.896Z",
+      "ended_at": "2026-12-02T16:11:38.896Z",
+      "result": "passed",
+      "evidence_ref": "git diff 79fee93 --stat filtered for Position|Department|Contract|Employee shows no file",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "test-build-pl-02",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "name": "pl clean verify",
+      "kind": "test",
+      "started_at": "2026-12-02T16:12:08.327Z",
+      "ended_at": "2026-12-02T16:12:19.221Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for pl clean verify",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-02T16:12:19.221Z"
+    },
+    {
+      "id": "test-signoff-01",
+      "stage_id": "test",
+      "stage_attempt_id": "df14bb05-166e-4a53-b133-378dc46438ab",
+      "step": null,
+      "name": "Test sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-02T16:12:50.082Z",
+      "ended_at": "2026-12-02T16:12:50.082Z",
+      "result": "passed",
+      "evidence_ref": "Developer replied \"continue\" to \"Good to move to Document\"",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-02T16:10:28.177Z",
+    "as_of": "2026-12-02T16:12:50.298Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 282.98499999999996,
-    "observed_wait_seconds": 6445.231,
+    "observed_work_seconds": 380.25899999999996,
+    "observed_wait_seconds": 6490.0109999999995,
     "open_work_seconds": 0,
     "open_wait_seconds": 0.001,
-    "unclassified_seconds": 8.935000000000604,
+    "unclassified_seconds": 9.002000000000612,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 6381.614,
+    "approval_wait_seconds": 6398.380999999999,
     "failed_checks": 1,
     "first_pass_verification_rate": 0.8333333333333334,
     "human_reported_seconds": null,
@@ -914,16 +1270,16 @@
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-02T16:10:28.118Z",
+    "as_of": "2026-12-02T16:12:50.236Z",
     "source": "2-report.md",
-    "source_sha256": "d60d34bcebf6b96dc4451ccbfc6149e33523b3320d1255da032d7d3769ad7630",
+    "source_sha256": "4c7c83b2c049a0b06347b263219d2a8fdab7f2a51122ce1a0875a9814cd8984d",
     "findings": {
-      "total": 0,
+      "total": 5,
       "by_kind": {
-        "deviation": 0,
+        "deviation": 1,
         "bug": 0,
-        "design": 0,
-        "improve": 0,
+        "design": 2,
+        "improve": 2,
         "security": 0,
         "performance": 0,
         "docs": 0
@@ -931,26 +1287,26 @@
       "by_severity": {
         "critical": 0,
         "high": 0,
-        "medium": 0,
-        "low": 0,
+        "medium": 1,
+        "low": 4,
         "info": 0
       },
       "by_classification": {
-        "introduced": 0,
+        "introduced": 3,
         "pre-existing": 0,
         "ruled-out": 0,
-        "advisory": 0
+        "advisory": 2
       },
       "by_resolution": {
-        "open": 0,
-        "fixed": 0,
-        "accepted": 0,
+        "open": 1,
+        "fixed": 2,
+        "accepted": 2,
         "tech-debt": 0,
         "doc-updated": 0
       },
       "deviations_by_type": {
         "contradiction": 0,
-        "extension": 0,
+        "extension": 1,
         "omission": 0
       },
       "pr_review": {
@@ -979,18 +1335,20 @@
       "unticketed": 0
     },
     "tests": {
-      "written": null,
+      "written": 13,
       "passed": null,
-      "failed": null,
+      "failed": 0,
       "skipped": null,
-      "scopes": 0
+      "scopes": 2
     },
     "test_runs": {
-      "recorded": 3,
+      "recorded": 5,
       "failed": 1,
       "errors": 0,
       "interrupted": 0
     },
-    "closure_issues": []
+    "closure_issues": [
+      "RF-001: open"
+    ]
   }
 }
