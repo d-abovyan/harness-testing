@@ -16,18 +16,18 @@ updated: { by: process:dev-context, at: 2026-12-02T14:18:09Z }
 | PR     | —                                                                                                              |
 | Author | davitabovyan |
 | Status | 🔄 In Progress |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement 🔄 · 🧪 Test ⏳ · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test 🔄 · 📝 Document ⏳ · 🏁 Completion ⏳ |
 
 ## Progress
 
 | #   | Step         | Status     | Notes | Test | Docs |
 | --- | ------------ | ---------- | ----- | ---- | ---- |
-| 1 | DTO: rest-helper Address, drop City | ⏳ Pending |  |  |  |
-| 2 | Data: Liquibase changeset and entity | ⏳ Pending |  |  |  |
-| 3 | Data: repository and its tests | ⏳ Pending |  |  |  |
-| 4 | Mapping: AddressMapper | ⏳ Pending |  |  |  |
-| 5 | Backend: service | ⏳ Pending |  |  |  |
-| 6 | API: controller and tests | ⏳ Pending |  |  |  |
+| 1 | DTO: rest-helper Address, drop City | ✅ Done | As planned. `Address` is now `(uuid, name, countryCode, postalCode, addressDetails)`, `City.java` deleted; no `City` reference left in rest-helper or pl; `mvn clean install` of rest-helper succeeded and the installed jar holds `Address.class` and no `City.class`. |  |  |
+| 2 | Data: Liquibase changeset and entity | ✅ Done | As planned. Changeset `pl:6` creates `address` exactly as in the plan (no `city` column, no named constraint); `AddressEntity` has no superclass, `Long id` with `IDENTITY`. Build passed, 83 tests, no `org.hibernate`. The log line for `pl::6` was not read; Step 3 proves the table through its tests. |  |  |
+| 3 | Data: repository and its tests | ✅ Done | Repository with `findByIdAndCompanyId` and `findAllByCompanyId`; `AddressRepositoryTest` has 8 cases (AC-5 plus growing ids). First run: 3 errors, because with `IDENTITY` ids `save` inserts at once, so the `NOT NULL` violation is thrown by `save`, not by `flush` as in the other repository tests; the database behaved correctly, the tests were rewritten to expect it from `save`. Rerun passed: 91 tests, 0 failures. This also proves Liquibase created `address` (`pl:6`). |  |  |
+| 4 | Mapping: AddressMapper | ✅ Done | As planned. `AddressMapper` generated `AddressMapperImpl` with `@Component`; `toEntity` and `updateEntity` ignore `id` and `companyId`; `toDto` turns the id into a hex uuid. Built together with the Step 5 service in one run (91 tests, 0 failures). The `ERROR` lines in the build log are database violations the existing tests provoke on purpose. |  |  |
+| 5 | Backend: service | ✅ Done | As planned. `AddressService` scopes every lookup to `COMPANY_ID` through `findByIdAndCompanyId`, lets the database assign the id, removes the row on delete; `grep -rn 10000 pl/src/main` matches only `PlConstants`. Build passed, 91 tests. |  |  |
+| 6 | API: controller and tests | ✅ Done | As planned. `AddressController` at `/api/pl/v1/address` (five endpoints, no exception handler, no OpenAPI annotation); `AddressApiTest` has 5 tests, one per endpoint; `SwaggerEnabledApiTest` also asserts the two address paths and that `/api/pl/v1/address/city` does not exist. Build passed: 96 tests (83 existing + 8 repository + 5 API), 0 failures. Greps clean: no `ControllerAdvice`/`ExceptionHandler`, no `org.hibernate`, `10000` only in `PlConstants`, no Position/Department/Contract/Employee file changed. |  |  |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -39,19 +39,19 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 1m 45s · Wait: 1h 25m 51s · Unclassified: 0s
+Observed work: 4m 43s · Wait: 1h 47m 25s · Unclassified: 9s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | context | 2026-12-02T14:18:11.074Z | 2026-12-02T15:42:52.978Z | 1h 24m 42s | 22s | 1h 24m 20s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | ceremony | 2026-12-02T15:42:53.035Z | 2026-12-02T15:44:37.477Z | 1m 44s | 38s | 1m 7s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| plan | 2026-12-02T15:44:37.532Z | unavailable | unavailable | 46s | 24s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| implement | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| plan | 2026-12-02T15:44:37.532Z | 2026-12-02T15:46:07.786Z | 1m 30s | 46s | 44s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| implement | 2026-12-02T15:46:15.859Z | unavailable | unavailable | 2m 57s | 21m 14s | unavailable | unavailable | from_tracking_start | 1 | 1 | ⚠️ failed check |
 | test | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | document | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 
-Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 1. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -59,11 +59,16 @@ Quality (recorded inventory): findings 0 · open 0 · PR findings 0 · critical 
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 1m 45s · Wait: 1h 25m 51s · Unclassified: 0s
+Observed work: 4m 43s · Wait: 1h 47m 25s · Unclassified: 9s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
+| step-01: DTO: rest-helper Address, drop City | 2026-12-02T15:46:16.274Z | 2026-12-02T15:46:35.139Z | 19s | 19s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-02: Data: Liquibase changeset and entity | 2026-12-02T15:46:35.207Z | 2026-12-02T15:47:05.749Z | 31s | 31s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-03: Data: repository and its tests | 2026-12-02T15:47:05.793Z | 2026-12-02T15:47:54.539Z | 49s | 49s | 0s | unavailable | unavailable | from_tracking_start | 1 | 1 | ⚠️ failed check |
+| step-04: Mapping: AddressMapper | 2026-12-02T15:47:54.657Z | 2026-12-02T15:48:21.511Z | 27s | 27s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-05: Backend: service | 2026-12-02T15:48:21.631Z | 2026-12-02T15:48:32.290Z | 11s | 11s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-06: API: controller and tests | 2026-12-02T15:48:32.404Z | 2026-12-02T15:49:13.294Z | 41s | 41s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 <!-- dev-metrics-step:end -->
 
 ## Review Findings
@@ -77,7 +82,29 @@ Observed work: 1m 45s · Wait: 1h 25m 51s · Unclassified: 0s
 
 - Ceremony: HT-18 was assigned to the developer and moved To Do to In Progress by `@scrum-master` after the developer said to skip the label check (the ticket has no labels, estimate or sprint). `@scrum-master` did not re-read the status after the transition. Follow-up ticket for pagination: HT-19.
 
-_Added for every step — a brief confirmation for smooth steps, detailed notes for surprises, workarounds, or decisions made._
+### Step 1 — DTO: rest-helper Address, drop City
+
+As planned. `Address` is now `(uuid, name, countryCode, postalCode, addressDetails)`, `City.java` deleted; no `City` reference left in rest-helper or pl; `mvn clean install` of rest-helper succeeded and the installed jar holds `Address.class` and no `City.class`.
+
+### Step 2 — Data: Liquibase changeset and entity
+
+As planned. Changeset `pl:6` creates `address` exactly as in the plan (no `city` column, no named constraint); `AddressEntity` has no superclass, `Long id` with `IDENTITY`. Build passed, 83 tests, no `org.hibernate`. The log line for `pl::6` was not read; Step 3 proves the table through its tests.
+
+### Step 3 — Data: repository and its tests
+
+Repository with `findByIdAndCompanyId` and `findAllByCompanyId`; `AddressRepositoryTest` has 8 cases (AC-5 plus growing ids). First run: 3 errors, because with `IDENTITY` ids `save` inserts at once, so the `NOT NULL` violation is thrown by `save`, not by `flush` as in the other repository tests; the database behaved correctly, the tests were rewritten to expect it from `save`. Rerun passed: 91 tests, 0 failures. This also proves Liquibase created `address` (`pl:6`).
+
+### Step 4 — Mapping: AddressMapper
+
+As planned. `AddressMapper` generated `AddressMapperImpl` with `@Component`; `toEntity` and `updateEntity` ignore `id` and `companyId`; `toDto` turns the id into a hex uuid. Built together with the Step 5 service in one run (91 tests, 0 failures). The `ERROR` lines in the build log are database violations the existing tests provoke on purpose.
+
+### Step 5 — Backend: service
+
+As planned. `AddressService` scopes every lookup to `COMPANY_ID` through `findByIdAndCompanyId`, lets the database assign the id, removes the row on delete; `grep -rn 10000 pl/src/main` matches only `PlConstants`. Build passed, 91 tests.
+
+### Step 6 — API: controller and tests
+
+As planned. `AddressController` at `/api/pl/v1/address` (five endpoints, no exception handler, no OpenAPI annotation); `AddressApiTest` has 5 tests, one per endpoint; `SwaggerEnabledApiTest` also asserts the two address paths and that `/api/pl/v1/address/city` does not exist. Build passed: 96 tests (83 existing + 8 repository + 5 API), 0 failures. Greps clean: no `ControllerAdvice`/`ExceptionHandler`, no `org.hibernate`, `10000` only in `PlConstants`, no Position/Department/Contract/Employee file changed.
 
 ## Tech Debt
 
