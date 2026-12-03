@@ -3,3 +3,6 @@
 .harness/state/launch/reports/
 .harness/state/launch/package.local.json
 .claude/settings.local.json
+
+.gitignore
+.idea
