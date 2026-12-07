@@ -40,23 +40,33 @@
     },
     {
       "id": "plan",
-      "status": "waiting",
+      "status": "completed",
       "attempts": [
         {
           "id": "4324d7d2-1d40-4fc5-8a93-04e69e292452",
           "started_at": "2026-12-07T18:33:09.372Z",
-          "ended_at": null,
+          "ended_at": "2026-12-07T18:38:47.736Z",
           "trigger": "initial",
-          "outcome": null
+          "outcome": "completed"
         }
       ],
       "flags": []
     },
     {
       "id": "implement",
-      "status": "pending",
-      "attempts": [],
-      "flags": []
+      "status": "waiting",
+      "attempts": [
+        {
+          "id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+          "started_at": "2026-12-07T18:38:47.795Z",
+          "ended_at": null,
+          "trigger": "initial",
+          "outcome": null
+        }
+      ],
+      "flags": [
+        "failed_check"
+      ]
     },
     {
       "id": "test",
@@ -77,7 +87,82 @@
       "flags": []
     }
   ],
-  "steps": [],
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Build: root reactor with the utilities, pl without the Boot plugin",
+      "order": 1,
+      "plan_ref": "1-plan.md#step-1",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "4e4a60de-d8aa-49dc-b2a4-f590364b92f7",
+          "started_at": "2026-12-07T18:39:00.839Z",
+          "ended_at": "2026-12-07T18:40:39.612Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-02",
+      "title": "Tests: app module skeleton and its cases (red)",
+      "order": 2,
+      "plan_ref": "1-plan.md#step-2",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "b0e15d37-71c4-4f85-ab94-d554acd0b376",
+          "started_at": "2026-12-07T18:40:39.660Z",
+          "ended_at": "2026-12-07T18:41:46.404Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": [
+        "failed_check"
+      ]
+    },
+    {
+      "id": "step-03",
+      "title": "PL: turn pl into a library",
+      "order": 3,
+      "plan_ref": "1-plan.md#step-3",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "8b6ee2db-a154-46ae-b00e-9dda9bda0644",
+          "started_at": "2026-12-07T18:41:46.458Z",
+          "ended_at": "2026-12-07T18:42:50.956Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "step-04",
+      "title": "App: runnable application and master changelog",
+      "order": 4,
+      "plan_ref": "1-plan.md#step-4",
+      "depends_on": [],
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "548605d5-5a75-491b-bdb6-5b6e6c54cd49",
+          "started_at": "2026-12-07T18:42:51.018Z",
+          "ended_at": "2026-12-07T18:44:55.197Z",
+          "trigger": "initial",
+          "outcome": "completed"
+        }
+      ],
+      "flags": []
+    }
+  ],
   "intervals": [
     {
       "id": "099b25ed-04ac-4641-a9ea-950c00bbf3b4",
@@ -213,8 +298,233 @@
       "reason": "user_input",
       "detail": "Awaiting commit",
       "started_at": "2026-12-07T18:38:25.465Z",
+      "ended_at": "2026-12-07T18:38:47.694Z",
+      "last_observed_at": "2026-12-07T18:38:47.694Z"
+    },
+    {
+      "id": "8fafdf36-6d61-4578-bebe-1dd575481090",
+      "stage_id": "plan",
+      "stage_attempt_id": "4324d7d2-1d40-4fc5-8a93-04e69e292452",
+      "step": null,
+      "kind": "work",
+      "activity": "planning",
+      "started_at": "2026-12-07T18:38:47.694Z",
+      "ended_at": "2026-12-07T18:38:47.736Z",
+      "last_observed_at": "2026-12-07T18:38:47.736Z"
+    },
+    {
+      "id": "4a763479-31bf-4df5-8ba4-4e9281158865",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": null,
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-07T18:38:47.795Z",
+      "ended_at": "2026-12-07T18:39:00.839Z",
+      "last_observed_at": "2026-12-07T18:39:00.839Z"
+    },
+    {
+      "id": "309219c7-f9d9-4f2d-93bf-e3fb74686999",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "4e4a60de-d8aa-49dc-b2a4-f590364b92f7"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-07T18:39:00.839Z",
+      "ended_at": "2026-12-07T18:40:02.367Z",
+      "last_observed_at": "2026-12-07T18:40:02.367Z"
+    },
+    {
+      "id": "f79d8d67-e952-4b64-a6de-aab620d6d2aa",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "4e4a60de-d8aa-49dc-b2a4-f590364b92f7"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-07T18:40:02.367Z",
+      "ended_at": "2026-12-07T18:40:14.201Z",
+      "last_observed_at": "2026-12-07T18:40:14.201Z"
+    },
+    {
+      "id": "5f708d88-54c5-4883-8d5d-09db487989e0",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "4e4a60de-d8aa-49dc-b2a4-f590364b92f7"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-07T18:40:14.201Z",
+      "ended_at": "2026-12-07T18:40:39.612Z",
+      "last_observed_at": "2026-12-07T18:40:39.612Z"
+    },
+    {
+      "id": "6bb2b459-e232-4824-a868-ab3f4973bb01",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "b0e15d37-71c4-4f85-ab94-d554acd0b376"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-07T18:40:39.660Z",
+      "ended_at": "2026-12-07T18:41:14.832Z",
+      "last_observed_at": "2026-12-07T18:41:14.832Z"
+    },
+    {
+      "id": "15fd3da3-461c-4bf3-b2d2-2920b4e26358",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "b0e15d37-71c4-4f85-ab94-d554acd0b376"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-07T18:41:14.832Z",
+      "ended_at": "2026-12-07T18:41:26.721Z",
+      "last_observed_at": "2026-12-07T18:41:26.721Z"
+    },
+    {
+      "id": "b29051e0-cb46-4850-9009-c055a4813263",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "b0e15d37-71c4-4f85-ab94-d554acd0b376"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-07T18:41:26.721Z",
+      "ended_at": "2026-12-07T18:41:46.404Z",
+      "last_observed_at": "2026-12-07T18:41:46.404Z"
+    },
+    {
+      "id": "8e252089-60cb-4e23-8df1-7fd0e6e2f5c6",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "8b6ee2db-a154-46ae-b00e-9dda9bda0644"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-07T18:41:46.458Z",
+      "ended_at": "2026-12-07T18:42:27.216Z",
+      "last_observed_at": "2026-12-07T18:42:27.216Z"
+    },
+    {
+      "id": "50f8620e-0b09-4c3c-8e10-394bf787c97c",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "8b6ee2db-a154-46ae-b00e-9dda9bda0644"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-07T18:42:27.216Z",
+      "ended_at": "2026-12-07T18:42:37.538Z",
+      "last_observed_at": "2026-12-07T18:42:37.538Z"
+    },
+    {
+      "id": "40ffc104-548d-40a4-a8a5-951760e9f409",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "8b6ee2db-a154-46ae-b00e-9dda9bda0644"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-07T18:42:37.538Z",
+      "ended_at": "2026-12-07T18:42:50.956Z",
+      "last_observed_at": "2026-12-07T18:42:50.956Z"
+    },
+    {
+      "id": "951df102-0ba8-489d-9d4d-a628f4ca079e",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "548605d5-5a75-491b-bdb6-5b6e6c54cd49"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-07T18:42:51.018Z",
+      "ended_at": "2026-12-07T18:42:57.835Z",
+      "last_observed_at": "2026-12-07T18:42:57.835Z"
+    },
+    {
+      "id": "ab33ecaa-26db-4e02-b856-e0a28abe20f8",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "548605d5-5a75-491b-bdb6-5b6e6c54cd49"
+      },
+      "kind": "work",
+      "activity": "verification",
+      "started_at": "2026-12-07T18:42:57.835Z",
+      "ended_at": "2026-12-07T18:43:15.380Z",
+      "last_observed_at": "2026-12-07T18:43:15.380Z"
+    },
+    {
+      "id": "e571b34d-6c4e-48c6-b8c7-8d85bf1d9df3",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "548605d5-5a75-491b-bdb6-5b6e6c54cd49"
+      },
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-07T18:43:15.380Z",
+      "ended_at": "2026-12-07T18:44:55.197Z",
+      "last_observed_at": "2026-12-07T18:44:55.197Z"
+    },
+    {
+      "id": "7b5801e9-c2f8-4a5f-bf09-9f916d7da3b0",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": null,
+      "kind": "wait",
+      "reason": "approval",
+      "detail": "Awaiting implement sign-off",
+      "started_at": "2026-12-07T18:44:59.629Z",
+      "ended_at": "2026-12-07T18:52:26.689Z",
+      "last_observed_at": "2026-12-07T18:52:26.689Z"
+    },
+    {
+      "id": "c0a16770-6975-41e8-a17c-8a4b5111a40f",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": null,
+      "kind": "work",
+      "activity": "implementation",
+      "started_at": "2026-12-07T18:52:26.689Z",
+      "ended_at": "2026-12-07T18:52:27.133Z",
+      "last_observed_at": "2026-12-07T18:52:27.133Z"
+    },
+    {
+      "id": "19fc266e-511f-4986-aab6-480968eae15a",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": null,
+      "kind": "wait",
+      "reason": "user_input",
+      "detail": "Awaiting commit",
+      "started_at": "2026-12-07T18:52:27.133Z",
       "ended_at": null,
-      "last_observed_at": "2026-12-07T18:38:25.465Z"
+      "last_observed_at": "2026-12-07T18:52:27.133Z"
     }
   ],
   "checks": [
@@ -262,30 +572,247 @@
       "source": "developer",
       "exit_code": null,
       "signal": null
+    },
+    {
+      "id": "step-01-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "4e4a60de-d8aa-49dc-b2a4-f590364b92f7"
+      },
+      "name": "Root reactor clean verify (no local com.accounting artifacts)",
+      "kind": "build",
+      "started_at": "2026-12-07T18:40:02.367Z",
+      "ended_at": "2026-12-07T18:40:14.201Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Root reactor clean verify (no local com.accounting artifacts)",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-07T18:40:14.201Z"
+    },
+    {
+      "id": "step-01-acceptance-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "4e4a60de-d8aa-49dc-b2a4-f590364b92f7"
+      },
+      "name": "Liquibase stored filename measured",
+      "kind": "acceptance",
+      "started_at": "2026-12-07T18:40:26.163Z",
+      "ended_at": "2026-12-07T18:40:26.163Z",
+      "result": "passed",
+      "evidence_ref": "Temporary in-memory SpringBootTest in pl (deleted, never committed) printed DATABASECHANGELOG filename [schema.sql]",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-01-acceptance-02",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-01",
+        "attempt_id": "4e4a60de-d8aa-49dc-b2a4-f590364b92f7"
+      },
+      "name": "Reactor build and ArchUnit resolution",
+      "kind": "acceptance",
+      "started_at": "2026-12-07T18:40:26.225Z",
+      "ended_at": "2026-12-07T18:40:26.225Z",
+      "result": "passed",
+      "evidence_ref": "rm ~/.m2/repository/com/accounting; root mvn clean verify: reactor accounting, rest-helper, exceptions, utils, pl all SUCCESS; pl Tests run 96, Failures 0, Errors 0; archunit-junit5 1.5.1 resolved; pl jar has 0 BOOT-INF entries",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-02-test-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "b0e15d37-71c4-4f85-ab94-d554acd0b376"
+      },
+      "name": "Root verify, app cases expected red",
+      "kind": "test",
+      "started_at": "2026-12-07T18:41:14.832Z",
+      "ended_at": "2026-12-07T18:41:26.721Z",
+      "result": "failed",
+      "evidence_ref": "Command exit recorded for Root verify, app cases expected red",
+      "source": "command",
+      "exit_code": 1,
+      "signal": null,
+      "last_observed_at": "2026-12-07T18:41:26.721Z"
+    },
+    {
+      "id": "step-02-acceptance-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "b0e15d37-71c4-4f85-ab94-d554acd0b376"
+      },
+      "name": "Test-first cases red for the expected reason",
+      "kind": "acceptance",
+      "started_at": "2026-12-07T18:41:34.488Z",
+      "ended_at": "2026-12-07T18:41:34.488Z",
+      "result": "passed",
+      "evidence_ref": "Root verify: pl 91 tests green; app 9 run, 3 errors = LiquibaseChangelogTest, SwaggerEnabledApiTest, SwaggerDisabledByDefaultApiTest with 'Unable to find a @SpringBootConfiguration' (no main yet); ArchitectureTest 6/6 pass incl. importSeesTheRealModuleClasses (PositionEntity imported)",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-02-test-run-01-assessed",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-02",
+        "attempt_id": "b0e15d37-71c4-4f85-ab94-d554acd0b376"
+      },
+      "name": "Root verify, app cases expected red",
+      "kind": "test",
+      "started_at": "2026-12-07T18:41:46.290Z",
+      "ended_at": "2026-12-07T18:41:46.290Z",
+      "result": "passed",
+      "evidence_ref": "Expected-red outcome confirmed: the only failures are the 3 app Spring test classes with 'Unable to find a @SpringBootConfiguration' (no main until Step 4); pl 91/91 and ArchitectureTest 6/6 pass. Build exit status non-zero by design of the test-first step.",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-03-build-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "8b6ee2db-a154-46ae-b00e-9dda9bda0644"
+      },
+      "name": "pl library verify",
+      "kind": "build",
+      "started_at": "2026-12-07T18:42:27.216Z",
+      "ended_at": "2026-12-07T18:42:37.538Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for pl library verify",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-07T18:42:37.538Z"
+    },
+    {
+      "id": "step-03-acceptance-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-03",
+        "attempt_id": "8b6ee2db-a154-46ae-b00e-9dda9bda0644"
+      },
+      "name": "pl is a plain library, changelog body unchanged",
+      "kind": "acceptance",
+      "started_at": "2026-12-07T18:42:50.800Z",
+      "ended_at": "2026-12-07T18:42:50.800Z",
+      "result": "passed",
+      "evidence_ref": "mvn -pl pl -am clean verify BUILD SUCCESS, 91 tests 0 failures, tests bootstrap via PlTestApplication; pl jar BOOT-INF count 0; no SpringBootApplication under pl/src/main; no spring-boot-maven-plugin in pl/pom.xml; diff of schema.sql (HEAD) vs pl.sql from line 2 empty",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-04-test-run-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "548605d5-5a75-491b-bdb6-5b6e6c54cd49"
+      },
+      "name": "Root reactor verify, all green",
+      "kind": "test",
+      "started_at": "2026-12-07T18:42:57.835Z",
+      "ended_at": "2026-12-07T18:43:15.380Z",
+      "result": "passed",
+      "evidence_ref": "Command exit recorded for Root reactor verify, all green",
+      "source": "command",
+      "exit_code": 0,
+      "signal": null,
+      "last_observed_at": "2026-12-07T18:43:15.380Z"
+    },
+    {
+      "id": "step-04-acceptance-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "548605d5-5a75-491b-bdb6-5b6e6c54cd49"
+      },
+      "name": "App jar runs and serves PL API",
+      "kind": "acceptance",
+      "started_at": "2026-12-07T18:44:55.009Z",
+      "ended_at": "2026-12-07T18:44:55.009Z",
+      "result": "passed",
+      "evidence_ref": "mvn -Pin-memory -DskipTests -pl app -am clean package; jar has BOOT-INF/lib/pl, rest-helper, h2-2.3.232; java -jar ... --spring.profiles.active=in-memory --server.port=18080: Started AccountingApplication; GET /api/pl/v1/position -> [] HTTP 200; /v3/api-docs title 'PL API' v1, 10 PL paths + /api/dummy; app stopped",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "step-04-acceptance-02",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": {
+        "id": "step-04",
+        "attempt_id": "548605d5-5a75-491b-bdb6-5b6e6c54cd49"
+      },
+      "name": "ArchUnit catches a scratch violation",
+      "kind": "acceptance",
+      "started_at": "2026-12-07T18:44:55.070Z",
+      "ended_at": "2026-12-07T18:44:55.070Z",
+      "result": "passed",
+      "evidence_ref": "Temporary app/src/main/java/com/accounting/gl/Scratch.java with a PositionEntity field: ArchitectureTest 6 run, 1 failure, rule 'no classes that reside in com.accounting.gl.. should depend on ... com.accounting.pl..' violated; scratch deleted, rerun 6/6 pass",
+      "source": "self",
+      "exit_code": null,
+      "signal": null
+    },
+    {
+      "id": "implement-signoff-01",
+      "stage_id": "implement",
+      "stage_attempt_id": "83d9d856-d422-4896-a4f0-8d75fd8d796b",
+      "step": null,
+      "name": "Implement sign-off",
+      "kind": "acceptance",
+      "started_at": "2026-12-07T18:52:26.731Z",
+      "ended_at": "2026-12-07T18:52:26.731Z",
+      "result": "passed",
+      "evidence_ref": "continue",
+      "source": "developer",
+      "exit_code": null,
+      "signal": null
     }
   ],
   "usage_samples": [],
   "metrics": {
-    "as_of": "2026-12-07T18:38:25.466Z",
+    "as_of": "2026-12-07T18:52:27.134Z",
     "lead_time_seconds": null,
     "cycle_time_seconds": null,
-    "observed_work_seconds": 329.26800000000003,
-    "observed_wait_seconds": 502.47599999999994,
+    "observed_work_seconds": 696.992,
+    "observed_wait_seconds": 971.7649999999999,
     "open_work_seconds": 0,
     "open_wait_seconds": 0.001,
-    "unclassified_seconds": 0.1670000000000632,
+    "unclassified_seconds": 4.822000000000092,
     "rework_seconds": 0,
     "blocked_seconds": 0,
-    "approval_wait_seconds": 485.49899999999997,
-    "failed_checks": 0,
-    "first_pass_verification_rate": null,
+    "approval_wait_seconds": 932.559,
+    "failed_checks": 1,
+    "first_pass_verification_rate": 0.75,
     "human_reported_seconds": null,
     "tokens": null,
     "token_coverage": "unavailable"
   },
   "quality": {
     "version": 1,
-    "as_of": "2026-12-07T18:38:25.387Z",
+    "as_of": "2026-12-07T18:52:27.080Z",
     "source": "2-report.md",
     "source_sha256": "87e20918c965c66015cca4eec732c4f210f3012da65b4a19589ee99a6f87e7f0",
     "findings": {
@@ -357,8 +884,8 @@
       "scopes": 0
     },
     "test_runs": {
-      "recorded": 0,
-      "failed": 0,
+      "recorded": 3,
+      "failed": 1,
       "errors": 0,
       "interrupted": 0
     },

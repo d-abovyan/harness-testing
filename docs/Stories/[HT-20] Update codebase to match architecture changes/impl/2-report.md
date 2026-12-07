@@ -16,16 +16,16 @@ updated: { by: process:dev-context, at: 2026-12-07T18:24:32Z }
 | PR     | —                                                                                                              |
 | Author | davitabovyan                                                                                  |
 | Status | 🔄 In Progress                                                            |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement 🔄 · 🧪 Test ⏳ · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test 🔄 · 📝 Document ⏳ · 🏁 Completion ⏳ |
 
 ## Progress
 
 | #   | Step         | Status     | Notes | Test | Docs |
 | --- | ------------ | ---------- | ----- | ---- | ---- |
-| 1 | Build: root reactor with the utilities, pl without the Boot plugin | ⏳ Pending |  |  |  |
-| 2 | Tests: app module skeleton and its cases (red) | ⏳ Pending |  |  |  |
-| 3 | PL: turn pl into a library | ⏳ Pending |  |  |  |
-| 4 | App: runnable application and master changelog | ⏳ Pending |  |  |  |
+| 1 | Build: root reactor with the utilities, pl without the Boot plugin | ✅ Done | Root reactor builds 5 projects with no manual install; 96 tests green; stored Liquibase filename is `schema.sql` |  |  |
+| 2 | Tests: app module skeleton and its cases (red) | ✅ Done | app skeleton; Swagger tests moved; Liquibase + ArchUnit tests; red as expected (no main) |  |  |
+| 3 | PL: turn pl into a library | ✅ Done | pl is a plain jar; config and OpenAPI moved to app; changelog renamed with logicalFilePath schema.sql; 91 tests green |  |  |
+| 4 | App: runnable application and master changelog | ✅ Done | AccountingApplication + master changelog + Boot plugin; 103 tests green; jar serves PL API; ArchUnit catches a violation |  |  |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -37,19 +37,19 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 5m 29s · Wait: 8m 22s · Unclassified: 0s
+Observed work: 11m 37s · Wait: 16m 12s · Unclassified: 5s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | context | 2026-12-07T18:24:33.595Z | 2026-12-07T18:31:27.203Z | 6m 54s | 25s | 6m 28s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | ceremony | 2026-12-07T18:31:27.269Z | 2026-12-07T18:33:09.312Z | 1m 42s | 20s | 1m 22s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| plan | 2026-12-07T18:33:09.372Z | unavailable | unavailable | 4m 43s | 33s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| implement | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| plan | 2026-12-07T18:33:09.372Z | 2026-12-07T18:38:47.736Z | 5m 38s | 4m 43s | 55s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| implement | 2026-12-07T18:38:47.795Z | unavailable | unavailable | 6m 7s | 7m 27s | unavailable | unavailable | from_tracking_start | 1 | 1 | ⚠️ failed check |
 | test | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | document | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 
-Quality (recorded inventory): findings 9 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 0. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 9 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 1. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -57,11 +57,14 @@ Quality (recorded inventory): findings 9 · open 0 · PR findings 0 · critical 
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 5m 29s · Wait: 8m 22s · Unclassified: 0s
+Observed work: 11m 37s · Wait: 16m 12s · Unclassified: 5s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
+| step-01: Build: root reactor with the utilities, pl without the Boot plugin | 2026-12-07T18:39:00.839Z | 2026-12-07T18:40:39.612Z | 1m 39s | 1m 39s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-02: Tests: app module skeleton and its cases (red) | 2026-12-07T18:40:39.660Z | 2026-12-07T18:41:46.404Z | 1m 7s | 1m 7s | 0s | unavailable | unavailable | from_tracking_start | 1 | 1 | ⚠️ failed check |
+| step-03: PL: turn pl into a library | 2026-12-07T18:41:46.458Z | 2026-12-07T18:42:50.956Z | 1m 4s | 1m 4s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| step-04: App: runnable application and master changelog | 2026-12-07T18:42:51.018Z | 2026-12-07T18:44:55.197Z | 2m 4s | 2m 4s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 <!-- dev-metrics-step:end -->
 
 ## Review Findings
@@ -82,9 +85,32 @@ Observed work: 5m 29s · Wait: 8m 22s · Unclassified: 0s
 
 ## Implementation Notes
 
-_Added for every step — a brief confirmation for smooth steps, detailed notes for surprises, workarounds, or decisions made._
-
 - Ceremony: `@scrum-master` assigned HT-20 to the developer and moved it To Do → In Progress (2026-12-07). The developer overrode the readiness check: no labels, acceptance criteria, estimate, sprint or Epic.
+
+### Step 1 — Build: root reactor with the utilities, pl without the Boot plugin
+
+As planned. Before the move, a temporary `@SpringBootTest @ActiveProfiles("in-memory")` test in `pl` (deleted, never committed) printed `DATABASECHANGELOG.FILENAME` = `schema.sql` (source: H2, current build; Liquibase 4.31.1 normalises `classpath:schema.sql` the same way on every database). That value becomes the `logicalFilePath` in Step 3. The root `pom.xml` (inline) and the three utilities poms (inline) were changed; `@pl` changed `pl/pom.xml` (parent, managed versions, compiler and Boot plugins removed; its Lombok exclusion moves to `app` in Step 4). `target/` added to `.gitignore`. Root `mvn clean verify` with `~/.m2/repository/com/accounting` deleted: all five reactor projects SUCCESS, 96 tests, 0 failures (`step-01-build-run-01`); `archunit-junit5` 1.5.1 resolves; the `pl` jar has no `BOOT-INF/`.
+
+### Step 2 — Tests: app module skeleton and its cases (red)
+
+As planned, inline (no owner for `app/`). `app/pom.xml` depends on `pl` and springdoc; test scope spring-boot-starter-test, h2, archunit-junit5; `in-memory` Maven profile adds runtime h2. The two Swagger tests moved from `pl/src/test/.../pl/api/` to `app/src/test/java/com/accounting/app/` with plain `mv` (only the package line changed; Git sees the rename at commit). New `LiquibaseChangelogTest` (ids 1..6, author `pl`, filename `schema.sql`) and `ArchitectureTest` (6 cases, including the guard that `PositionEntity` is imported). The importer keeps jar archives, because in a reactor `verify` the `pl` classes reach `app` as a jar. Result as expected: pl 91 green; app red only in the 3 Spring test classes with "Unable to find a @SpringBootConfiguration"; ArchitectureTest 6/6 green (`step-02-test-run-01`, `step-02-acceptance-01`).
+
+### Step 2 — Tests: app module skeleton and its cases (red)
+
+As planned, inline (no owner for `app/`). `app/pom.xml` depends on `pl` and springdoc; test scope spring-boot-starter-test, h2, archunit-junit5; `in-memory` Maven profile adds runtime h2. The two Swagger tests moved from `pl/src/test/.../pl/api/` to `app/src/test/java/com/accounting/app/` with plain `mv` (only the package line changed; Git sees the rename at commit). New `LiquibaseChangelogTest` (ids 1..6, author `pl`, filename `schema.sql`) and `ArchitectureTest` (6 cases, including the guard that `PositionEntity` is imported). The importer keeps jar archives, because in a reactor `verify` the `pl` classes reach `app` as a jar. Result as expected: pl 91 green; app red only in the 3 Spring test classes with "Unable to find a @SpringBootConfiguration"; ArchitectureTest 6/6 green (`step-02-test-run-01`, `step-02-acceptance-01`).
+
+### Step 3 — PL: turn pl into a library
+
+As planned. I moved the cross-boundary files myself with plain `mv` (no staging): `OpenApiConfiguration` to `app/src/main/java/com/accounting/app/configuration/` (only the package line changed, title still `PL API`); `application.yaml` and `application-in-memory.yaml` to `app/src/main/resources/` (only `change-log` changed, to `classpath:db/changelog/master.yaml`; `PL_DB_*` and the `pl` default are as before); `schema.sql` to `pl/src/main/resources/db/changelog/pl.sql`. `@pl` dropped springdoc from `pl/pom.xml`, set the `pl.sql` header to `--liquibase formatted sql logicalFilePath:schema.sql`, and added the test-only `PlTestApplication` plus `pl/src/test/resources/application.yaml` / `application-in-memory.yaml`. `@pl` has no delete tool, so I deleted `PlApplication.java`. Verified: `mvn -pl pl -am clean verify` BUILD SUCCESS, 91 tests, 0 failures, all found `PlTestApplication`; the `pl` jar has no `BOOT-INF/`; nothing under `pl/src/main` carries `@SpringBootApplication`; the changelog body is byte-identical to the old `schema.sql` from line 2 (`step-03-build-run-01`, `step-03-acceptance-01`).
+
+### Step 4 — App: runnable application and master changelog
+
+As planned, inline (no owner for `app/`), with two deviations in how the live check was run (not in what it checks):
+
+- **Stale jar.** The first `mvn -Pin-memory -DskipTests package` (no `clean`) after a plain `verify` left the earlier repackaged jar in place, so it had no H2 inside and the app could not start. The effective pom showed H2 correctly in runtime scope under the profile, which ruled out the pom. Root cause: `spring-boot:repackage` kept the jar built by the previous `verify` without the profile. Fix: `mvn -Pin-memory -DskipTests -pl app -am clean package`; the jar then holds `BOOT-INF/lib/h2-2.3.232.jar`. Docs should use `clean package` for the runnable jar.
+- **Port.** On this machine port 8080 is answered by a local nginx (404 page) before the app binds, so the app ran with `--server.port=18080`. The default port stays 8080; nothing changed in config.
+
+Results: root `mvn clean verify` BUILD SUCCESS, pl 91 + app 12 (5 Swagger, 1 Liquibase, 6 ArchUnit), 0 failures (`step-04-test-run-01`). The running jar started `AccountingApplication`; `GET /api/pl/v1/position` → `[]` HTTP 200; `/v3/api-docs` → `PL API` v1 with the ten PL paths and `/api/dummy` (`step-04-acceptance-01`). A scratch `com.accounting.gl.Scratch` holding a `PositionEntity` field made `businessModulesDoNotDependOnEachOther` fail with its rule message; after deleting it the 6 ArchUnit cases pass (`step-04-acceptance-02`). The log still shows the application name `pl`, because `spring.application.name` was moved unchanged.
 
 ## Tech Debt
 
@@ -124,3 +150,4 @@ identified, not that docs were skipped; say so in a line below the table. -->
 
 | Date | Phase | Human time | AI tokens | Notes |
 | ---- | ----- | ---------- | --------- | ----- |
+| 2026-12-07 | Implement | sign-offs only | unavailable | 4 steps; `@pl` did the pl/ edits, the root/app/utilities work was inline |
