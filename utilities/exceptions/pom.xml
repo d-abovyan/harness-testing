@@ -5,20 +5,14 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.5.16</version>
-        <relativePath/>
+        <groupId>com.accounting</groupId>
+        <artifactId>accounting</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+        <relativePath>../../pom.xml</relativePath>
     </parent>
 
-    <groupId>com.accounting</groupId>
     <artifactId>exceptions</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>exceptions</name>
     <description>Shared exception types for cross-module use (empty skeleton)</description>
-
-    <properties>
-        <java.version>17</java.version>
-    </properties>
 </project>

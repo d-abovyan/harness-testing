@@ -9,7 +9,7 @@ spring:
     hibernate:
       ddl-auto: none
   liquibase:
-    change-log: classpath:schema.sql
+    change-log: classpath:db/changelog/master.yaml
   sql:
     init:
       mode: never
