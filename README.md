@@ -1,10 +1,16 @@
 # harness
 
-Accounting application for small non-retail companies, split into five independently deployed modules: GL (General Ledger), PL (Payroll), IV (Inventory), FA (Fixed Assets) and RP (Reporting). Only PL (`pl/`) is scaffolded so far.
+Accounting application for small non-retail companies. GL (General Ledger), PL (Payroll), IV (Inventory) and FA (Fixed Assets) are modules of one Spring Boot application, `app/`, each with its own code; RP (Reporting) and security are separate services. Only PL (`pl/`) and the app are scaffolded so far.
 
 ## Run locally
 
-Build and test PL from the repository root with `JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f pl/pom.xml clean verify`. The other modules have no build command yet, and no run command is configured. The planned stack is Java 17, Spring Boot 3, Maven, MySQL 8 and Docker Compose.
+The root `pom.xml` builds everything in one Maven reactor: the utilities libraries, `pl` and `app`. Build and test from the repository root:
+
+```bash
+JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn clean verify
+```
+
+To run the app, see [app/README.md](app/README.md). The planned stack is Java 17, Spring Boot 3, Maven, MySQL 8 and Docker Compose; no Docker setup exists yet.
 
 ## Documentation
 

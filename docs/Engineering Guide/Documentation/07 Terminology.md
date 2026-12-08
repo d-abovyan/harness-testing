@@ -5,7 +5,7 @@ title: Terminology
 description: Approved project terms and forbidden synonyms
 tags: [terminology, glossary]
 generated: { by: artisyn-harness/4.2, at: 2026-11-29T11:00:00Z }
-updated: { by: process:dev-document, at: 2026-11-30T11:03:39Z }
+updated: { by: process:dev-document, at: 2026-12-08T06:20:00Z }
 ---
 
 # Terminology
@@ -36,7 +36,9 @@ A term stays out of this table if it's standard English, a well-known industry t
 
 | Term | Approved form | Forbidden synonyms | Definition | Introduced in |
 | ---- | ------------- | ------------------ | ---------- | ------------- |
-| Module | module | service, app, microservice | One independently built and deployed part of the accounting application: GL, PL, IV, FA or RP. Each is a C4 container | launch |
+| Module | module | microservice | One business part of the accounting application, with its own Maven module and package: GL, PL, IV, FA or RP. GL, PL, IV and FA run inside the app; RP runs as a separate service. Each has an HLD container document. "Service" is not a synonym: it names a separately deployed unit (RP, security), never a module as such | launch; updated in HT-20 |
+| Service | service | — | A separately deployed unit outside the app: RP and security. Not the Spring `@Service` layer (`api.service` classes), which keeps its code name | HT-20 |
+| App | app | monolith, main module, launcher, platform | The one runnable Spring Boot application in `app/` that boots GL, PL, IV and FA together; the composition root owning the entry point, configuration, master Liquibase changelog and module-boundary tests. Not a business module | HT-20 |
 | Tenant | tenant | company account, client | One company using the system; its id is part of every entity ID and comes from the JWT | launch |
 | Document | document | voucher, journal entry | A set of debit and credit ledger records with one effective date; total debit equals total credit | launch |
 | Counterparty | counterparty | partner, third party | Optional party on one side of a ledger record, managed in its own register | launch |
