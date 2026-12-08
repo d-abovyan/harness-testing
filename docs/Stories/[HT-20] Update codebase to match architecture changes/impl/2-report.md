@@ -16,16 +16,16 @@ updated: { by: process:dev-context, at: 2026-12-07T18:24:32Z }
 | PR     | —                                                                                                              |
 | Author | davitabovyan                                                                                  |
 | Status | 🔄 In Progress                                                            |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test 🔄 · 📝 Document ⏳ · 🏁 Completion ⏳ |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document 🔄 · 🏁 Completion ⏳ |
 
 ## Progress
 
 | #   | Step         | Status     | Notes | Test | Docs |
 | --- | ------------ | ---------- | ----- | ---- | ---- |
-| 1 | Build: root reactor with the utilities, pl without the Boot plugin | ✅ Done | Root reactor builds 5 projects with no manual install; 96 tests green; stored Liquibase filename is `schema.sql` |  |  |
-| 2 | Tests: app module skeleton and its cases (red) | ✅ Done | app skeleton; Swagger tests moved; Liquibase + ArchUnit tests; red as expected (no main) |  |  |
-| 3 | PL: turn pl into a library | ✅ Done | pl is a plain jar; config and OpenAPI moved to app; changelog renamed with logicalFilePath schema.sql; 91 tests green |  |  |
-| 4 | App: runnable application and master changelog | ✅ Done | AccountingApplication + master changelog + Boot plugin; 103 tests green; jar serves PL API; ArchUnit catches a violation |  |  |
+| 1 | Build: root reactor with the utilities, pl without the Boot plugin | ✅ Done | Root reactor builds 5 projects with no manual install; 96 tests green; stored Liquibase filename is `schema.sql` | ✅ |  |
+| 2 | Tests: app module skeleton and its cases (red) | ✅ Done | app skeleton; Swagger tests moved; Liquibase + ArchUnit tests; red as expected (no main) | ✅ |  |
+| 3 | PL: turn pl into a library | ✅ Done | pl is a plain jar; config and OpenAPI moved to app; changelog renamed with logicalFilePath schema.sql; 91 tests green | ✅ |  |
+| 4 | App: runnable application and master changelog | ✅ Done | AccountingApplication + master changelog + Boot plugin; 103 tests green; jar serves PL API; ArchUnit catches a violation | ✅ |  |
 
 <!--
 Status values : ⏳ Pending · 🔄 Active · ✅ Done · ⚠️ Blocked · ⏭️ Skipped
@@ -37,19 +37,19 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 11m 37s · Wait: 16m 12s · Unclassified: 5s
+Observed work: 15m 10s · Wait: 16m 41s · Unclassified: 57s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | context | 2026-12-07T18:24:33.595Z | 2026-12-07T18:31:27.203Z | 6m 54s | 25s | 6m 28s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | ceremony | 2026-12-07T18:31:27.269Z | 2026-12-07T18:33:09.312Z | 1m 42s | 20s | 1m 22s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | plan | 2026-12-07T18:33:09.372Z | 2026-12-07T18:38:47.736Z | 5m 38s | 4m 43s | 55s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| implement | 2026-12-07T18:38:47.795Z | unavailable | unavailable | 6m 7s | 7m 27s | unavailable | unavailable | from_tracking_start | 1 | 1 | ⚠️ failed check |
-| test | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| implement | 2026-12-07T18:38:47.795Z | 2026-12-07T18:52:56.470Z | 14m 9s | 6m 8s | 7m 56s | unavailable | unavailable | from_tracking_start | 1 | 1 | ⚠️ failed check |
+| test | 2026-12-07T18:52:56.522Z | unavailable | unavailable | 3m 33s | 0s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | document | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 | completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
 
-Quality (recorded inventory): findings 9 · open 0 · PR findings 0 · critical 0 · debt 0 · tests written unavailable · latest failed cases unavailable · failed test runs 1. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
+Quality (recorded inventory): findings 22 · open 3 · PR findings 0 · critical 0 · debt 0 · tests written 8 · latest failed cases unavailable · failed test runs 1. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
 
 ## Step Metrics
@@ -57,7 +57,7 @@ Quality (recorded inventory): findings 9 · open 0 · PR findings 0 · critical 
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 11m 37s · Wait: 16m 12s · Unclassified: 5s
+Observed work: 15m 10s · Wait: 16m 41s · Unclassified: 57s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -80,6 +80,19 @@ Observed work: 11m 37s · Wait: 16m 12s · Unclassified: 5s
 | RF-007 | plan | plan-audit | design | — | medium | introduced | Step 3 moved `OpenApiConfiguration` to `app` before springdoc reached `app/pom.xml`; DB settings could drift in the yaml move. | `@architect` plan audit | fixed | — | springdoc added to `app` in Step 2; Step 3 states `PL_DB_*` and the `pl` default stay as they are; pl test yaml mirrors app settings. Auto-applied to `1-plan.md`, no scope change. |
 | RF-008 | plan | plan-audit | design | — | low | introduced | Nice-to-haves: guard RP/security off the app classpath, `target/` in root `.gitignore`, `schema.sql` named in HLD PL.md, module-to-module integration path now open, ArchUnit 1.5.1 resolution. | `@architect` plan audit | fixed | — | RP/security rule added (Step 2); `.gitignore` and ArchUnit resolution in Step 1; PL.md and integration-path open item added to AC-9 for the Document stage. Auto-applied to `1-plan.md`, no scope change. |
 | RF-009 | plan | plan-audit | design | — | low | introduced | Round 2: the H2 console isn't enabled, so the filename measurement method didn't work; the "PositionEntity imported" check was only an observation; the `com.accounting.security..` ban could catch future in-app JWT validation. | `@architect` plan audit round 2 | fixed | — | Temporary in-memory `@SpringBootTest` in `pl` for the measurement (deleted after); permanent import assertion in `ArchitectureTest`; in-app JWT validation reserved for `com.accounting.app.security..` or a utility root. Auto-applied to `1-plan.md`, no scope change. Audit verdict: go. |
+| RF-010 | test | implementation-review | docs | — | medium | introduced | Docs and harness still name the old layout: the Conventions Schema rows and the `@pl` agent say changesets live in `schema.sql`; `.claude/skills/dev/references/05-test.md:33`, `.claude/agents/pl.md:14`, `.claude/agents/onboarding.md:31`, `pl/README.md:47`, `utilities/README.md` give `mvn -f pl/pom.xml` / a manual rest-helper install. A future ticket could recreate `schema.sql` (not in `master.yaml`) or run a build that skips the app tests. | `@pl` review finding 1, 8; `@architect` audit findings 10, 11, 14 | open | — | Planned for the Document stage under AC-9 (`@docs-writer`); the Test stage itself ran the root reactor command. |
+| RF-011 | test | implementation-review | design | — | medium | advisory | ArchUnit sees compile-time references only: a rest-helper interface implemented by a PL bean and injected into a future GL bean would couple modules in-process through Spring DI without failing any rule. How GL/PL/FA/IV integrate inside one app is not decided (HLD says REST between modules). | `@architect` audit finding 1; `ArchitectureTest.java`; HLD v1 System Overview, Shared libraries | doc-updated | — | Developer chose 1a: no rule now; recorded as an HLD open item in the Document stage, next to the undecided in-process integration path. Javadoc in `ArchitectureTest` states the limit. |
+| RF-012 | test | implementation-review | improve | — | low | introduced | No rule enforced that only `AccountingApplication` sits in `com.accounting`; a class in another root (e.g. `com.accounting.config`, or an RP root other than `rp`) escaped every rule. | `@architect` audit findings 2, 3 | fixed | — | Added `everyClassLivesInAKnownRoot` (allow-list: modules, utility roots, `com.accounting.app..`, only `AccountingApplication` in the root). Scratch `com.accounting.config.Stray` failed it; removed (check `test-arch-neg-02`). Build `test-build-root-02` green. |
+| RF-013 | test | implementation-review | improve | — | low | introduced | Entity rule `com.accounting.*.entity..` also accepted `app.entity` / `resthelper.entity` and ignored `@Embeddable` / `@MappedSuperclass`. | `@architect` audit finding 4 | fixed | — | Rule narrowed to `com.accounting.{pl,gl,fa,iv}.entity..` and extended to `@Embeddable` and `@MappedSuperclass` (`BaseEntity` passes). `test-build-root-02` green. |
+| RF-014 | test | implementation-review | design | — | low | advisory | The importer only sees `app`'s classpath (`exceptions`, `utils` are on no module's classpath; an unwired future module passes silently); two rules repeat Maven guarantees. | `@architect` audit findings 5, 6 | accepted | — | Not vacuous today (PL import guard, AC-7 negative check). Javadoc now says to add an import guard per module as it is wired in and that two rules are defence in depth. |
+| RF-015 | test | implementation-review | improve | — | low | introduced | The app got web, JPA, Liquibase and the MySQL driver only transitively from the `pl` library; runtime wiring belongs to the app. | `@pl` review findings 2, 3; `@architect` audit finding 7 | fixed | — | `app/pom.xml` declares web, data-jpa, liquibase-core and mysql-connector-j (runtime); `pl/pom.xml` drops the driver and scopes liquibase-core to test (`@pl`). Build green (91 + 13); jar holds liquibase, mysql and h2 and serves `/api/pl/v1/position` (check `test-live-02`). |
+| RF-016 | test | implementation-review | improve | — | low | introduced | `pl` kept the `in-memory` Maven profile (runtime H2) although it can no longer run; under `-Pin-memory` it leaked H2 into the app's runtime classpath. | `@pl` review finding 5; `@architect` audit finding 8 | fixed | — | Profile removed from `pl/pom.xml` (`@pl`); the app's own profile supplies H2. `test-build-root-02` green. |
+| RF-017 | test | implementation-review | improve | — | low | introduced | `pl/src/test/resources/application.yaml` copied the app's name and MySQL datasource although every pl test runs under `in-memory`, so it could drift silently. | `@pl` review finding 6 | fixed | — | Trimmed to `ddl-auto`, `liquibase.change-log`, `sql.init.mode` with a comment that it mirrors the app yaml (`@pl`). 91 pl tests green. |
+| RF-018 | test | implementation-review | design | — | low | pre-existing | `ehcache:jakarta` is declared in `pl` but unused and now reaches the app transitively. | `@pl` review finding 4; `pl/pom.xml` | accepted | — | Predates HT-20; caching is HT-9's scope (provider likely moves to app). No change here. |
+| RF-019 | test | implementation-review | design | — | low | introduced | App-owned config is still PL-named: `spring.application.name: pl`, OpenAPI bean `plOpenApi` / title `PL API`, `PL_DB_*` variables, H2 db `pl`, test db `plswagger`. | `@pl` review finding 7; `@architect` audit findings 12, 13; `app/src/main/resources/application.yaml:3` | tech-debt | — | Developer chose 2a: kept as is, tracked as TD-1; rename when a second module lands. |
+| RF-020 | test | implementation-review | improve | — | info | ruled-out | The Lombok exclude in the app's Boot plugin does nothing, because Lombok is `optional` in `pl` and never reaches `app`. | `@architect` audit finding 9; `app/pom.xml` | accepted | — | Harmless and protects against a future non-optional Lombok dependency; kept. |
+| RF-021 | test | implementation-review | design | — | info | advisory | `LiquibaseChangelogTest` proves the stored filename on a fresh H2, not on a database migrated earlier; an older Liquibase could have stored `classpath:schema.sql`. | `@architect` audit finding 15 | accepted | — | Measured `schema.sql` with Liquibase 4.31.1, the only version this repo has used; risk low. Optional one-off check against a pre-HT-20 MySQL before first deployment is a guarded command for the developer. |
+| RF-022 | test | implementation-review | docs | — | info | introduced | The Step 2 implementation note was duplicated in `2-report.md`. | `@pl` review finding 9; `@architect` audit finding 16 | fixed | — | Duplicate removed. |
 
 <!-- One row per underlying issue; see patterns/review-gate.md. Empty means no recorded findings, not proof of review. -->
 
@@ -90,10 +103,6 @@ Observed work: 11m 37s · Wait: 16m 12s · Unclassified: 5s
 ### Step 1 — Build: root reactor with the utilities, pl without the Boot plugin
 
 As planned. Before the move, a temporary `@SpringBootTest @ActiveProfiles("in-memory")` test in `pl` (deleted, never committed) printed `DATABASECHANGELOG.FILENAME` = `schema.sql` (source: H2, current build; Liquibase 4.31.1 normalises `classpath:schema.sql` the same way on every database). That value becomes the `logicalFilePath` in Step 3. The root `pom.xml` (inline) and the three utilities poms (inline) were changed; `@pl` changed `pl/pom.xml` (parent, managed versions, compiler and Boot plugins removed; its Lombok exclusion moves to `app` in Step 4). `target/` added to `.gitignore`. Root `mvn clean verify` with `~/.m2/repository/com/accounting` deleted: all five reactor projects SUCCESS, 96 tests, 0 failures (`step-01-build-run-01`); `archunit-junit5` 1.5.1 resolves; the `pl` jar has no `BOOT-INF/`.
-
-### Step 2 — Tests: app module skeleton and its cases (red)
-
-As planned, inline (no owner for `app/`). `app/pom.xml` depends on `pl` and springdoc; test scope spring-boot-starter-test, h2, archunit-junit5; `in-memory` Maven profile adds runtime h2. The two Swagger tests moved from `pl/src/test/.../pl/api/` to `app/src/test/java/com/accounting/app/` with plain `mv` (only the package line changed; Git sees the rename at commit). New `LiquibaseChangelogTest` (ids 1..6, author `pl`, filename `schema.sql`) and `ArchitectureTest` (6 cases, including the guard that `PositionEntity` is imported). The importer keeps jar archives, because in a reactor `verify` the `pl` classes reach `app` as a jar. Result as expected: pl 91 green; app red only in the 3 Spring test classes with "Unable to find a @SpringBootConfiguration"; ArchitectureTest 6/6 green (`step-02-test-run-01`, `step-02-acceptance-01`).
 
 ### Step 2 — Tests: app module skeleton and its cases (red)
 
@@ -116,6 +125,7 @@ Results: root `mvn clean verify` BUILD SUCCESS, pl 91 + app 12 (5 Swagger, 1 Liq
 
 | #   | Description | Type | Tracker | Finding | Owner | Next action |
 | --- | ----------- | ---- | ------- | ------- | ----- | ----------- |
+| TD-1 | App-wide config still PL-named: `spring.application.name: pl`, `plOpenApi` / `PL API`, `PL_DB_*` variables, H2 db `pl`, test db `plswagger`. | cleanup | — | RF-019 | developer | Rename to app-level names in the ticket that adds the second business module. |
 
 <!--
 Type values: blocker · dependency · cleanup · security · performance · ux
@@ -127,6 +137,9 @@ Rows are added here by the Implement stage (references/04-implement.md, tech deb
 
 | Project | Build | Tests | Typecheck | Lint | Written | Passed | Failed | Skipped | Evidence |
 | ------- | ----- | ----- | --------- | ---- | ------- | ------ | ------ | ------- | -------- |
+| pl | ✅ | ✅ | — | — | 0 | 91 | 0 | 0 | `test-build-root-02` (root `mvn clean verify`); cases unchanged, 2 Swagger cases moved to app |
+| app | ✅ | ✅ | — | — | 8 | 13 | 0 | 0 | `test-build-root-02`; written = `LiquibaseChangelogTest` (1) + `ArchitectureTest` (7); 5 Swagger cases moved from pl, assertions unchanged |
+| utilities (rest-helper, exceptions, utils) | ✅ | — | — | — | 0 | — | — | — | built in the same reactor run; no tests exist |
 
 <!-- One row per non-overlapping project/suite scope, updated to its latest run.
 Written = new test cases in this change, not files/assertions. Passed/Failed/Skipped
