@@ -7,7 +7,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import com.tngtech.archunit.core.importer.ImportOption;
+import jakarta.persistence.Embeddable;
 import jakarta.persistence.Entity;
+import jakarta.persistence.MappedSuperclass;
+import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -18,6 +21,11 @@ import org.junit.jupiter.api.Test;
  * other or the app module. Security and RP are separate services and never on this classpath.
  * In-app JWT validation, when it comes, belongs under {@code com.accounting.app.security..}
  * or a utility root, not under {@code com.accounting.security..}.
+ *
+ * <p>The rules see compile-time references only; coupling through Spring DI (for example a
+ * rest-helper interface implemented in one module and injected into another) is not covered yet.
+ * The module-dependency and utility rules repeat what the Maven graph already guarantees, as
+ * defence in depth. Add an import guard per module as each one is wired into the app.
  */
 class ArchitectureTest {
 
@@ -79,8 +87,26 @@ class ArchitectureTest {
     @Test
     void entitiesLiveInTheirModuleEntityPackage() {
         classes().that().areAnnotatedWith(Entity.class)
-                .should().resideInAPackage(ROOT + ".*.entity..")
+                .or().areAnnotatedWith(Embeddable.class)
+                .or().areAnnotatedWith(MappedSuperclass.class)
+                .should().resideInAnyPackage(businessModuleEntityPackages())
                 .check(classes);
+    }
+
+    @Test
+    void everyClassLivesInAKnownRoot() {
+        List<String> allowed = new ArrayList<>(List.of(businessModulePackages()));
+        allowed.addAll(List.of(UTILITIES));
+        allowed.add(ROOT + ".app..");
+        classes().that().resideOutsideOfPackages(allowed.toArray(String[]::new))
+                .should().haveFullyQualifiedName(ROOT + ".AccountingApplication")
+                .because("only AccountingApplication sits in the root package; other code belongs to a module, "
+                        + "a utility or com.accounting.app")
+                .check(classes);
+    }
+
+    private static String[] businessModuleEntityPackages() {
+        return BUSINESS_MODULES.stream().map(module -> ROOT + "." + module + ".entity..").toArray(String[]::new);
     }
 
     private static String[] businessModulePackages() {
