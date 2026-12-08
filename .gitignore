@@ -4,7 +4,6 @@
 .harness/state/launch/package.local.json
 .claude/settings.local.json
 
-.gitignore
 .idea
 target/
 .DS_Store
