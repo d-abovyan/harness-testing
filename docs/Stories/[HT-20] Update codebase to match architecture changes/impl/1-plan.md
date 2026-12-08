@@ -1,4 +1,5 @@
 ---
+id: 0e8d9f44
 type: Implementation Plan
 title: HT-20 Update codebase to match architecture changes - Plan
 description: How HT-20 turns the standalone PL Boot app into one Maven reactor with an app module, a PL library module, the utilities, and build-enforced module boundaries
