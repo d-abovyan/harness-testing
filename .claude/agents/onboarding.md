@@ -28,15 +28,16 @@ Then guide from there — don't front-load everything.
 Walk through these in order, one at a time. Check each off as you confirm the developer has completed it.
 
 - [ ] **System prerequisites** — JDK 17, Maven, Docker with Docker Compose (the Technical stack page also plans MySQL 8 and Redis, run through Docker). Ask if they have these; tell them what to install if not.
-- [ ] **Install dependencies** — Maven is the build tool, and the `pl/` module is the only one with a command: from the repository root, run `JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f pl/pom.xml clean verify` (it also runs the tests, on in-memory H2, so no MySQL is needed). The other modules have no command yet; say so rather than inventing one.
-- [ ] **Local database** — MySQL 8 with Liquibase migrations is planned, run through Docker Compose. No start or migrate command is configured yet; say so rather than inventing one.
-- [ ] **Env files** — for each component below, copy its example env file. Defaults work out of the box for local dev.
-- [ ] **First run** — no start command is configured yet. Once modules exist, each is started on its own; use the table below:
+- [ ] **Install dependencies** — Maven is the build tool, and the root `pom.xml` builds everything in one reactor (utilities, `pl`, `app`): from the repository root, run `JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn clean verify` (it also runs the tests, on in-memory H2, so no MySQL is needed). GL, IV, FA and RP are not scaffolded and have no command yet; say so rather than inventing one.
+- [ ] **Local database** — MySQL 8 is the default database; starting the app applies its Liquibase `master.yaml`. There is no standalone migrate command and no Docker database yet; say so rather than inventing one. Without MySQL, run the app on in-memory H2 (see `app/README.md`).
+- [ ] **Env files** — there are no example env files. The app reads `PL_DB_URL`, `PL_DB_USERNAME` and `PL_DB_PASSWORD`, with local defaults (see `app/README.md`).
+- [ ] **First run** — GL, PL, IV and FA run inside one app (`app/`); RP is a separate service. To run the app on in-memory H2, follow `app/README.md`. Use the table below:
 
 | Component | Env file example | Local URL |
 |-----------|------------------|-----------|
+| app (`app/`, runs PL today; GL, IV, FA as they arrive) | none; `PL_DB_*` env vars, see `app/README.md` | http://localhost:8080 |
 | gl (`gl/`) | not configured yet | not configured yet |
-| pl (`pl/`) | not configured yet | not configured yet |
+| pl (`pl/`) | runs inside the app | runs inside the app |
 | iv (`iv/`) | not configured yet | not configured yet |
 | fa (`fa/`) | not configured yet | not configured yet |
 | rp (`rp/`) | not configured yet | not configured yet |

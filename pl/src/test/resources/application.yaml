@@ -1,0 +1,10 @@
+# Mirrors the app's app/src/main/resources/application.yaml for the pl library's own tests.
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: none
+  liquibase:
+    change-log: classpath:db/changelog/pl.sql
+  sql:
+    init:
+      mode: never

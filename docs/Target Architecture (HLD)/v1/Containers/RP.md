@@ -2,17 +2,17 @@
 id: 3eae3eee
 type: Container
 title: RP - Reporting
-description: Container for the Reporting module
+description: Container for the Reporting module, a separate service outside the app
 tags: [hld, container, rp]
 generated: { by: artisyn-harness/4.2, at: 2026-11-29T11:00:00Z }
-updated: { by: process:dev-document, at: 2026-11-30T11:03:39Z }
+updated: { by: process:dev-document, at: 2026-12-08T05:47:32Z }
 ---
 
 # RP - Reporting
 
 ## Overview
 
-RP is the Reporting module of the accounting application. It has its own codebase and deployment lifecycle, like every module, and serves the accounting team of up to 5 users per company.
+RP is the Reporting module of the accounting application and serves the accounting team of up to 5 users per company. RP is a separate service with its own deployment: it is not part of the app that runs GL, PL, IV and FA, and its code (`com.accounting.rp`) is never on the app classpath.
 
 ## Structure
 
@@ -20,7 +20,7 @@ RP runs as a Spring Boot 3 application on Java 17. It persists through Hibernate
 
 ## Boundary contracts
 
-Access is authorized by a JWT whose read and write masks carry one bit per RP object type. Its schema is versioned with Liquibase in `schema.sql`.
+Access is authorized by a JWT whose read and write masks carry one bit per RP object type. Its schema is versioned with Liquibase in `db/changelog/rp.sql` in RP's main resources.
 
 ## Constraints
 

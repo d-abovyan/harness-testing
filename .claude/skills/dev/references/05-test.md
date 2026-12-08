@@ -30,7 +30,7 @@ Read `1-plan.md` (what was built, which layers, the acceptance criteria) and
 
 In this order, using only targets the project actually has:
 
-1. **Build** the changed scope. For `pl/`, run `JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f pl/pom.xml clean verify` from the repository root; for a utilities project (`rest-helper`, `exceptions`, `utils`), run `JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -f utilities/<project>/pom.xml clean verify`. Say which command ran. Other modules have no command yet. Never invent one.
+1. **Build** the changed scope from the repository root: `JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn -pl <module> -am clean verify` for one module and its dependencies (for example `-pl pl`, `-pl app`), or `JAVA_HOME=$(/usr/libexec/java_home -v 17) mvn clean verify` for the whole reactor. The utilities build through the reactor. A business-module scope such as `-pl pl -am` skips the app's ArchUnit, Liquibase and Swagger tests, so run the root build before closing the stage. Say which command ran. Unscaffolded modules have no command. Never invent one.
 2. **Prerequisites** the plan introduced, so the change can be exercised: DB
    migrations (Liquibase; no command configured yet) or seeds, caches, env vars.
 3. **Suites** for the affected projects and their dependents: typecheck, lint, unit,

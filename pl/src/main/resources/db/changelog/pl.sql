@@ -1,4 +1,4 @@
---liquibase formatted sql
+--liquibase formatted sql logicalFilePath:schema.sql
 
 --changeset pl:1
 CREATE TABLE dummy (id BIGINT NOT NULL PRIMARY KEY);

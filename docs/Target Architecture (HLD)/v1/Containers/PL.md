@@ -5,14 +5,14 @@ title: PL - Payroll
 description: Container for employee registers, absences, timesheets, salary calculation and payslip delivery
 tags: [hld, container, pl, payroll]
 generated: { by: artisyn-harness/4.2, at: 2026-11-29T11:00:00Z }
-updated: { by: process:dev-document, at: 2026-11-30T11:03:39Z }
+updated: { by: process:dev-document, at: 2026-12-08T06:20:00Z }
 ---
 
 # PL - Payroll
 
 ## Overview
 
-PL manages a company's workforce records and calculates monthly salaries. It serves the accounting team and is sized for up to 1,000 employees. It is an independently built and deployed Spring Boot 3 application on Java 17.
+PL manages a company's workforce records and calculates monthly salaries. It serves the accounting team and is sized for up to 1,000 employees. PL is a module of the one Spring Boot 3 application (Java 17), the app, and is not deployed on its own: its code is a library jar that the app runs together with GL, IV and FA (see [System Overview](../System%20Overview.md)).
 
 ## Structure
 
@@ -20,7 +20,9 @@ PL manages a company's workforce records and calculates monthly salaries. It ser
 flowchart LR
     U["Accounting user"]:::context
     EM["Employee"]:::context
-    PL["PL<br/>registers, timesheets, salary"]:::required
+    subgraph APP["app"]
+        PL["PL module<br/>registers, timesheets, salary"]:::required
+    end
     DB[("MySQL 8")]:::store
     RD[("Redis")]:::store
     U -->|"JWT"| PL
@@ -56,9 +58,9 @@ flowchart LR
 
 - **Input:** register changes, absences and timesheet entries, authorized by the JWT's read and write masks for PL object types.
 - **Output:** timesheets, salary results and payslips to employees.
-- **Persistence:** schema, keys and indexes are in `schema.sql`, versioned with Liquibase.
+- **Persistence:** schema, keys and indexes are in the Liquibase changelog `db/changelog/pl.sql` in PL's main resources, included from the app's master changelog.
 
 ## Constraints
 
 - Entity ID format, UTC+4 dates and JWT authorization follow the cross-cutting decisions in [System Overview](../System%20Overview.md).
-- PL shares no code with other modules and uses no code from them. The one exception is the [utilities libraries](../System%20Overview.md#shared-libraries).
+- PL shares no code with other modules and uses no code from them or from the app. The one exception is the [utilities libraries](../System%20Overview.md#shared-libraries). The [module boundaries](../System%20Overview.md#module-boundaries) are enforced by ArchUnit.
