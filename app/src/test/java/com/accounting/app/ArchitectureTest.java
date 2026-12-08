@@ -24,8 +24,9 @@ import org.junit.jupiter.api.Test;
  *
  * <p>The rules see compile-time references only; coupling through Spring DI (for example a
  * rest-helper interface implemented in one module and injected into another) is not covered yet.
- * The module-dependency and utility rules repeat what the Maven graph already guarantees, as
- * defence in depth. Add an import guard per module as each one is wired into the app.
+ * Maven blocks only dependencies that would form a cycle (module-to-app, rest-helper-to-pl); the
+ * other rules hold in the poms by declaration only, so these checks are what fails the build. Add an import guard per module
+ * as each one is wired into the app.
  */
 class ArchitectureTest {
 
