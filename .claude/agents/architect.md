@@ -43,6 +43,8 @@ Read `docs/Target Architecture (HLD)/README.md` to find the active version (`<VE
 | iv (Inventory) | `docs/Target Architecture (HLD)/<VERSION>/Containers/IV.md` | `iv/` |
 | fa (Fixed Assets) | `docs/Target Architecture (HLD)/<VERSION>/Containers/FA.md` | `fa/` |
 | rp (Reporting) | `docs/Target Architecture (HLD)/<VERSION>/Containers/RP.md` | `rp/` |
+| app (composition root) | `docs/Target Architecture (HLD)/<VERSION>/System Overview.md`, `docs/System Architecture (LLD)/app/` | `app/` |
+| utilities (shared libraries) | `docs/Target Architecture (HLD)/<VERSION>/System Overview.md`, `docs/System Architecture (LLD)/utilities/` | `utilities/` |
 
 ---
 
@@ -75,7 +77,7 @@ Capture each finding with a **code citation**: `[code: path/to/File.java:line]`.
 ### Step 3 — Cross-layer integrity checks (always run)
 
 ```bash
-# Modules are independent codebases and deployments: no module may reference a sibling module's code or build files.
+# GL/PL/IV/FA share one app but never each other's code; RP is a separate service; the boundaries are enforced by app/src/test/java/com/accounting/app/ArchitectureTest.java.
 for m in gl pl iv fa rp; do
   others=$(printf '%s\n' gl pl iv fa rp | grep -vx "$m" | paste -sd'|' -)
   # relative-path references from $m into a sibling module (poms, resources, scripts)
