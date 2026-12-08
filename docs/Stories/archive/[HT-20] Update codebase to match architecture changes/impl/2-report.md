@@ -15,8 +15,8 @@ updated: { by: process:dev-context, at: 2026-12-07T18:24:32Z }
 | Branch | `refactor/HT-20-multi-module-app` |
 | PR     | —                                                                                                              |
 | Author | davitabovyan                                                                                  |
-| Status | 🔄 In Progress                                                            |
-| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion 🔄 |
+| Status | ✅ Complete |
+| Phase  | 🎯 Context ✅ · 🚀 Ceremony ✅ · 📋 Plan ✅ · 🔨 Implement ✅ · 🧪 Test ✅ · 📝 Document ✅ · 🏁 Completion ✅ |
 
 ## Progress
 
@@ -37,7 +37,7 @@ Test / Docs   : ✅ done · — not applicable · (empty) = not yet run
 <!-- dev-metrics-stage:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the stage's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the stage. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem stages without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 29m 59s · Wait: 13h 47m 24s · Unclassified: 11s
+Observed work: 31m 6s · Wait: 13h 51m 30s · Unclassified: 9s
 
 | Stage | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -46,8 +46,8 @@ Observed work: 29m 59s · Wait: 13h 47m 24s · Unclassified: 11s
 | plan | 2026-12-07T18:33:09.372Z | 2026-12-07T18:38:47.736Z | 5m 38s | 4m 43s | 55s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 | implement | 2026-12-07T18:38:47.795Z | 2026-12-07T18:52:56.470Z | 14m 9s | 6m 8s | 7m 56s | unavailable | unavailable | from_tracking_start | 1 | 1 | ⚠️ failed check |
 | test | 2026-12-07T18:52:56.522Z | 2026-12-08T05:33:18.501Z | 10h 40m 22s | 4m 28s | 10h 35m 54s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| document | 2026-12-08T05:33:18.567Z | unavailable | unavailable | 13m 54s | 2h 54m 48s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
-| completion | unavailable | unavailable | unavailable | 0s | 0s | unavailable | unavailable | from_tracking_start | 0 | 0 | — |
+| document | 2026-12-08T05:33:18.567Z | 2026-12-08T08:44:04.515Z | 3h 10m 46s | 14m 0s | 2h 56m 46s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
+| completion | 2026-12-08T08:44:08.324Z | 2026-12-08T08:47:17.625Z | 3m 9s | 1m 1s | 2m 8s | unavailable | unavailable | from_tracking_start | 1 | 0 | — |
 
 Quality (recorded inventory): findings 47 · open 0 · PR findings 0 · critical 0 · debt 1 · tests written 8 · latest failed cases unavailable · failed test runs 1. Counts describe recorded coverage, not a quality score; kind/severity/resolution breakdowns are in [stat.json](stat.json).
 <!-- dev-metrics-stage:end -->
@@ -57,7 +57,7 @@ Quality (recorded inventory): findings 47 · open 0 · PR findings 0 · critical
 <!-- dev-metrics-step:start -->
 Source: [stat.json](stat.json). **Elapsed** = wall-clock time from the step's first start to its completion (includes any wait). **Work** = summed observed work intervals (active effort) within that span. **Wait** = summed observed wait intervals (blocked on developer input, approval, or an external dependency) within that span. Work + Wait can read less than Elapsed when time went unclassified, or more after a retry reopened the step. Durations are shown as `Xh Ym Zs`, rounded to the nearest second; open intervals are excluded from Elapsed/Work/Wait. **Flags** surfaces non-initial attempt triggers (🔁 retried/rework, 🔀 scope change, 🔓 reopened) and any failed check (⚠️), derived from recorded data — never a new judgment call — so a reader can scan for problem steps without parsing every row. Token subtotals have unavailable coverage; ticket usage is not allocated to individual units.
 
-Observed work: 29m 59s · Wait: 13h 47m 24s · Unclassified: 11s
+Observed work: 31m 6s · Wait: 13h 51m 30s · Unclassified: 9s
 
 | Step | Started (UTC) | Completed (UTC) | Elapsed | Work | Wait | Input tokens | Output tokens | Coverage | Attempts | Failed checks | Flags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -150,7 +150,7 @@ Results: root `mvn clean verify` BUILD SUCCESS, pl 91 + app 12 (5 Swagger, 1 Liq
 
 | #   | Description | Type | Tracker | Finding | Owner | Next action |
 | --- | ----------- | ---- | ------- | ------- | ----- | ----------- |
-| TD-1 | App-wide config still PL-named: `spring.application.name: pl`, `plOpenApi` / `PL API`, `PL_DB_*` variables, H2 db `pl`, test db `plswagger`. | cleanup | — | RF-019 | developer | Rename to app-level names in the ticket that adds the second business module. |
+| TD-1 | App-wide config still PL-named: `spring.application.name: pl`, `plOpenApi` / `PL API`, `PL_DB_*` variables, H2 db `pl`, test db `plswagger`. | cleanup | HT-21 | RF-019 | developer | Rename to app-level names in the ticket that adds the second business module. |
 
 <!--
 Type values: blocker · dependency · cleanup · security · performance · ux
@@ -201,6 +201,14 @@ plan Solution, an implementation note or an RF row. Empty means no doc impact wa
 identified, not that docs were skipped; say so in a line below the table. -->
 
 Consistency review: three `@architect` rounds (12, 4 and 1 low/medium findings, none high); all fixed or accepted (RF-030..RF-047). Closure ran clean: every RF row resolved, TD-1 has an owner and next action, root build green after the Javadoc wording edits.
+
+## Completion
+
+- Date: 2026-12-08
+- Archive: `docs/Stories/archive/[HT-20] Update codebase to match architecture changes/`
+- PR title: `refactor: restructure into one multi-module spring boot app`
+- PR: _pending; added when the developer shares the link_
+- External actions (developer: "all"): HT-21 created for TD-1 (`tech-debt`, relates to HT-20); HT-20 moved to Done
 
 ## Efforts Spent
 

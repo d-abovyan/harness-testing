@@ -10,7 +10,7 @@ updated: { by: process:dev-context, at: 2026-12-07T18:40:00Z }
 # HT-20: Update codebase to match architecture changes - Intent
 
 **Ticket:** HT-20 (Task, To Do, Medium, unassigned, no estimate, no labels, no Epic, no links, no acceptance criteria). **Date:** 2026-12-07.
-**Sources:** [Jira HT-20](https://davitabovyan.atlassian.net/browse/HT-20) ("Update existing codebase to match changes in architecture at … Addition/Update #1"); the Confluence page [Architecture decisions](https://davitabovyan.atlassian.net/wiki/spaces/HD/pages/2997682212/Architecture+decisions), section "Additions/updated #1" (version 6, 2026-12-07); the developer's scope choice in this session (2026-12-07); the approved session plan (`~/.claude/plans/lively-coalescing-dragon-…md`); [HLD v1 System Overview](../../../Target%20Architecture%20%28HLD%29/v1/System%20Overview.md). No approved design exists.
+**Sources:** [Jira HT-20](https://davitabovyan.atlassian.net/browse/HT-20) ("Update existing codebase to match changes in architecture at … Addition/Update #1"); the Confluence page [Architecture decisions](https://davitabovyan.atlassian.net/wiki/spaces/HD/pages/2997682212/Architecture+decisions), section "Additions/updated #1" (version 6, 2026-12-07); the developer's scope choice in this session (2026-12-07); the approved session plan (`~/.claude/plans/lively-coalescing-dragon-…md`); [HLD v1 System Overview](../../../../Target%20Architecture%20%28HLD%29/v1/System%20Overview.md). No approved design exists.
 
 ## What the architecture decision says
 
